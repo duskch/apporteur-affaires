@@ -419,7 +419,7 @@ footer .soc a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}f
 #dBars i{cursor:pointer;transition:background .25s}
 #dBars i.d{background:#4f74ff}#dBars i.ok{background:#3ddc97}
 #demoCard{touch-action:pan-y;user-select:none}
-#dStage{transition:background .2s,color .2s;white-space:nowrap;flex-shrink:0}@media(max-width:600px){#demoCard>.row b{font-size:14.5px}#dStage{font-size:11.5px;padding:5px 9px}}@media(max-width:380px){#demoCard>.row b{font-size:13.5px}#dStage{font-size:10.5px;padding:4px 8px}}#dStage.ok{background:rgba(61,220,151,.16);color:#3ddc97}
+#dStage.chg{animation:stChg .35s cubic-bezier(.2,.8,.2,1)}@keyframes stChg{from{opacity:0;transform:translateY(4px)}}#dStage{transition:background .2s,color .2s;white-space:nowrap;flex-shrink:0}@media(max-width:600px){#demoCard>.row b{font-size:14.5px}#dStage{font-size:11.5px;padding:5px 9px}}@media(max-width:380px){#demoCard>.row b{font-size:13.5px}#dStage{font-size:10.5px;padding:4px 8px}}#dStage.ok{background:rgba(61,220,151,.16);color:#3ddc97}
 #dPayCard.ok{box-shadow:0 0 0 2px #3ddc97,var(--sh2)}
 .vc.a .sw{position:relative}
 .slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;aspect-ratio:400/230;cursor:grab}
@@ -1107,7 +1107,7 @@ BG("#0d5c40","#1f9d6c")+dots+`<g class="a-up"><g transform="rotate(-8 195 110)">
   SL.innerHTML=SLIDES.map((s,k)=>`<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${k+1}">${s.replace(/id="(g|gl|w)"/g,`id="$1s${k}"`).replace(/url\(#(g|gl|w)\)/g,`url(#$1s${k})`)}</svg>`).join("");
   $("dBars").innerHTML=ST.map((_,k)=>`<i data-k="${k}"></i>`).join("");
   const draw=()=>{ const P=PAYS.CH, r=calc({prix:PRIX,taux:P.taux,tva:P.tva,split:SETTINGS.split_defaut??70,scen:"A",apport:10}), done=i===N-1;
-    $("dStage").textContent=tr(ST[i][1]); $("dStage").classList.toggle("ok",i>=7);
+    { const s=$("dStage"), w=tr(ST[i][1]); if(s.textContent!==w){ s.textContent=w; s.classList.remove("chg"); void s.offsetWidth; s.classList.add("chg"); } } $("dStage").classList.toggle("ok",i>=7);
     $("dPrice").textContent=tr("Exemple · vente à {p}",{p:money(PRIX,"CH")});
     [...$("dBars").children].forEach((b,k)=>{ b.className=k<=i?(i>=7?"ok":"d"):""; });
     $("dLbl").textContent=tr("Étape {i} sur 9",{i:i+1})+" · "+tr("Glissez ← →");
@@ -1115,17 +1115,19 @@ BG("#0d5c40","#1f9d6c")+dots+`<g class="a-up"><g transform="rotate(-8 195 110)">
     $("dPay").textContent=money(r2(r.pay),"CH")+(done?" ✓":"");
     $("dPayCard").classList.toggle("ok",done);
     $("dPrev").disabled=i===0; $("dNext").disabled=i===N-1; };
-  const go=k=>{ k=Math.max(0,Math.min(N-1,k)); SL.scrollTo({left:k*SL.clientWidth,behavior:"smooth"}); if(k!==i){ i=k; draw(); } };
+  let tgt=null; const go=k=>{ k=Math.max(0,Math.min(N-1,k)); if(Math.abs(SL.scrollLeft/(SL.clientWidth||1)-k)>.02) tgt=k; SL.scrollTo({left:k*SL.clientWidth,behavior:"smooth"}); clearTimeout(go.t); go.t=setTimeout(()=>{tgt=null;},1200); if(k!==i){ i=k; draw(); } };
   /* Les animations démarrent dès qu'une image entre à l'écran, et se remettent à zéro quand elle en sort */
   const vis=()=>{ const W=SL.clientWidth||1, x=SL.scrollLeft/W;
     [...SL.children].forEach((s,k)=>{ const v=1-Math.abs(x-k);
       if(v>0.02){ if(!s.classList.contains("on")) s.classList.add("on"); }
       else if(s.classList.contains("on")){ s.classList.remove("on"); s.classList.add("rs"); void s.getBoundingClientRect(); s.classList.remove("rs"); } });
-    const k=Math.round(x); if(k!==i&&k>=0&&k<N){ i=k; draw(); } };
+    if(tgt!=null){ if(Math.abs(x-tgt)<.02) tgt=null; return; }
+    const k=Math.round(x); if(k!==i&&k>=0&&k<N&&Math.abs(x-k)<.3){ i=k; draw(); } };
   SL.addEventListener("scroll",()=>requestAnimationFrame(vis),{passive:true});
   $("dPrev").addEventListener("click",()=>go(i-1)); $("dNext").addEventListener("click",()=>go(i+1));
   $("dBars").addEventListener("click",e=>{ const b=e.target.closest("i"); if(b) go(+b.dataset.k); });
-  let dx0=null,sl0=0; SL.addEventListener("mousedown",e=>{ dx0=e.clientX; sl0=SL.scrollLeft; SL.style.scrollSnapType="none"; });
+  SL.addEventListener("touchstart",()=>{ tgt=null; },{passive:true});
+  let dx0=null,sl0=0; SL.addEventListener("mousedown",e=>{ tgt=null; dx0=e.clientX; sl0=SL.scrollLeft; SL.style.scrollSnapType="none"; });
   addEventListener("mousemove",e=>{ if(dx0!=null) SL.scrollLeft=sl0-(e.clientX-dx0); });
   addEventListener("mouseup",e=>{ if(dx0==null) return; const d=e.clientX-dx0; dx0=null; SL.style.scrollSnapType=""; go(Math.abs(d)>40?i+(d<0?1:-1):i); });
   addEventListener("resize",()=>{ SL.scrollLeft=i*SL.clientWidth; });
