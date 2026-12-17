@@ -39,7 +39,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.ghost:hover{background:var(--bg2)}
 .btn.soft{background:var(--ac2);color:var(--ac)}.btn.soft:hover{background:var(--ac2)}
 .btn.white{background:#fff;color:#0a1433}.btn.white:hover{background:#eef2ff}
-.btn.glass{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.btn.glass{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}button[type=submit].btn.glass{background:linear-gradient(135deg,rgba(90,120,255,.2),rgba(90,120,255,.12))}button[type=submit].btn.glass:hover{background:rgba(110,140,255,.24)}
 .btn.danger{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
 .btn.icon{padding:0;width:44px;min-height:44px}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
@@ -762,7 +762,7 @@ window.CONFIG = {
       <p class="mut"><span data-i>Connectez-vous pour suivre vos recommandations.</span></p>
       <div class="f"><label for="lEmail"><span data-i>E-mail</span></label><input id="lEmail" type="email" autocomplete="email" required></div>
       <div class="f"><label for="lPass"><span data-i>Mot de passe</span></label><input id="lPass" type="password" autocomplete="current-password" required></div>
-      <button class="btn lg liquid" type="submit" style="width:100%"><span data-i>Se connecter</span></button>
+      <button class="btn glass lg" type="submit" style="width:100%"><span data-i>Se connecter</span></button>
       <button type="button" class="btn ghost" id="lForgot" style="width:100%;margin-top:10px"><span data-i>Mot de passe oublié&nbsp;?</span></button>
       <div class="msg" id="lMsg"></div>
     </form>
@@ -780,7 +780,7 @@ window.CONFIG = {
       <div class="f"><label for="sEmail"><span data-i>E-mail</span></label><input id="sEmail" type="email" required autocomplete="email"></div>
       <div class="f"><label for="sPass"><span data-i>Mot de passe</span> <span class="mut"><span data-i>(8 caractères minimum)</span></span></label><input id="sPass" type="password" minlength="8" required autocomplete="new-password"></div>
       <div class="f"><label class="chk"><input type="checkbox" id="sCgu" required> <span data-i>J'accepte les conditions du programme : 10&nbsp;% des honoraires nets, versés après l'acte et l'encaissement, sous réserve d'une convention signée.</span></label></div>
-      <button class="btn lg liquid" type="submit" style="width:100%"><span data-i>Créer mon espace</span></button>
+      <button class="btn glass lg" type="submit" style="width:100%"><span data-i>Créer mon espace</span></button>
       <div class="msg" id="sMsg"></div>
     </form>
     <form id="fNewPass" hidden>
