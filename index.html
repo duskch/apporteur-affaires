@@ -807,8 +807,8 @@ window.CONFIG = {
           <div><label><span data-i>Qui vend&nbsp;?</span></label><div class="seg" id="cScen"><button type="button" data-v="A" class="on"><span data-i>Moi</span></button><button type="button" data-v="B"><span data-i>Partenaire</span></button></div></div>
         </div>
         <label for="cPrix" style="margin-top:18px"><span data-i>Prix de vente</span></label>
-        <div class="bigin"><input id="cPrix" type="number" inputmode="decimal" value="450000" step="1000" min="0" aria-label="Prix de vente"><span id="cCur">EUR</span></div>
-        <input type="range" id="cRange" min="50000" max="3000000" step="5000" value="450000" aria-label="Prix de vente (curseur)">
+        <div class="bigin"><input id="cPrix" type="number" inputmode="decimal" value="450000" step="1000" min="0" max="50000000" aria-label="Prix de vente"><span id="cCur">EUR</span></div>
+        <input type="range" id="cRange" min="0" max="1000" step="1" value="318" aria-label="Prix de vente (curseur)">
         <details class="adv"><summary><span data-i>Détail du calcul</span></summary>
           <div class="f" style="margin-top:12px;max-width:220px"><label for="cTaux"><span data-i>Honoraires TTC</span> <span class="mut">(%)</span></label><input id="cTaux" type="number" inputmode="decimal" value="5" step="0.1" min="0"></div>
           <div class="res light" id="cRes"></div>
@@ -1236,8 +1236,13 @@ function segInit(id,key,cb){ $(id).addEventListener("click",e=>{ const b=e.targe
   $(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); cs[key]=b.dataset.v; cb&&cb(); drawCalc(); }); }
 segInit("cPays","pays",()=>{ $("cTaux").value=PAYS[cs.pays].taux; $("cCur").textContent=PAYS[cs.pays].cur; });
 segInit("cScen","scen");
-$("cPrix").addEventListener("input",()=>{ $("cRange").value=$("cPrix").value; drawCalc(); });
-$("cRange").addEventListener("input",()=>{ $("cPrix").value=$("cRange").value; drawCalc(); });
+/* Curseur logarithmique : 50 000 → 50 000 000 */
+const RMIN=50000, RMAX=50000000;
+const r2p=v=>{ const x=RMIN*Math.pow(RMAX/RMIN,v/1000); const st=x<1e6?5000:x<1e7?50000:100000; return Math.min(RMAX,Math.max(RMIN,Math.round(x/st)*st)); };
+const p2r=p=>Math.round(1000*Math.log(Math.min(RMAX,Math.max(RMIN,p||RMIN))/RMIN)/Math.log(RMAX/RMIN));
+$("cRange").value=p2r(+$("cPrix").value);
+$("cPrix").addEventListener("input",()=>{ if(+$("cPrix").value>RMAX) $("cPrix").value=RMAX; $("cRange").value=p2r(+$("cPrix").value); drawCalc(); });
+$("cRange").addEventListener("input",()=>{ $("cPrix").value=r2p(+$("cRange").value); drawCalc(); });
 $("cTaux").addEventListener("input",drawCalc);
 function drawCalc(){
   const P=PAYS[cs.pays], o={prix:num($("cPrix").value),taux:num($("cTaux").value),tva:P.tva,split:SETTINGS.split_defaut??70,scen:cs.scen,partage:50,apport:10};
