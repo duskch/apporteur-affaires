@@ -280,7 +280,13 @@ footer .soc a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}f
 .steps3 li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;counter-increment:s}
 .steps3 li::before{content:counter(s);grid-row:span 2;width:44px;height:44px;border-radius:14px;background:var(--ac);color:#fff;display:grid;place-items:center;font:800 18px Manrope}
 .steps3 b{font:700 18px Manrope}.steps3 span{color:var(--mut);font-size:15px}
-.ctry2{display:flex;gap:8px;flex-wrap:wrap}.ctry2 svg{width:16px;height:16px;border-radius:50%}
+.ctry2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.ctry2 .cc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:16px 8px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.ctry2 .cc svg{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+.ctry2 .cc b{font:700 15px Manrope,sans-serif;color:var(--ink)}
+.ctry2 .cc small{font-size:12px;font-weight:600;color:var(--mut);background:var(--bg2);border-radius:99px;padding:2px 9px}
+@media(max-width:600px){#cPays button{flex-direction:column;gap:4px;padding:8px 4px;font-size:13px;min-height:58px}#cPays button svg{width:22px;height:22px}}
+
 .calcwrap.v{grid-template-columns:minmax(0,1fr)}
 .calcwrap.v .calcin,.calcwrap.v .calcout{padding:26px}
 .calcwrap.v .seg button{padding:8px 6px;font-size:14px;gap:6px}
@@ -436,7 +442,7 @@ window.CONFIG = {
         <li><b><span data-i>Vente de la propriété</span></b><span><span data-i>Estimation, annonce, visites, négociation : je m'occupe de tout. Hors de mon secteur, un agent partenaire s'en charge.</span></span></li>
         <li><b><span data-i>Vous êtes payé</span></b><span><span data-i>10&nbsp;% de mes honoraires nets à la signature de l'acte. Vous suivez chaque étape en ligne.</span></span></li>
       </ol>
-      <div class="ctry2"><span class="pill"><svg viewBox="0 0 30 30"><use href="#f-FR"/></svg><span data-i><span data-i>France</span></span> · EUR</span><span class="pill"><svg viewBox="0 0 30 30"><use href="#f-CH"/></svg><span data-i><span data-i>Suisse</span></span> · CHF</span><span class="pill"><svg viewBox="0 0 30 30"><use href="#f-ES"/></svg><span data-i><span data-i>Espagne</span></span> · EUR</span></div>
+      <div class="ctry2"><div class="cc"><svg viewBox="0 0 30 30"><use href="#f-FR"/></svg><b><span data-i>France</span></b><small>EUR · €</small></div><div class="cc"><svg viewBox="0 0 30 30"><use href="#f-CH"/></svg><b><span data-i>Suisse</span></b><small>CHF</small></div><div class="cc"><svg viewBox="0 0 30 30"><use href="#f-ES"/></svg><b><span data-i>Espagne</span></b><small>EUR · €</small></div></div>
     </div>
     <div class="calcwrap v" id="calculateur">
       <div class="calcin">
