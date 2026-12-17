@@ -419,6 +419,12 @@ footer .soc a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}f
 #demoCard{touch-action:pan-y;user-select:none}
 #dStage{transition:background .2s,color .2s}#dStage.ok{background:rgba(61,220,151,.16);color:#3ddc97}
 #dPayCard.ok{box-shadow:0 0 0 2px #3ddc97,var(--sh2)}
+.vc.a .sw{position:relative}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;aspect-ratio:400/230;cursor:grab}
+.slider::-webkit-scrollbar{display:none}
+.slider svg{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;display:block}
+.sarr{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,15,30,.55);backdrop-filter:blur(6px);color:#fff;font:600 24px/1 Inter;cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
+.sarr.l{left:10px}.sarr.r{right:10px}.sarr:disabled{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -479,11 +485,11 @@ window.CONFIG = {
     </div>
     <div class="visual">
       <div class="vc a float">
-        <svg class="villa" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="vsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101b4d"/><stop offset=".55" stop-color="#3a3d8f"/><stop offset=".85" stop-color="#e98b6d"/><stop offset="1" stop-color="#f6c27a"/></linearGradient><linearGradient id="vwin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#f5a742"/></linearGradient><linearGradient id="vpool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd4f0"/><stop offset="1" stop-color="#1f7fc4"/></linearGradient></defs><rect width="400" height="230" fill="url(#vsky)"/><circle cx="318" cy="58" r="16" fill="#fff4d6" opacity=".9"/><circle cx="60" cy="30" r="1.3" fill="#fff"/><circle cx="120" cy="18" r="1" fill="#fff"/><circle cx="200" cy="40" r="1.2" fill="#fff"/><circle cx="260" cy="22" r="1" fill="#fff"/><path d="M0 150 Q70 112 150 140 T300 128 T400 138 V230 H0Z" fill="#2a2c6e"/><path d="M0 168 Q90 140 200 160 T400 150 V230 H0Z" fill="#1c1f52"/><rect x="0" y="186" width="400" height="44" fill="#121638"/><rect x="92" y="96" width="210" height="8" fill="#0d1030"/><rect x="100" y="104" width="196" height="44" fill="#e9ecf6"/><rect x="112" y="112" width="60" height="30" rx="2" fill="url(#vwin)"/><rect x="180" y="112" width="44" height="30" rx="2" fill="url(#vwin)"/><rect x="232" y="112" width="52" height="30" rx="2" fill="#2b3566"/><rect x="72" y="146" width="262" height="9" fill="#0d1030"/><rect x="80" y="155" width="246" height="38" fill="#f4f6fb"/><rect x="92" y="161" width="88" height="28" rx="2" fill="url(#vwin)"/><rect x="190" y="161" width="30" height="32" rx="2" fill="#3d2a1a"/><rect x="230" y="161" width="84" height="28" rx="2" fill="url(#vwin)"/><rect x="134" y="112" width="1.5" height="30" fill="#e9ecf6" opacity=".6"/><rect x="250" y="161" width="1.5" height="28" fill="#f4f6fb" opacity=".6"/><rect x="60" y="197" width="290" height="17" rx="3" fill="url(#vpool)"/><rect x="92" y="201" width="60" height="2" rx="1" fill="#fff" opacity=".55"/><rect x="230" y="206" width="50" height="2" rx="1" fill="#fff" opacity=".4"/><path d="M40 196 q-8-34 2-62 q10 28 2 62z" fill="#0b2a2a"/><path d="M362 196 q-9-40 2-74 q11 34 2 74z" fill="#0b2a2a"/><path d="M350 196 q-6-26 1-48 q8 22 2 48z" fill="#0e3533"/></svg>
+        <div class="sw"><div class="slider" id="dSlider" dir="ltr"></div><button type="button" class="sarr l" id="dPrev" aria-label="Précédent">‹</button><button type="button" class="sarr r" id="dNext" aria-label="Suivant">›</button></div>
         <div class="vbody" id="demoCard"><div class="row" style="gap:8px"><b style="font-family:Manrope"><span data-i>Maison · Annecy</span></b><span class="pill sp" id="dStage">–</span></div>
         <div class="xs vmut" id="dPrice"></div>
         <div class="steps-mini" id="dBars"></div>
-        <div class="dnav"><button type="button" id="dPrev" aria-label="‹">‹</button><div class="xs vmut" id="dLbl"></div><button type="button" id="dNext" aria-label="›">›</button></div></div>
+        <div class="dnav"><div class="xs vmut" id="dLbl"></div></div></div>
       </div>
       <div class="vc b float2" id="dPayCard"><div class="k" id="dPayLbl">–</div><div class="v" style="color:#5ff0b0" dir="ltr" id="dPay">–</div><div class="k"><span data-i>10 % de mes honoraires nets</span></div></div>
       <div class="vc c float"><div class="row" style="gap:10px"><span class="av2 ph" role="img" aria-label="Axel Binder Dubois"></span><div class="xs"><b>Axel Binder Dubois</b><br><span class="vmut"><span data-i>Premières visites samedi.</span></span></div></div></div>
@@ -894,8 +900,57 @@ function drawCalc(){
   $("cParams").textContent=`${tr("TVA")} ${P.tva} %, ${tr("Ma part réseau")} ${o.split} %`+(cs.scen==="B"?`, ${tr("Ma part du partage")} 30 %`:"")+`, ${tr("apporteur")} 10 %`;
 }
 drawCalc();
+// Illustrations des 9 étapes (viewBox 400x230)
+const BG=(a,b)=>`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="gl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="230" fill="url(#g)"/><circle cx="200" cy="125" r="120" fill="url(#gl)"/>`;
+const dots=`<g fill="#fff" opacity=".5"><circle cx="40" cy="30" r="1.5"/><circle cx="360" cy="40" r="1.5"/><circle cx="70" cy="190" r="1.2"/><circle cx="340" cy="185" r="1.2"/><circle cx="300" cy="20" r="1"/></g>`;
+const SLIDES=[
+// 1 Reçue : téléphone + nouveau contact
+BG("#1a2a6c","#2b3f9e")+dots+`<rect x="150" y="28" width="100" height="180" rx="18" fill="#0d1433"/><rect x="157" y="40" width="86" height="156" rx="10" fill="#18224d"/><rect x="185" y="33" width="30" height="4" rx="2" fill="#26315f"/>
+<rect x="164" y="70" width="72" height="54" rx="10" fill="#fff"/><circle cx="180" cy="86" r="9" fill="#6f8cff"/><circle cx="180" cy="83" r="3.5" fill="#fff"/><path d="M173 92a7 6 0 0 1 14 0" fill="#fff"/><rect x="194" y="80" width="34" height="5" rx="2.5" fill="#0b1220"/><rect x="194" y="90" width="24" height="4" rx="2" fill="#aab4d4"/><rect x="170" y="104" width="60" height="12" rx="6" fill="#3ddc97"/>
+<rect x="164" y="134" width="72" height="8" rx="4" fill="#26315f"/><rect x="164" y="148" width="52" height="8" rx="4" fill="#26315f"/>
+<circle cx="246" cy="62" r="13" fill="#ff5a5f"/><text x="246" y="67" font-family="Manrope,Arial" font-weight="800" font-size="14" fill="#fff" text-anchor="middle">1</text>
+<path d="M285 70 l45 -20 -14 42 -9 -12z" fill="#fff" opacity=".9"/><path d="M307 80 l9 12 2-14z" fill="#c9d4ff"/><path d="M280 96 q-20 20 -40 10" stroke="#fff" stroke-dasharray="3 5" fill="none" opacity=".5"/>`,
+// 2 Vendeur contacté : appel + bulles
+BG("#163a5c","#1f6f8b")+dots+`<rect x="160" y="40" width="80" height="150" rx="16" fill="#0d1a2e" transform="rotate(-10 200 115)"/><rect x="167" y="52" width="66" height="126" rx="9" fill="#14304a" transform="rotate(-10 200 115)"/>
+<circle cx="200" cy="118" r="26" fill="#3ddc97"/><path d="M190 108c2-3 5-3 6 0l2 5c1 2 0 4-2 5 2 4 5 7 9 9 1-2 3-3 5-2l5 2c3 1 3 4 0 6-3 3-8 3-12 1-7-4-12-9-16-16-2-4-2-8 3-10z" fill="#fff"/>
+<path d="M240 92a34 34 0 0 1 0 52" stroke="#fff" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/><path d="M252 82a50 50 0 0 1 0 72" stroke="#fff" stroke-width="4" fill="none" opacity=".35" stroke-linecap="round"/>
+<rect x="40" y="56" width="92" height="38" rx="14" fill="#fff"/><path d="M60 94l-6 12 16-12z" fill="#fff"/><rect x="54" y="68" width="60" height="5" rx="2.5" fill="#0b1220"/><rect x="54" y="78" width="40" height="5" rx="2.5" fill="#aab4d4"/>
+<rect x="276" y="138" width="88" height="36" rx="14" fill="#6f8cff"/><path d="M344 174l8 12-18-12z" fill="#6f8cff"/><rect x="288" y="150" width="56" height="5" rx="2.5" fill="#fff"/><rect x="288" y="160" width="36" height="5" rx="2.5" fill="#dbe3ff"/>`,
+// 3 Estimation : maison + loupe + graphique
+BG("#2a1f5c","#4b3aa0")+dots+`<rect x="60" y="150" width="22" height="40" rx="4" fill="#6f8cff" opacity=".5"/><rect x="88" y="128" width="22" height="62" rx="4" fill="#6f8cff" opacity=".7"/><rect x="116" y="104" width="22" height="86" rx="4" fill="#6f8cff"/><path d="M58 140 L99 118 L127 92 L150 80" stroke="#3ddc97" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="150" cy="80" r="6" fill="#3ddc97"/>
+<path d="M190 190v-60l50-40 50 40v60z" fill="#eef1fb"/><path d="M180 134l60-50 60 50" stroke="#0d1030" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="226" y="150" width="28" height="40" rx="3" fill="#3d2a1a"/><rect x="200" y="140" width="18" height="18" rx="2" fill="#ffd27a"/><rect x="262" y="140" width="18" height="18" rx="2" fill="#ffd27a"/>
+<circle cx="300" cy="100" r="34" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="8"/><path d="M325 125l30 30" stroke="#fff" stroke-width="12" stroke-linecap="round"/><text x="300" y="108" font-family="Manrope,Arial" font-weight="800" font-size="24" fill="#fff" text-anchor="middle">€</text>`,
+// 4 Mandat signé : document + stylo
+BG("#123c4a","#1b6b6b")+dots+`<rect x="130" y="26" width="140" height="180" rx="12" fill="#fff" transform="rotate(-4 200 116)"/><g transform="rotate(-4 200 116)"><rect x="150" y="48" width="70" height="8" rx="4" fill="#0b1220"/><rect x="150" y="70" width="100" height="5" rx="2.5" fill="#c7cede"/><rect x="150" y="82" width="100" height="5" rx="2.5" fill="#c7cede"/><rect x="150" y="94" width="80" height="5" rx="2.5" fill="#c7cede"/><rect x="150" y="106" width="100" height="5" rx="2.5" fill="#c7cede"/><rect x="150" y="118" width="60" height="5" rx="2.5" fill="#c7cede"/><path d="M150 168c10-14 16 8 24-4s10-10 16 2 12-8 22-2" stroke="#2155ff" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="150" y="178" width="100" height="2" fill="#c7cede"/></g>
+<g transform="rotate(35 280 150)"><rect x="270" y="70" width="16" height="96" rx="5" fill="#f5b748"/><path d="M270 166h16l-8 20z" fill="#0d1030"/><rect x="270" y="70" width="16" height="16" rx="4" fill="#0d1030"/></g>
+<circle cx="110" cy="70" r="16" fill="#3ddc97"/><path d="M103 70l5 5 10-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+// 5 En vente : villa + panneau
+`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101b4d"/><stop offset=".6" stop-color="#3a3d8f"/><stop offset="1" stop-color="#e98b6d"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#f5a742"/></linearGradient></defs><rect width="400" height="230" fill="url(#g)"/>`+dots+`<circle cx="330" cy="50" r="14" fill="#fff4d6"/><path d="M0 160 Q90 128 200 150 T400 140 V230 H0Z" fill="#232661"/><rect x="0" y="190" width="400" height="40" fill="#121638"/>
+<rect x="112" y="92" width="190" height="7" fill="#0d1030"/><rect x="120" y="99" width="176" height="42" fill="#e9ecf6"/><rect x="130" y="106" width="52" height="28" rx="2" fill="url(#w)"/><rect x="190" y="106" width="40" height="28" rx="2" fill="url(#w)"/><rect x="238" y="106" width="48" height="28" rx="2" fill="#2b3566"/><rect x="96" y="141" width="232" height="8" fill="#0d1030"/><rect x="104" y="149" width="216" height="42" fill="#f4f6fb"/><rect x="114" y="156" width="80" height="28" rx="2" fill="url(#w)"/><rect x="202" y="156" width="26" height="35" rx="2" fill="#3d2a1a"/><rect x="236" y="156" width="74" height="28" rx="2" fill="url(#w)"/><rect x="84" y="198" width="250" height="12" rx="3" fill="#3fb6e6"/>
+<rect x="348" y="130" width="5" height="70" fill="#b98a5a"/><rect x="326" y="118" width="50" height="34" rx="5" fill="#ff5a5f"/><path d="M341 138l10-9 10 9v8h-20z" fill="#fff"/><path d="M40 196q-7-30 2-56q9 26 2 56z" fill="#0b2a2a"/>`,
+// 6 Offre acceptée : étiquette prix + validation
+BG("#3b2a12","#8a5a14")+dots+`<g transform="rotate(-12 190 120)"><path d="M110 80h130l40 40-40 40H110a12 12 0 0 1-12-12V92a12 12 0 0 1 12-12z" fill="#fff"/><circle cx="252" cy="120" r="8" fill="#8a5a14"/><text x="170" y="132" font-family="Manrope,Arial" font-weight="800" font-size="34" fill="#0b1220" text-anchor="middle">€</text><rect x="128" y="142" width="84" height="6" rx="3" fill="#c7cede"/></g>
+<circle cx="285" cy="70" r="30" fill="#3ddc97"/><path d="M271 70l10 10 18-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#ffd166"><rect x="70" y="40" width="8" height="8" rx="2" transform="rotate(20 74 44)"/><rect x="330" y="150" width="8" height="8" rx="2" transform="rotate(40 334 154)"/><circle cx="320" cy="120" r="4"/><circle cx="80" cy="170" r="4"/></g><g fill="#ff8fa3"><rect x="350" y="70" width="7" height="7" rx="2"/><rect x="50" y="110" width="7" height="7" rx="2" transform="rotate(30 53 113)"/></g>`,
+// 7 Compromis signé : deux documents + tampon
+BG("#1c2a5e","#3a2f7a")+dots+`<rect x="110" y="44" width="120" height="156" rx="10" fill="#c9d4ff" transform="rotate(-8 170 122)"/><rect x="168" y="34" width="120" height="156" rx="10" fill="#fff"/><rect x="184" y="54" width="60" height="8" rx="4" fill="#0b1220"/><rect x="184" y="74" width="88" height="5" rx="2.5" fill="#c7cede"/><rect x="184" y="86" width="88" height="5" rx="2.5" fill="#c7cede"/><rect x="184" y="98" width="70" height="5" rx="2.5" fill="#c7cede"/><rect x="184" y="110" width="88" height="5" rx="2.5" fill="#c7cede"/>
+<path d="M184 166c8-10 12 6 18-2s8-8 12 2" stroke="#2155ff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M226 166c8-10 12 6 18-2s8-8 12 2" stroke="#2155ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g transform="rotate(-14 286 150)"><circle cx="286" cy="150" r="30" fill="none" stroke="#3ddc97" stroke-width="5"/><circle cx="286" cy="150" r="22" fill="rgba(61,220,151,.15)"/><path d="M274 150l8 8 15-15" stroke="#3ddc97" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+// 8 Acte signé : clés
+BG("#0f4a3c","#137a5c")+dots+`<circle cx="200" cy="118" r="70" fill="rgba(255,255,255,.08)"/>
+<g transform="rotate(-30 200 118)"><circle cx="150" cy="118" r="32" fill="none" stroke="#ffd166" stroke-width="14"/><rect x="178" y="111" width="110" height="14" rx="5" fill="#ffd166"/><rect x="252" y="125" width="12" height="20" rx="3" fill="#ffd166"/><rect x="272" y="125" width="12" height="28" rx="3" fill="#ffd166"/></g>
+<g transform="translate(250 40)"><path d="M0 40V18L22 2l22 16v22z" fill="#fff"/><rect x="16" y="24" width="12" height="16" rx="2" fill="#137a5c"/></g><path d="M272 82v28" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+<g fill="#fff"><path d="M90 50l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M320 160l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>`,
+// 9 Rémunération versée : pièces + billet + validation
+BG("#0d5c40","#1f9d6c")+dots+`<rect x="120" y="70" width="150" height="80" rx="10" fill="#c8f5dc" transform="rotate(-8 195 110)"/><rect x="130" y="80" width="150" height="80" rx="10" fill="#e9fbf1"/><circle cx="205" cy="120" r="22" fill="#3ddc97"/><text x="205" y="129" font-family="Manrope,Arial" font-weight="800" font-size="24" fill="#fff" text-anchor="middle">€</text><circle cx="148" cy="96" r="5" fill="#3ddc97"/><circle cx="262" cy="144" r="5" fill="#3ddc97"/>
+<g><ellipse cx="110" cy="190" rx="34" ry="10" fill="#b8860b"/><rect x="76" y="166" width="68" height="24" fill="#f5b748"/><ellipse cx="110" cy="166" rx="34" ry="10" fill="#ffd166"/><ellipse cx="110" cy="166" rx="22" ry="5" fill="none" stroke="#e0a526" stroke-width="2"/></g>
+<g><ellipse cx="300" cy="196" rx="28" ry="8" fill="#b8860b"/><rect x="272" y="178" width="56" height="18" fill="#f5b748"/><ellipse cx="300" cy="178" rx="28" ry="8" fill="#ffd166"/></g>
+<circle cx="300" cy="62" r="28" fill="#fff"/><path d="M287 62l9 9 17-17" stroke="#1f9d6c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+];
+
 /* Démo d'une vente sur l'accueil */
-(()=>{ const ST=ETAPES.filter(e=>e[0]!=="abandon"), N=ST.length, PRIX=450000; let i=4;
+(()=>{ const ST=ETAPES.filter(e=>e[0]!=="abandon"), N=ST.length, PRIX=450000, SL=$("dSlider"); let i=0;
+  SL.innerHTML=SLIDES.map((s,k)=>`<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${k+1}">${s.replace(/id="(g|gl|w)"/g,`id="$1s${k}"`).replace(/url\(#(g|gl|w)\)/g,`url(#$1s${k})`)}</svg>`).join("");
   $("dBars").innerHTML=ST.map((_,k)=>`<i data-k="${k}"></i>`).join("");
   const draw=()=>{ const P=PAYS.FR, r=calc({prix:PRIX,taux:P.taux,tva:P.tva,split:SETTINGS.split_defaut??70,scen:"A",apport:10}), done=i===N-1;
     $("dStage").textContent=tr(ST[i][1]); $("dStage").classList.toggle("ok",i>=7);
@@ -906,12 +961,14 @@ drawCalc();
     $("dPay").textContent=money(r2(r.pay),"FR")+(done?" ✓":"");
     $("dPayCard").classList.toggle("ok",done);
     $("dPrev").disabled=i===0; $("dNext").disabled=i===N-1; };
-  const go=k=>{ i=Math.max(0,Math.min(N-1,k)); draw(); };
+  const go=k=>{ k=Math.max(0,Math.min(N-1,k)); SL.scrollTo({left:k*SL.clientWidth,behavior:"smooth"}); if(k!==i){ i=k; draw(); } };
+  let tm; SL.addEventListener("scroll",()=>{ clearTimeout(tm); tm=setTimeout(()=>{ const k=Math.round(SL.scrollLeft/SL.clientWidth); if(k!==i&&k>=0&&k<N){ i=k; draw(); } },60); },{passive:true});
   $("dPrev").addEventListener("click",()=>go(i-1)); $("dNext").addEventListener("click",()=>go(i+1));
   $("dBars").addEventListener("click",e=>{ const b=e.target.closest("i"); if(b) go(+b.dataset.k); });
-  let x0=null; const card=$("demoCard").parentElement;
-  card.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
-  card.addEventListener("touchend",e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40) go(i+((dx<0)!==(document.dir==="rtl")?1:-1)); });
+  let dx0=null,sl0=0; SL.addEventListener("mousedown",e=>{ dx0=e.clientX; sl0=SL.scrollLeft; SL.style.scrollSnapType="none"; });
+  addEventListener("mousemove",e=>{ if(dx0!=null) SL.scrollLeft=sl0-(e.clientX-dx0); });
+  addEventListener("mouseup",e=>{ if(dx0==null) return; const d=e.clientX-dx0; dx0=null; SL.style.scrollSnapType=""; go(Math.abs(d)>40?i+(d<0?1:-1):i); });
+  addEventListener("resize",()=>{ SL.scrollLeft=i*SL.clientWidth; });
   window.drawDemoSale=draw; draw();
 })();
 
