@@ -157,6 +157,7 @@ create table if not exists public.contacts (
   societe     text, poste text, tel text, email text, site text, adresse text, message text,
   recto       text check (length(recto) < 450000),
   verso       text check (length(verso) < 450000),
+  photo       text check (length(photo) < 120000),
   lu          boolean not null default false
 );
 alter table public.contacts enable row level security;
