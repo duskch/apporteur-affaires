@@ -393,6 +393,9 @@ footer .soc a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}f
 .visual .vc.a{grid-column:1/-1}
 .visual .vc.c{display:flex;align-items:center}
 @media(max-width:480px){.visual{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:48px}}
+#heroSoc{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1 1 300px;max-width:440px}
+#heroSoc .sbtn{justify-content:center;padding:9px 6px;gap:6px;min-width:0}
+@media(max-width:380px){#heroSoc .sbtn{font-size:13px;gap:5px}#heroSoc .sbtn svg{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
