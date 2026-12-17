@@ -1,0 +1,140 @@
+-- =====================================================================
+--  Base de données du programme apporteur d'affaires
+--  À coller dans Supabase > SQL Editor > New query, puis "Run".
+-- =====================================================================
+
+-- 1. Tables -------------------------------------------------------------
+create table if not exists public.profiles (
+  id          uuid primary key references auth.users(id) on delete cascade,
+  email       text,
+  nom         text,
+  tel         text,
+  statut      text,
+  pays        text check (pays in ('FR','CH','ES')),
+  role        text not null default 'apporteur' check (role in ('apporteur','admin')),
+  created_at  timestamptz not null default now()
+);
+
+create table if not exists public.leads (
+  id             uuid primary key default gen_random_uuid(),
+  apporteur_id   uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  created_at     timestamptz not null default now(),
+  vendeur_nom    text not null,
+  vendeur_tel    text not null,
+  vendeur_email  text,
+  pays           text not null default 'FR' check (pays in ('FR','CH','ES')),
+  ville          text not null,
+  type_bien      text,
+  prix_estime    numeric,
+  infos          text,
+  accord_vendeur boolean not null default false
+);
+
+-- Suivi de la vente : rempli uniquement par le conseiller (admin),
+-- lisible par l'apporteur concerné.
+create table if not exists public.suivi (
+  lead_id      uuid primary key references public.leads(id) on delete cascade,
+  etape        text not null default 'recue',
+  scenario     text not null default 'A' check (scenario in ('A','B')),
+  annonce_url  text,
+  prix_affiche numeric,
+  prix_vente   numeric,
+  taux_ttc     numeric,
+  tva          numeric,
+  split        numeric default 70,
+  partage      numeric default 30,
+  taux_apport  numeric default 10,
+  note         text,
+  historique   jsonb not null default '[]'::jsonb,
+  updated_at   timestamptz not null default now()
+);
+
+create table if not exists public.reglages (
+  id           int primary key default 1 check (id = 1),
+  nom          text,
+  tel          text,
+  email        text,
+  mentions     text,
+  split_defaut numeric default 70,
+  titre        text,
+  zone         text,
+  whatsapp     text,
+  instagram    text,
+  linkedin     text
+);
+-- (si la table existait déjà avant cette version)
+alter table public.reglages add column if not exists titre text;
+alter table public.reglages add column if not exists zone text;
+alter table public.reglages add column if not exists whatsapp text;
+alter table public.reglages add column if not exists instagram text;
+alter table public.reglages add column if not exists linkedin text;
+insert into public.reglages (id, nom, tel, email, whatsapp, instagram, linkedin, titre, zone)
+values (1, 'Axel Binder Dubois', '+33 6 10 50 12 85', 'axel.immopro@gmail.com', '+33 6 24 82 41 99',
+        'https://www.instagram.com/axel.realty41', 'https://www.linkedin.com/in/axel-binder-dubois-04573536a',
+        'Études supérieures en immobilier · Marchand de biens · Transaction', 'Drôme, France · Suisse · Espagne')
+on conflict do nothing;
+
+-- 2. Fonctions ----------------------------------------------------------
+create or replace function public.is_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.profiles where id = auth.uid() and role = 'admin');
+$$;
+
+-- Crée automatiquement le profil à l'inscription
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.profiles (id, email, nom, tel, statut, pays)
+  values (new.id, new.email,
+          new.raw_user_meta_data->>'nom', new.raw_user_meta_data->>'tel',
+          new.raw_user_meta_data->>'statut', nullif(new.raw_user_meta_data->>'pays',''));
+  return new;
+end $$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- 3. Sécurité (Row Level Security) -------------------------------------
+alter table public.profiles enable row level security;
+alter table public.leads    enable row level security;
+alter table public.suivi    enable row level security;
+alter table public.reglages enable row level security;
+
+-- Profils : chacun voit le sien, le conseiller voit tout.
+create policy "profils_lecture" on public.profiles for select
+  using (id = auth.uid() or public.is_admin());
+create policy "profils_maj" on public.profiles for update
+  using (id = auth.uid()) with check (id = auth.uid());
+-- Un apporteur ne peut PAS modifier son rôle ni son e-mail :
+revoke update on public.profiles from authenticated, anon;
+grant update (nom, tel, statut, pays) on public.profiles to authenticated;
+
+-- Recommandations : l'apporteur crée et voit les siennes ; le conseiller voit tout.
+create policy "leads_lecture" on public.leads for select
+  using (apporteur_id = auth.uid() or public.is_admin());
+create policy "leads_ajout" on public.leads for insert
+  with check (apporteur_id = auth.uid());
+create policy "leads_maj_admin" on public.leads for update
+  using (public.is_admin());
+create policy "leads_suppr_admin" on public.leads for delete
+  using (public.is_admin());
+
+-- Suivi : seul le conseiller écrit ; l'apporteur lit le suivi de ses recommandations.
+create policy "suivi_lecture" on public.suivi for select
+  using (public.is_admin() or exists (
+    select 1 from public.leads l where l.id = lead_id and l.apporteur_id = auth.uid()));
+create policy "suivi_ajout_admin" on public.suivi for insert with check (public.is_admin());
+create policy "suivi_maj_admin"   on public.suivi for update using (public.is_admin());
+create policy "suivi_suppr_admin" on public.suivi for delete using (public.is_admin());
+
+-- Réglages (nom, contact, mentions) : lisibles par tous, modifiables par le conseiller.
+create policy "reglages_lecture" on public.reglages for select using (true);
+create policy "reglages_ajout"   on public.reglages for insert with check (public.is_admin());
+create policy "reglages_maj"     on public.reglages for update using (public.is_admin());
+
+-- 4. VOTRE ACCÈS CONSEILLER --------------------------------------------
+-- Après avoir créé votre propre compte sur le site (onglet "Devenir apporteur"),
+-- exécutez cette ligne avec VOTRE e-mail pour obtenir l'accès au CRM :
+--
+--   update public.profiles set role = 'admin' where email = 'votre.email@exemple.com';

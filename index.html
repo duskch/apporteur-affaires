@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0f1e"><meta name="color-scheme" content="dark">
+<title>Programme apporteur d'affaires by Axel Binder Dubois – France, Suisse, Espagne</title>
+<meta name="claude:search" content="Site de programme d'apporteur d'affaires immobilier pour la France, la Suisse et l'Espagne. Les visiteurs simulent leur rémunération avec un calculateur, les apporteurs recommandent des vendeurs et suivent leurs ventes, le conseiller gère tout dans un CRM avec pipeline. Design bleu nuit moderne, proche d'une page de parrainage ou de programme partenaire.">
+<meta name="description" content="Recommandez un propriétaire vendeur en France, en Suisse ou en Espagne et recevez 10 % des honoraires nets. Suivez vos ventes en temps réel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --bg:light-dark(#ffffff,#0a0f1e);--bg2:light-dark(#f4f6fb,#10172b);--card:light-dark(#ffffff,#131b31);
+  --ink:light-dark(#0b1220,#e9edf7);--mut:light-dark(#5b6478,#9aa4bd);--line:light-dark(#e5e8f0,#232c47);
+  --ac:light-dark(#2155ff,#6f8cff);--ac-d:light-dark(#1740d6,#91a7ff);--ac2:light-dark(#ebf0ff,#1a2550);--on-ac:#fff;
+  --mint:light-dark(#0c9a5f,#3ddc97);--mint2:light-dark(#e4f7ee,#10301f);
+  --amber:light-dark(#b76e00,#f5b748);--amber2:light-dark(#fff4e0,#33260f);
+  --red:light-dark(#c62828,#ff8a80);--red2:light-dark(#fdecea,#3a1717);
+  --navy:#0a1433;--sh:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.07);--sh2:0 24px 60px rgba(5,10,30,.35);--r:18px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Manrope,Inter,sans-serif;font-weight:800;line-height:1.1;margin:0 0 .45em;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.6vw,64px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:20px;font-weight:700}h4{font-size:16px;font-weight:700}
+p{margin:0 0 1em}a{color:var(--ac)}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sp{margin-inline-start:auto}
+/* Buttons & fields */
+.btn{font:600 15px Inter,sans-serif;border:0;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer;background:var(--ac);color:var(--on-ac);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{background:var(--ac-d);transform:translateY(-1px)}
+.btn.lg{min-height:54px;padding:14px 26px;font-size:16px;border-radius:14px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.ghost:hover{background:var(--bg2)}
+.btn.soft{background:var(--ac2);color:var(--ac)}.btn.soft:hover{background:var(--ac2)}
+.btn.white{background:#fff;color:#0a1433}.btn.white:hover{background:#eef2ff}
+.btn.glass{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.btn.danger{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.btn.icon{padding:0;width:44px;min-height:44px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 4px var(--ac2)}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}label .mut{font-weight:400}
+.f{margin-bottom:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mut);cursor:pointer}
+.chk input{width:20px;min-height:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--ac)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:13px;font-weight:600;background:var(--ac2);color:var(--ac);white-space:nowrap}
+.pill.ok{background:var(--mint2);color:var(--mint)}.pill.bad{background:var(--red2);color:var(--red)}.pill.wa{background:var(--amber2);color:var(--amber)}
+.msg{padding:12px 14px;border-radius:12px;font-size:14px;margin:12px 0 0;display:none}
+.msg.on{display:block}.msg.ok{background:var(--mint2);color:var(--mint)}.msg.err{background:var(--red2);color:var(--red)}
+/* Demo bar */
+.demo{background:#1a1608;color:#f5d58a;font-size:14px;padding:8px 0;border-bottom:1px solid #3a2f12}
+.demo .w{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.demo select{width:auto;min-height:36px;padding:4px 10px;font-size:14px;border-radius:10px;background:#fff;color:#0b1220}
+.demo button{min-height:36px;padding:4px 12px;font-size:14px;border-radius:10px;color:#f5d58a;box-shadow:inset 0 0 0 1.5px #6b5520}
+/* Header */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:14px;min-height:70px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);margin-inline-end:auto}
+.lang{display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:0 4px 0 10px;height:44px;margin:0;cursor:pointer;color:var(--mut);flex:none}
+.lang:hover{border-color:var(--ac)}
+.lang select{border:0;min-height:0;height:40px;padding:0 4px;width:auto;font:600 14px Inter,sans-serif;background:transparent;box-shadow:none!important;color:var(--ink);cursor:pointer}
+[dir=rtl] .arr{transform:scaleX(-1)}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--ac);display:grid;place-items:center;color:#fff;flex:none}
+.logo svg{width:22px;height:22px}
+.brand b{display:block;font:800 17px Manrope,sans-serif;line-height:1.15}
+.brand small{display:block;font-size:12px;color:var(--mut)}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;display:inline-flex;gap:7px;align-items:center}
+.nav a:hover{background:var(--bg2)}.nav a.on{color:var(--ac);background:var(--ac2)}
+.nav a.cta{background:var(--ac);color:#fff;margin-left:6px}.nav a.cta:hover{background:var(--ac-d)}
+#burger{display:none}
+/* Hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:72px 0 96px}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:900px;height:900px;background:radial-gradient(closest-side,rgba(33,85,255,.55),transparent);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-200px;bottom:-400px;width:700px;height:700px;background:radial-gradient(closest-side,rgba(16,185,129,.22),transparent);pointer-events:none}
+.hero .w{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 14px 6px 8px;border-radius:99px;font-size:14px;margin-bottom:22px}
+.eyebrow .flags{display:flex}.eyebrow .flags svg{width:22px;height:22px;border-radius:50%;border:2px solid var(--navy);margin-left:-6px}.eyebrow .flags svg:first-child{margin-left:0}
+.hero h1 em{font-style:normal;color:#7ea0ff}
+.hero .lead{font-size:19px;color:#c3cbe4;max-width:560px;margin-bottom:30px}
+.stats{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+.stats b{display:block;font:800 30px Manrope,sans-serif;color:#fff}
+.stats span{font-size:14px;color:#9aa5c7}
+/* Hero visual */
+.visual{position:relative;min-height:460px}
+.vc{position:absolute;background:#fff;color:#0b1220;border-radius:20px;box-shadow:var(--sh2);padding:20px}
+.vc.a{top:0;left:6%;right:0}
+.vc.b{bottom:22px;left:0;width:62%;background:#0f1b45;color:#fff;border:1px solid rgba(255,255,255,.12)}
+.vc.c{bottom:0;right:2%;width:44%;padding:16px}
+.house{height:130px;border-radius:14px;background:linear-gradient(160deg,#dce6ff,#f4f7ff);display:grid;place-items:end center;overflow:hidden;margin-bottom:14px}
+.house svg{width:78%;height:auto}
+.steps-mini{display:flex;gap:4px;margin:12px 0 8px}.steps-mini i{flex:1;height:6px;border-radius:3px;background:#e5e8f0}.steps-mini i.d{background:#2155ff}
+.vc .k{font-size:13px;color:#9aa5c7}.vc.c .k{color:#5b6478}
+.vc .v{font:800 30px Manrope,sans-serif}
+.float{animation:fl 6s ease-in-out infinite}.float2{animation:fl 7s ease-in-out -2s infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+/* Sections */
+section{padding:72px 0}
+.band{background:var(--bg2)}
+.head{max-width:720px;margin:0 auto 52px;text-align:center}
+.head p{color:var(--mut);font-size:18px}
+.tagline{display:inline-block;font-weight:700;font-size:14px;color:var(--ac);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--sh)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative}
+.how .card{position:relative}
+.how .ico{width:54px;height:54px;border-radius:16px;background:var(--ac2);color:var(--ac);display:grid;place-items:center;margin-bottom:18px}
+.how .ico svg{width:26px;height:26px}
+.how .n{position:absolute;top:22px;right:24px;font:800 46px Manrope,sans-serif;color:var(--line);line-height:1}
+/* Calculator */
+.calcwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0;border-radius:24px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line);background:var(--card)}
+.calcin{padding:34px}
+.calcout{background:var(--navy);color:#fff;padding:34px;display:flex;flex-direction:column}
+.seg{display:flex;background:var(--bg2);border-radius:14px;padding:5px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);padding:10px;min-height:44px;font:600 15px Inter;border-radius:10px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.seg button svg{width:20px;height:20px;border-radius:50%;flex:none}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.14)}
+.bigin{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:12px}
+.bigin input{border:0;padding:0;min-height:0;font:800 clamp(30px,4vw,42px) Manrope,sans-serif;background:transparent;box-shadow:none!important}
+.bigin input::-webkit-inner-spin-button,.bigin input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.bigin input{-moz-appearance:textfield}
+.bigin span{font:700 20px Manrope;color:var(--mut)}
+input[type=range]{padding:0;border:0;min-height:28px;accent-color:var(--ac);background:transparent;box-shadow:none!important}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;font-size:15px;color:#c3cbe4}
+.res span:nth-child(even){text-align:end;font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+.res .tot{border-top:1px solid rgba(255,255,255,.14);padding-top:10px;color:#fff;font-weight:700}
+.payout{margin-top:auto;padding-top:26px}
+.payout .k{font-size:14px;color:#9aa5c7}
+.payout .v{font:800 clamp(40px,5vw,56px) Manrope,sans-serif;color:#5ff0b0;line-height:1.1;font-variant-numeric:tabular-nums}
+.payout .t{font-size:14px;color:#c3cbe4;margin-top:6px}
+/* scenario + countries */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.scn{padding:32px}.scn .pc{font:800 54px Manrope,sans-serif;color:var(--ac);line-height:1;margin-top:18px}
+.scn.b .pc{color:var(--mint)}
+.ctry{padding:0;overflow:hidden}
+.ctry .fl{height:8px}.ctry .in{padding:24px}
+.ctry ul{list-style:none;padding:0;margin:14px 0 0}
+.ctry li{display:flex;gap:10px;padding:7px 0;color:var(--mut);font-size:15px}
+.ctry li svg{color:var(--mint);margin-top:3px;width:18px;height:18px}
+.ctry h3{display:flex;align-items:center;gap:10px}.ctry h3 svg{width:28px;height:28px;border-radius:50%}
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 22px}
+.faq summary{cursor:pointer;font-weight:600;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px Inter;color:var(--ac);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--mut);padding-bottom:18px;margin:0}
+.ctaband{background:var(--ac);color:#fff;border-radius:28px;padding:56px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;position:relative;overflow:hidden}
+.ctaband h2{margin:0}.ctaband p{color:#dbe3ff;margin:8px 0 0}
+.note{font-size:13px;color:var(--mut);text-align:center;max-width:760px;margin:26px auto 0}
+footer{background:var(--navy);color:#9aa5c7;padding:44px 0;font-size:14px}
+footer b{color:#fff}
+/* Views */
+.view{display:none}.view.on{display:block}
+.app{padding:36px 0 80px;min-height:75vh;background:var(--bg2)}
+.apphead{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.apphead h2{margin:0;font-size:clamp(26px,3vw,34px)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center;box-shadow:var(--sh)}
+.kpi .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--ac2);color:var(--ac);flex:none}
+.kpi.m .ic{background:var(--mint2);color:var(--mint)}.kpi.a .ic{background:var(--amber2);color:var(--amber)}
+.kpi b{display:block;font:800 23px Manrope,sans-serif;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi span{font-size:13px;color:var(--mut)}
+.kpi.hl{background:var(--navy);border-color:var(--navy);color:#fff}.kpi.hl span{color:#9aa5c7}.kpi.hl .ic{background:rgba(95,240,176,.15);color:#5ff0b0}
+/* Lead cards */
+.leads{display:grid;gap:14px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
+.lc .top2{display:flex;gap:14px;align-items:flex-start}
+.lc .thumb{width:52px;height:52px;border-radius:14px;background:var(--ac2);color:var(--ac);display:grid;place-items:center;flex:none}
+.lc h3{margin:0 0 2px;font-size:18px}
+.track{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:20px 0 8px}
+.track i{height:8px;border-radius:4px;background:var(--line)}
+.track i.d{background:var(--ac)}.track.ok i.d{background:var(--mint)}.track i.cur{box-shadow:0 0 0 3px var(--ac2)}
+.tracklbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);gap:10px}
+.lc .meta{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:16px;font-size:14px;align-items:center}
+.lc .meta span{display:inline-flex;gap:6px;align-items:center;color:var(--mut)}.lc .meta b{color:var(--ink)}
+.lc .meta svg{width:16px;height:16px}
+.earn{margin-inline-start:auto;background:var(--mint2);color:var(--mint);padding:8px 14px;border-radius:12px;font-weight:700}
+.earn.pend{background:var(--bg2);color:var(--mut);font-weight:500}
+.bubble{margin-top:16px;background:var(--bg2);border-radius:14px;padding:14px 16px;font-size:15px;display:flex;gap:12px}
+.bubble .av{width:32px;height:32px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 13px Manrope;flex:none}
+.lc details{margin-top:12px}.lc summary{cursor:pointer;font-size:14px;color:var(--ac);font-weight:600}
+.hist{list-style:none;padding:0;margin:12px 0 0;font-size:14px;position:relative}
+.hist li{padding:0;padding-inline-start:22px;padding-bottom:14px;position:relative;color:var(--mut)}
+.hist li::before{content:"";position:absolute;inset-inline-start:4px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.hist li::after{content:"";position:absolute;inset-inline-start:8px;top:18px;bottom:-2px;width:1px;background:var(--line)}
+.hist li:last-child::after{display:none}
+.hist b{color:var(--ink);font-weight:600;display:block}
+.empty{padding:48px 24px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:18px;background:var(--card)}
+.empty .ic{width:64px;height:64px;border-radius:20px;background:var(--ac2);color:var(--ac);display:grid;place-items:center;margin:0 auto 16px}
+.empty .ic svg{width:30px;height:30px}
+/* CRM shell */
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:96px;display:grid;gap:4px}
+.side button{display:flex;gap:10px;align-items:center;border:0;background:transparent;color:var(--mut);font:600 15px Inter;padding:12px 14px;border-radius:12px;cursor:pointer;text-align:left;min-height:46px}
+.side button:hover{background:var(--card)}
+.side button.on{background:var(--card);color:var(--ac);box-shadow:var(--sh)}
+.side .cnt{margin-left:auto;font-size:12px;background:var(--bg2);border-radius:99px;padding:2px 8px;color:var(--mut)}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.search{position:relative}.search svg{position:absolute;left:14px;top:14px;color:var(--mut)}.search input{padding-left:42px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:14px 16px;background:var(--bg2);white-space:nowrap}
+td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer;transition:background .1s}tbody tr:hover{background:var(--bg2)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.who{display:flex;gap:10px;align-items:center}
+.ph{background:url(data:image/jpeg;base64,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) center/cover!important;font-size:0!important}
+.av2{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 13px Manrope;color:#fff;flex:none}
+/* Kanban */
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.col{background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:16px;padding:12px;min-height:220px;scroll-snap-align:start}
+.col h4{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 4px 12px}
+.col h4 .dot{width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.col h4 .cnt{margin-left:auto;font:600 12px Inter;color:var(--mut);background:var(--card);border-radius:99px;padding:2px 8px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.05);transition:transform .12s,box-shadow .12s;width:100%;text-align:left;font:inherit;color:inherit;display:block}
+.kc:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.kc b{display:block;font-size:15px}.kc .xs{color:var(--mut)}
+.kc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px}
+.kc .ft b{font-size:13px;color:var(--mint)}
+/* Drawer & dialogs */
+.shade{position:fixed;inset:0;background:rgba(5,10,30,.5);backdrop-filter:blur(3px);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--bg);z-index:41;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;box-shadow:var(--sh2)}
+.drawer.on{transform:none}
+.dhead{position:sticky;top:0;background:var(--bg);padding:20px 26px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;z-index:2}
+.dbody{padding:22px 26px 40px}
+.box{background:var(--bg2);border-radius:14px;padding:16px 18px;margin-bottom:18px;font-size:15px}
+.box dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}
+.box dt{color:var(--mut)}.box dd{margin:0;overflow-wrap:anywhere}
+.calcbox{background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.calcbox .res{font-size:14px}
+.calcbox .payrow{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
+.calcbox .payrow b{font:800 28px Manrope;color:#5ff0b0}
+.sec{font:700 13px Inter;color:var(--mut);margin:22px 0 10px}
+dialog{border:0;border-radius:22px;padding:0;width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:var(--sh2)}
+dialog::backdrop{background:rgba(5,10,30,.55);backdrop-filter:blur(3px)}
+dialog .dhead{border-radius:22px 22px 0 0}
+/* Auth */
+.auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100vh - 70px)}
+.authside{background:var(--navy);color:#fff;padding:64px 56px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.authside::before{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;background:radial-gradient(closest-side,rgba(33,85,255,.5),transparent)}
+.authside>*{position:relative}
+.authside ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+.authside li{display:flex;gap:12px;color:#c3cbe4}.authside li svg{color:#5ff0b0;margin-top:2px}
+.authform{padding:56px;display:flex;align-items:center;justify-content:center}
+.authform>div{width:100%;max-width:440px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:600;z-index:60;transition:transform .25s,opacity .25s,visibility .25s;display:flex;gap:10px;align-items:center;box-shadow:var(--sh2)}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+.cav{width:150px;height:150px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 52px Manrope;box-shadow:0 0 0 6px var(--ac2)}
+.clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0}
+.citem{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--bg2);color:var(--ink);text-decoration:none;min-height:60px}
+a.citem:hover{background:var(--ac2)}
+.citem .ic{width:40px;height:40px;border-radius:12px;background:var(--card);color:var(--ac);display:grid;place-items:center;flex:none}
+.citem b{display:block;font-weight:600;overflow-wrap:anywhere}.citem small{color:var(--mut);font-size:13px}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);color:var(--ink);transition:background .15s}
+.soc a:hover{background:var(--ac);color:#fff}
+.soc a.wa{background:#25d366;color:#fff}
+footer .soc a{background:rgba(255,255,255,.08);color:#fff}
+footer .soc a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}footer .soc a.li{background:#0a66c2}footer .soc a.wa{background:#25d366}
+
+.herosoc{display:flex;gap:12px;align-items:center;margin-top:34px;flex-wrap:wrap;color:#9aa5c7;font-size:14px}
+.sbtn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;font:600 14px Inter;text-decoration:none;color:#fff;min-height:44px}
+.sbtn svg{width:18px;height:18px}
+.sbtn.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}.sbtn.li{background:#0a66c2}.sbtn.wa{background:#25d366}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px}.sbtns .sbtn{justify-content:center;flex:1 1 130px}
+.hsoc{display:flex;gap:6px}.hsoc a{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.hsoc a svg{width:18px;height:18px}
+.hsoc a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}.hsoc a.li{background:#0a66c2}.hsoc a.wa{background:#25d366}
+.duo2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.steps3{list-style:none;padding:0;margin:26px 0;counter-reset:s;display:grid;gap:18px}
+.steps3 li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;counter-increment:s}
+.steps3 li::before{content:counter(s);grid-row:span 2;width:44px;height:44px;border-radius:14px;background:var(--ac);color:#fff;display:grid;place-items:center;font:800 18px Manrope}
+.steps3 b{font:700 18px Manrope}.steps3 span{color:var(--mut);font-size:15px}
+.ctry2{display:flex;gap:8px;flex-wrap:wrap}.ctry2 svg{width:16px;height:16px;border-radius:50%}
+.calcwrap.v{grid-template-columns:minmax(0,1fr)}
+.calcwrap.v .calcin,.calcwrap.v .calcout{padding:26px}
+.calcwrap.v .seg button{padding:8px 6px;font-size:14px;gap:6px}
+.calcout .k{font-size:14px;color:#9aa5c7}.calcout .v{font:800 clamp(40px,5vw,54px) Manrope,sans-serif;color:#5ff0b0;line-height:1.1;font-variant-numeric:tabular-nums}.calcout .t{font-size:14px;color:#c3cbe4;margin-top:4px}
+.adv{margin-top:14px}.adv summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ac)}
+.res.light{color:var(--mut);margin-top:6px}.res.light span:nth-child(even){color:var(--ink)}.res.light .tot{border-color:var(--line);color:var(--ink)}
+.ccard{padding:28px}.ccard .cav{width:64px;height:64px;font-size:22px;box-shadow:0 0 0 4px var(--ac2)}
+.ccard .clist{grid-template-columns:minmax(0,1fr);gap:8px;margin:20px 0 14px}
+@media(max-width:900px){.duo2{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media(max-width:600px){.hsoc{display:none}.brand small{display:none}.brand b{font-size:15px}.logo{display:none}}
+@media(max-width:1000px){
+  .hero .w,.calcwrap,.auth{grid-template-columns:minmax(0,1fr)}
+  .visual{min-height:420px;max-width:560px}
+  .how,.g3{grid-template-columns:minmax(0,1fr)}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;display:flex;overflow-x:auto;gap:6px}.side button{white-space:nowrap}
+  .authside{padding:40px 24px}.authform{padding:36px 20px}
+}
+@media(max-width:820px){
+  #burger{display:inline-flex}
+  .nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;padding:10px 16px 18px;border-bottom:1px solid var(--line);box-shadow:var(--sh)}
+  .nav.open{display:flex}.nav a.cta{margin:6px 0 0;justify-content:center}
+  .duo,.filters{grid-template-columns:minmax(0,1fr)}
+  section{padding:68px 0}
+  .ctaband{padding:34px 26px}
+}
+@media(max-width:600px){
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .calcin,.calcout{padding:24px}
+  .visual{min-height:380px}.vc.b{width:72%}.vc.c{width:52%}
+  .stats{gap:22px}
+  .tracklbl span:first-child{display:none}
+  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 16px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}
+  .dhead,.dbody{padding-left:18px;padding-right:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ CONFIGURATION ============
+  Renseignez ici les 2 clés de votre projet Supabase (voir LISEZMOI.md).
+  Tant qu'elles sont vides, le site tourne en MODE DÉMO (données fictives
+  stockées uniquement dans votre navigateur, pour tester).              -->
+<script>
+window.CONFIG = {
+  SUPABASE_URL: "",       // ex. "https://abcdxyz.supabase.co"
+  SUPABASE_ANON_KEY: ""   // clé "anon public" du projet
+};
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="f-FR" viewBox="0 0 30 30"><rect width="10" height="30" fill="#0055a4"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ef4135"/></symbol>
+  <symbol id="f-CH" viewBox="0 0 30 30"><rect width="30" height="30" fill="#da291c"/><rect x="12.5" y="6" width="5" height="18" fill="#fff"/><rect x="6" y="12.5" width="18" height="5" fill="#fff"/></symbol>
+  <symbol id="f-ES" viewBox="0 0 30 30"><rect width="30" height="30" fill="#aa151b"/><rect y="7.5" width="30" height="15" fill="#f1bf00"/></symbol>
+</svg>
+
+<div class="demo" id="demoBar" hidden><div class="w">
+  <b>Mode démo</b><span class="sm">Données fictives, enregistrées dans ce navigateur.</span>
+  <span class="sp sm">Voir comme</span><select id="demoAs" aria-label="Voir comme"></select>
+  <button class="btn ghost" id="demoReset">Réinitialiser</button>
+</div></div>
+
+<header class="top"><div class="w">
+  <label class="lang" title="Langue / Language"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="langSel" aria-label="Langue / Language"></select></label>
+  <a class="brand" href="#accueil">
+    <span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+    <span><b id="brandName">Axel Binder Dubois</b><small><span data-i>Immobilier · France · Suisse · Espagne</span></small></span>
+  </a>
+  <div class="hsoc" id="hSoc"></div>
+  <button class="btn ghost icon" id="burger" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" id="nav">
+    <a href="#accueil" data-v="accueil"><span data-i>Le programme</span></a>
+    <a href="#calculateur" data-v="calculateur"><span data-i>Calculateur</span></a>
+    <a href="#espace" data-v="espace" id="navEspace" hidden><span data-i>Mon espace</span></a>
+    <a href="#crm" data-v="crm" id="navCrm" hidden>CRM</a>
+    <a href="#contact" data-v="contact"><span data-i>Contact</span></a>
+    <a href="#connexion" data-v="connexion" id="navLogin"><span data-i>Connexion</span></a>
+    <a href="#inscription" class="cta" id="navJoin"><span data-i>Devenir apporteur</span></a>
+    <a href="#" id="navLogout" hidden><span data-i>Déconnexion</span></a>
+  </nav>
+</div></header>
+
+<!-- ===================== SITE PUBLIC ===================== -->
+<main class="view" id="v-accueil">
+  <div class="hero"><div class="w">
+    <div>
+      <div class="eyebrow"><span class="flags"><svg><use href="#f-FR"/></svg><svg><use href="#f-CH"/></svg><svg><use href="#f-ES"/></svg></span><span data-i>France · Suisse · Espagne</span></div>
+      <h1 data-ih="hero.h">Un propriétaire veut vendre&nbsp;? <em>Recommandez-le, touchez 10&nbsp;%.</em></h1>
+      <p class="lead" data-ih="hero.p">Vous me donnez le contact, la propriété est vendue, vous recevez <b style="color:#fff"><span data-i>10&nbsp;% de mes honoraires nets</span></b> à la signature.</p>
+      <div class="row"><a class="btn white lg" href="#inscription"><span data-i>Recommander un vendeur</span> <svg class="i arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn glass lg" href="#calculateur"><span data-i>Calculer mes gains</span></a></div>
+      <div class="herosoc"><span><span data-i>Suivez-moi</span></span><div id="heroSoc" class="row" style="gap:8px"></div></div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="vc a float">
+        <div class="house"><svg viewBox="0 0 300 130"><path d="M30 130V70l60-45 60 45v60z" fill="#2155ff"/><path d="M150 130V55l55-40 65 50v65z" fill="#1740d6"/><rect x="70" y="88" width="34" height="42" rx="3" fill="#fff"/><rect x="180" y="72" width="26" height="24" rx="3" fill="#bcd0ff"/><rect x="222" y="72" width="26" height="24" rx="3" fill="#bcd0ff"/><rect x="180" y="104" width="26" height="26" rx="3" fill="#bcd0ff"/><circle cx="35" cy="34" r="14" fill="#ffd166"/></svg></div>
+        <div class="row" style="gap:8px"><b style="font-family:Manrope"><span data-i>Maison · Annecy</span></b><span class="pill sp"><span data-i>En vente</span></span></div>
+        <div class="steps-mini"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i></div>
+        <div class="xs" style="color:#5b6478"><span data-i>Étape 5 sur 9 · Annonce en ligne</span></div>
+      </div>
+      <div class="vc b float2"><div class="k"><span data-i>Votre rémunération estimée</span></div><div class="v" style="color:#5ff0b0" dir="ltr">1 866 €</div><div class="k"><span data-i>10 % de mes honoraires nets</span></div></div>
+      <div class="vc c float"><div class="row" style="gap:10px"><span class="av2 ph" role="img" aria-label="Axel Binder Dubois"></span><div class="xs"><b>Axel Binder Dubois</b><br><span style="color:#5b6478"><span data-i>Premières visites samedi.</span></span></div></div></div>
+    </div>
+  </div></div>
+
+  <section id="fonctionnement"><div class="w duo2">
+    <div>
+      <span class="tagline"><span data-i>Comment ça marche</span></span>
+      <h2><span data-i>3 étapes, c'est tout.</span></h2>
+      <ol class="steps3">
+        <li><b><span data-i>Vous recommandez</span></b><span><span data-i>Créez votre espace et envoyez le contact d'un vendeur (avec son accord).</span></span></li>
+        <li><b><span data-i>Vente de la propriété</span></b><span><span data-i>Estimation, annonce, visites, négociation : je m'occupe de tout. Hors de mon secteur, un agent partenaire s'en charge.</span></span></li>
+        <li><b><span data-i>Vous êtes payé</span></b><span><span data-i>10&nbsp;% de mes honoraires nets à la signature de l'acte. Vous suivez chaque étape en ligne.</span></span></li>
+      </ol>
+      <div class="ctry2"><span class="pill"><svg viewBox="0 0 30 30"><use href="#f-FR"/></svg><span data-i><span data-i>France</span></span> · EUR</span><span class="pill"><svg viewBox="0 0 30 30"><use href="#f-CH"/></svg><span data-i><span data-i>Suisse</span></span> · CHF</span><span class="pill"><svg viewBox="0 0 30 30"><use href="#f-ES"/></svg><span data-i><span data-i>Espagne</span></span> · EUR</span></div>
+    </div>
+    <div class="calcwrap v" id="calculateur">
+      <div class="calcin">
+        <div style="display:grid;gap:14px">
+          <div><label><span data-i>Pays</span></label><div class="seg" id="cPays"></div></div>
+          <div><label><span data-i>Qui vend&nbsp;?</span></label><div class="seg" id="cScen"><button type="button" data-v="A" class="on"><span data-i>Moi</span></button><button type="button" data-v="B"><span data-i>Partenaire</span></button></div></div>
+        </div>
+        <label for="cPrix" style="margin-top:18px"><span data-i>Prix de vente</span></label>
+        <div class="bigin"><input id="cPrix" type="number" inputmode="decimal" value="450000" step="1000" min="0" aria-label="Prix de vente"><span id="cCur">EUR</span></div>
+        <input type="range" id="cRange" min="50000" max="3000000" step="5000" value="450000" aria-label="Prix de vente (curseur)">
+        <details class="adv"><summary><span data-i>Détail du calcul</span></summary>
+          <div class="f" style="margin-top:12px;max-width:220px"><label for="cTaux"><span data-i>Honoraires TTC</span> <span class="mut">(%)</span></label><input id="cTaux" type="number" inputmode="decimal" value="5" step="0.1" min="0"></div>
+          <div class="res light" id="cRes"></div>
+          <p class="xs mut" style="margin:10px 0 0"><span data-i>Estimation indicative :</span> <span id="cParams"></span>.</p>
+        </details>
+      </div>
+      <div class="calcout">
+        <div class="k"><span data-i>Vous gagnez</span></div><div class="v" id="cPay">–</div><div class="t" id="cWords"></div>
+        <a class="btn white" href="#inscription" style="margin-top:16px;width:100%"><span data-i>Je recommande un vendeur</span></a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band" id="faq"><div class="w" style="max-width:820px">
+    <div>
+      <span class="tagline"><span data-i>Questions fréquentes</span></span>
+      <h2><span data-i>L'essentiel</span></h2>
+      <div class="faq">
+        <details open><summary><span data-i>Quand suis-je payé ?</span></summary><p><span data-i>À la signature de l'acte, une fois les honoraires encaissés. Si la vente n'aboutit pas, rien n'est dû.</span></p></details>
+        <details><summary><span data-i>Qu'est-ce que « honoraires nets » ?</span></summary><p><span data-i>Les honoraires payés par le client, sans la TVA, multipliés par ma part réellement perçue. Vous recevez 10&nbsp;% de ce montant.</span></p></details>
+        <details><summary><span data-i>Que dois-je faire ?</span></summary><p><span data-i>Seulement transmettre le contact d'un propriétaire d'accord pour être appelé. Pas de visite, pas de négociation.</span></p></details>
+        <details><summary><span data-i>France, Suisse, Espagne : quelles règles ?</span></summary><p><span data-i>Une convention écrite est signée avant tout versement. TVA : 20&nbsp;% en France, 8,1&nbsp;% en Suisse, 21&nbsp;% en Espagne. La rémunération se déclare fiscalement ; un statut d'indépendant permet de facturer si l'activité est régulière.</span></p></details>
+      </div>
+      <p class="xs mut" style="margin-top:14px"><span data-i>Montants indicatifs et non contractuels. Seule la convention signée fait foi.</span></p>
+    </div>
+  </div></section>
+</main>
+
+<!-- ===================== CONNEXION / INSCRIPTION ===================== -->
+<main class="view" id="v-connexion"><div class="auth">
+  <div class="authside">
+    <span class="tagline" style="color:#7ea0ff"><span data-i>Espace apporteur</span></span>
+    <h2><span data-i>Recommandez, suivez, encaissez.</span></h2>
+    <ul>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i>Transmettez un vendeur en deux minutes</span></li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i>Suivez chaque étape de la vente et l'annonce en ligne</span></li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i>Voyez votre rémunération estimée en temps réel</span></li>
+      <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-i>Vos données ne sont visibles que par vous et votre conseiller</span></li>
+    </ul>
+  </div>
+  <div class="authform"><div>
+    <div class="seg f" id="authTabs">
+      <button class="on" data-t="login"><span data-i>Connexion</span></button>
+      <button data-t="signup"><span data-i>Créer mon espace</span></button>
+    </div>
+    <form id="fLogin">
+      <h2 style="font-size:30px"><span data-i>Bon retour&nbsp;!</span></h2>
+      <p class="mut"><span data-i>Connectez-vous pour suivre vos recommandations.</span></p>
+      <div class="f"><label for="lEmail"><span data-i>E-mail</span></label><input id="lEmail" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="lPass"><span data-i>Mot de passe</span></label><input id="lPass" type="password" autocomplete="current-password" required></div>
+      <button class="btn lg" type="submit" style="width:100%"><span data-i>Se connecter</span></button>
+      <button type="button" class="btn ghost" id="lForgot" style="width:100%;margin-top:10px"><span data-i>Mot de passe oublié&nbsp;?</span></button>
+      <div class="msg" id="lMsg"></div>
+    </form>
+    <form id="fSignup" hidden>
+      <h2 style="font-size:30px"><span data-i>Créer mon espace</span></h2>
+      <p class="mut"><span data-i>Gratuit, sans engagement.</span></p>
+      <div class="g2">
+        <div class="f"><label for="sNom"><span data-i>Nom et prénom</span></label><input id="sNom" required autocomplete="name"></div>
+        <div class="f"><label for="sTel"><span data-i>Téléphone</span></label><input id="sTel" type="tel" required autocomplete="tel"></div>
+      </div>
+      <div class="g2">
+        <div class="f"><label for="sPays"><span data-i>Pays de résidence</span></label><select id="sPays"><option value="FR" data-i>France</option><option value="CH" data-i>Suisse</option><option value="ES" data-i>Espagne</option></select></div>
+        <div class="f"><label for="sStatut"><span data-i>Statut</span></label><select id="sStatut"><option value="Particulier" data-i>Particulier</option><option value="Indépendant / auto-entrepreneur" data-i>Indépendant / auto-entrepreneur</option><option value="Société" data-i>Société</option><option value="Professionnel (notaire, artisan, gestionnaire…)" data-i>Professionnel (notaire, artisan, gestionnaire…)</option></select></div>
+      </div>
+      <div class="f"><label for="sEmail"><span data-i>E-mail</span></label><input id="sEmail" type="email" required autocomplete="email"></div>
+      <div class="f"><label for="sPass"><span data-i>Mot de passe</span> <span class="mut"><span data-i>(8 caractères minimum)</span></span></label><input id="sPass" type="password" minlength="8" required autocomplete="new-password"></div>
+      <div class="f"><label class="chk"><input type="checkbox" id="sCgu" required> <span data-i>J'accepte les conditions du programme : 10&nbsp;% des honoraires nets, versés après l'acte et l'encaissement, sous réserve d'une convention signée.</span></label></div>
+      <button class="btn lg" type="submit" style="width:100%"><span data-i>Créer mon espace</span></button>
+      <div class="msg" id="sMsg"></div>
+    </form>
+    <form id="fNewPass" hidden>
+      <h2 style="font-size:30px"><span data-i>Nouveau mot de passe</span></h2>
+      <div class="f"><label for="npPass"><span data-i>Nouveau mot de passe</span></label><input id="npPass" type="password" minlength="8" required autocomplete="new-password"></div>
+      <button class="btn lg" type="submit" style="width:100%"><span data-i>Enregistrer</span></button>
+      <div class="msg" id="npMsg"></div>
+    </form>
+  </div></div>
+</div></main>
+
+<!-- ===================== ESPACE APPORTEUR ===================== -->
+<main class="view app" id="v-espace"><div class="w">
+  <div class="apphead">
+    <div><h2 id="eHello"><span data-i>Mon espace</span></h2><p class="mut" style="margin:4px 0 0"><span data-i>Vos recommandations et l'avancement de chaque vente.</span></p></div>
+    <button class="btn ghost sp" id="openProfil"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i>Mon profil</span></button>
+    <button class="btn" id="openLead"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i>Nouvelle recommandation</span></button>
+  </div>
+  <div class="kpis" id="eKpis"></div>
+  <div class="leads" id="eList"></div>
+</div></main>
+
+<!-- ===================== CRM CONSEILLER ===================== -->
+<main class="view app" id="v-crm"><div class="w">
+  <div class="apphead">
+    <div><h2>Tableau de bord</h2><p class="mut" style="margin:4px 0 0">Visible uniquement par vous : tous vos apporteurs et toutes les ventes.</p></div>
+  </div>
+  <div class="kpis" id="kKpis"></div>
+  <div class="shell">
+    <div class="side" id="crmTabs">
+      <button class="on" data-t="pipe"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="18" rx="1.5"/><rect x="10" y="3" width="5" height="12" rx="1.5"/><rect x="17" y="3" width="4" height="8" rx="1.5"/></svg>Pipeline</button>
+      <button data-t="leads"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Liste<span class="cnt" id="cntLeads">0</span></button>
+      <button data-t="app"><svg class="i" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Apporteurs<span class="cnt" id="cntApps">0</span></button>
+      <button data-t="reg"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Réglages</button>
+    </div>
+    <div>
+      <div class="filters" id="filters">
+        <div class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="fQ" type="search" placeholder="Vendeur, ville, apporteur…" aria-label="Rechercher"></div>
+        <select id="fPays" aria-label="Pays"><option value="">Tous les pays</option><option value="FR">France</option><option value="CH">Suisse</option><option value="ES">Espagne</option></select>
+        <select id="fEtape" aria-label="Étape"><option value="">Toutes les étapes</option></select>
+        <select id="fApp" aria-label="Apporteur"><option value="">Tous les apporteurs</option></select>
+      </div>
+      <div id="t-pipe"><div class="kanban" id="kanban"></div></div>
+      <div id="t-leads" hidden>
+        <div class="panel"><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Vendeur / bien</th><th>Apporteur</th><th>Étape</th><th style="text-align:right">Prix</th><th style="text-align:right">Rémun. apporteur</th></tr></thead><tbody id="kRows"></tbody></table></div></div>
+        <div class="empty" id="kEmpty" hidden>Aucune recommandation pour ces filtres.</div>
+      </div>
+      <div id="t-app" hidden>
+        <div class="panel"><div class="scroll"><table class="stack"><thead><tr><th>Apporteur</th><th>Contact</th><th>Pays / statut</th><th style="text-align:right">Recos</th><th style="text-align:right">Signées</th><th style="text-align:right">À verser</th><th style="text-align:right">Versé</th></tr></thead><tbody id="aRows"></tbody></table></div></div>
+        <div class="empty" id="aEmpty" hidden>Aucun apporteur inscrit pour l'instant. Partagez le lien du site pour recruter vos premiers apporteurs.</div>
+      </div>
+      <form id="t-reg" hidden class="card">
+        <h3>Vos informations sur le site</h3>
+        <p class="mut sm">Affichées dans l'en-tête et le pied de page, visibles de tous.</p>
+        <div class="g2">
+          <div class="f"><label for="rNom">Nom affiché</label><input id="rNom"></div>
+          <div class="f"><label for="rTel">Téléphone</label><input id="rTel"></div>
+        </div>
+        <div class="g2">
+          <div class="f"><label for="rEmail">E-mail</label><input id="rEmail" type="email"></div>
+          <div class="f"><label for="rSplit">Ma part réseau par défaut <span class="mut">(%)</span></label><input id="rSplit" type="number" min="0" max="100" step="1"></div>
+        </div>
+        <div class="g2">
+          <div class="f"><label for="rTitre">Titre / spécialités</label><input id="rTitre"></div>
+          <div class="f"><label for="rZone">Secteur</label><input id="rZone"></div>
+        </div>
+        <div class="g3" style="gap:0 14px">
+          <div class="f"><label for="rWa">WhatsApp <span class="mut">(numéro)</span></label><input id="rWa" type="tel"></div>
+          <div class="f"><label for="rInsta">Instagram <span class="mut">(lien https)</span></label><input id="rInsta" type="url" placeholder="https://instagram.com/…"></div>
+          <div class="f"><label for="rLinked">LinkedIn <span class="mut">(lien https)</span></label><input id="rLinked" type="url" placeholder="https://linkedin.com/in/…"></div>
+        </div>
+        <div class="f"><label for="rMent">Mentions légales <span class="mut">(carte pro, RSAC, n° de registre, protection des données…)</span></label><textarea id="rMent" rows="4"></textarea></div>
+        <button class="btn" type="submit">Enregistrer</button>
+        <div class="msg" id="rMsg"></div>
+      </form>
+    </div>
+  </div>
+</div></main>
+
+<!-- ===================== Fiche suivi (tiroir) ===================== -->
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Fiche recommandation">
+  <div class="dhead"><div><h3 id="dTitle" style="margin:0">Recommandation</h3><div class="xs mut" id="dSub"></div></div><button class="btn ghost icon sp" id="dClose" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="dbody">
+    <div class="box" id="dInfo"></div>
+    <form id="fSuivi">
+      <div class="sec">Avancement</div>
+      <div class="g2">
+        <div class="f"><label for="dEtape">Étape</label><select id="dEtape"></select></div>
+        <div class="f"><label for="dScen">Qui vend&nbsp;?</label><select id="dScen"><option value="A">Moi (scénario A)</option><option value="B">Agent partenaire (scénario B)</option></select></div>
+      </div>
+      <div class="f"><label for="dUrl">Lien de l'annonce</label><input id="dUrl" type="url" placeholder="https://"></div>
+      <div class="g2">
+        <div class="f"><label for="dPrixAff">Prix affiché</label><input id="dPrixAff" type="number" min="0" step="1000"></div>
+        <div class="f"><label for="dPrixVente">Prix de vente final</label><input id="dPrixVente" type="number" min="0" step="1000"></div>
+      </div>
+      <div class="sec">Calcul de la rémunération</div>
+      <div class="g3" style="gap:0 14px">
+        <div class="f"><label for="dTaux">Honoraires TTC %</label><input id="dTaux" type="number" min="0" step="0.1"></div>
+        <div class="f"><label for="dTva">TVA %</label><input id="dTva" type="number" min="0" step="0.1"></div>
+        <div class="f"><label for="dSplit">Ma part réseau %</label><input id="dSplit" type="number" min="0" max="100"></div>
+      </div>
+      <div class="g2">
+        <div class="f"><label for="dPartage">Ma part si partage %</label><input id="dPartage" type="number" min="0" max="100"></div>
+        <div class="f"><label for="dApport">Taux apporteur %</label><input id="dApport" type="number" min="0" max="100" step="0.5"></div>
+      </div>
+      <div class="calcbox"><div class="res" id="dRes"></div><div class="payrow"><span>Apporteur</span><b id="dPay">–</b></div><div class="xs" style="color:#9aa5c7;margin-top:4px" id="dWords"></div></div>
+      <div class="f"><label for="dNote">Message pour l'apporteur <span class="mut">(visible dans son espace)</span></label><textarea id="dNote" rows="3" placeholder="Ex. : Mandat signé, photos prévues jeudi."></textarea></div>
+      <div class="row"><button class="btn" type="submit">Enregistrer le suivi</button><button type="button" class="btn danger sp" id="dDel">Supprimer</button></div>
+      <div class="msg" id="dMsg"></div>
+    </form>
+    <div class="sec" style="margin-top:30px">Historique</div>
+    <ul class="hist" id="dHist"></ul>
+  </div>
+</aside>
+
+<!-- ===================== Fenêtre : nouvelle recommandation ===================== -->
+<dialog id="dlgLead" aria-labelledby="dlgLeadT">
+  <form id="fLead">
+    <div class="dhead"><h3 id="dlgLeadT" style="margin:0"><span data-i>Nouvelle recommandation</span></h3><button type="button" class="btn ghost icon sp" data-close aria-label="Fermer"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="dbody">
+      <div class="sec" style="margin-top:0"><span data-i>Le propriétaire</span></div>
+      <div class="g2">
+        <div class="f"><label for="nNom"><span data-i>Nom</span></label><input id="nNom" required></div>
+        <div class="f"><label for="nTel"><span data-i>Téléphone</span></label><input id="nTel" type="tel" required></div>
+      </div>
+      <div class="f"><label for="nEmail"><span data-i>E-mail</span> <span class="mut"><span data-i>(facultatif)</span></span></label><input id="nEmail" type="email"></div>
+      <div class="sec"><span data-i>Le bien</span></div>
+      <div class="f"><label><span data-i>Pays</span></label><div class="seg" id="nPaysSeg"></div><input type="hidden" id="nPays" value="FR"></div>
+      <div class="g2">
+        <div class="f"><label for="nVille"><span data-i>Ville / code postal</span></label><input id="nVille" required></div>
+        <div class="f"><label for="nType"><span data-i>Type de bien</span></label><select id="nType"><option value="Appartement" data-i>Appartement</option><option value="Maison / villa" data-i>Maison / villa</option><option value="Terrain" data-i>Terrain</option><option value="Immeuble" data-i>Immeuble</option><option value="Local commercial" data-i>Local commercial</option><option value="Autre" data-i>Autre</option></select></div>
+      </div>
+      <div class="f"><label for="nPrix"><span data-i>Prix estimé</span> <span class="mut"><span data-i>(si connu)</span></span></label><input id="nPrix" type="number" inputmode="decimal" min="0" step="1000"></div>
+      <div class="f"><label for="nInfo"><span data-i>Informations utiles</span></label><textarea id="nInfo" rows="3" placeholder="Délai souhaité, situation, meilleur moment pour appeler…" data-ip></textarea></div>
+      <div class="f"><label class="chk"><input type="checkbox" id="nAccord" required> <span data-i>Le propriétaire est informé et d'accord pour être contacté.</span></label></div>
+      <button class="btn lg" type="submit" style="width:100%"><span data-i>Envoyer la recommandation</span></button>
+      <div class="msg" id="nMsg"></div>
+    </div>
+  </form>
+</dialog>
+
+<!-- ===================== Fenêtre : profil ===================== -->
+<dialog id="dlgProfil" aria-labelledby="dlgProfilT">
+  <form id="fProfil">
+    <div class="dhead"><h3 id="dlgProfilT" style="margin:0"><span data-i>Mon profil</span></h3><button type="button" class="btn ghost icon sp" data-close aria-label="Fermer"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="dbody">
+      <div class="g2">
+        <div class="f"><label for="pNom"><span data-i>Nom</span></label><input id="pNom" required></div>
+        <div class="f"><label for="pTel"><span data-i>Téléphone</span></label><input id="pTel" type="tel"></div>
+      </div>
+      <div class="g2">
+        <div class="f"><label for="pPays"><span data-i>Pays</span></label><select id="pPays"><option value="FR" data-i>France</option><option value="CH" data-i>Suisse</option><option value="ES" data-i>Espagne</option></select></div>
+        <div class="f"><label for="pStatut"><span data-i>Statut</span></label><select id="pStatut"><option value="Particulier" data-i>Particulier</option><option value="Indépendant / auto-entrepreneur" data-i>Indépendant / auto-entrepreneur</option><option value="Société" data-i>Société</option><option value="Professionnel (notaire, artisan, gestionnaire…)" data-i>Professionnel (notaire, artisan, gestionnaire…)</option></select></div>
+      </div>
+      <button class="btn" type="submit"><span data-i>Enregistrer</span></button>
+      <div class="msg" id="pMsg"></div>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span id="toastT"></span></div>
+
+<footer id="contact"><div class="w">
+  <div class="row" style="align-items:flex-start;gap:30px">
+    <div style="flex:1 1 320px"><b id="fName" style="font:800 18px Manrope">Axel Binder Dubois</b><br><span id="fRole"></span><br><span data-i>France · Suisse · Espagne</span></div>
+    <div style="flex:1 1 260px"><span id="fContact"></span><div class="soc" id="fSoc" style="margin-top:12px"></div><p id="fMent" style="white-space:pre-line;margin:8px 0 0"></p></div>
+  </div>
+  <p class="xs" style="margin:26px 0 0;border-top:1px solid rgba(255,255,255,.1);padding-top:18px">Site by <b>Axel Binder Dubois</b>.</p>
+</div></footer>
+
+<script>
+{
+/* ================= Constantes ================= */
+const PAYS = {
+  FR:{nom:"France",cur:"EUR",tva:20,taux:5,loc:"fr-FR",fl:"linear-gradient(90deg,#0055a4 33%,#fff 33% 66%,#ef4135 66%)",pts:["Honoraires TTC, TVA 20 %","Convention écrite avant tout versement","Loi Hoguet : l'apporteur transmet un contact, sans visite ni négociation"]},
+  CH:{nom:"Suisse",cur:"CHF",tva:8.1,taux:3,loc:"fr-CH",fl:"#da291c",pts:["Honoraires en CHF, TVA 8,1 %","Commission de courtage convenue par écrit","Rémunération à déclarer selon votre canton"]},
+  ES:{nom:"Espagne",cur:"EUR",tva:21,taux:4,loc:"fr-FR",fl:"linear-gradient(90deg,#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)",pts:["Honoraires en EUR, IVA 21 %","Agent inscrit au registre régional là où il est exigé (Catalogne…)","Rémunération à déclarer (factura si activité régulière)"]}
+};
+const ETAPES = [
+  ["recue","Reçue"],["contact","Vendeur contacté"],["estimation","Estimation"],
+  ["mandat","Mandat signé"],["en_vente","En vente"],["offre","Offre acceptée"],
+  ["compromis","Compromis signé"],["acte","Acte signé"],["paye","Rémunération versée"],["abandon","Sans suite"]
+];
+const ETAPE = Object.fromEntries(ETAPES);
+const IDX = Object.fromEntries(ETAPES.map((e,i)=>[e[0],i]));
+const COLS = ["#2155ff","#3b6cff","#5a7dff","#7b61ff","#0ea5e9","#f59e0b","#f97316","#0c9a5f","#0c9a5f","#9aa4bd"];
+const $ = id => document.getElementById(id);
+const I18N = {"D": {"Le programme": ["The programme", "El programa", "O programa", "计划介绍", "البرنامج"], "Calculateur": ["Calculator", "Calculadora", "Calculadora", "计算器", "الحاسبة"], "Mon espace": ["My space", "Mi espacio", "O meu espaço", "我的空间", "مساحتي"], "Contact": ["Contact", "Contacto", "Contacto", "联系", "اتصل بنا"], "Connexion": ["Log in", "Iniciar sesión", "Entrar", "登录", "تسجيل الدخول"], "Devenir apporteur": ["Become a referrer", "Hazte colaborador", "Torne-se angariador", "成为推荐人", "كن وسيطًا"], "Déconnexion": ["Log out", "Cerrar sesión", "Sair", "退出", "تسجيل الخروج"], "Immobilier · France · Suisse · Espagne": ["Real estate · France · Switzerland · Spain", "Inmobiliaria · Francia · Suiza · España", "Imobiliário · França · Suíça · Espanha", "房地产 · 法国 · 瑞士 · 西班牙", "عقارات · فرنسا · سويسرا · إسبانيا"], "France · Suisse · Espagne": ["France · Switzerland · Spain", "Francia · Suiza · España", "França · Suíça · Espanha", "法国 · 瑞士 · 西班牙", "فرنسا · سويسرا · إسبانيا"], "France": ["France", "Francia", "França", "法国", "فرنسا"], "Suisse": ["Switzerland", "Suiza", "Suíça", "瑞士", "سويسرا"], "Espagne": ["Spain", "España", "Espanha", "西班牙", "إسبانيا"], "Recommander un vendeur": ["Refer a seller", "Recomendar un vendedor", "Recomendar um vendedor", "推荐卖家", "رشّح بائعًا"], "Calculer mes gains": ["Calculate my earnings", "Calcular mis ganancias", "Calcular os meus ganhos", "计算我的收益", "احسب أرباحي"], "Suivez-moi": ["Follow me", "Sígueme", "Siga-me", "关注我", "تابعني"], "Maison · Annecy": ["House · Annecy", "Casa · Annecy", "Moradia · Annecy", "房屋 · 安纳西", "منزل · آنسي"], "Étape 5 sur 9 · Annonce en ligne": ["Step 5 of 9 · Listing online", "Paso 5 de 9 · Anuncio publicado", "Etapa 5 de 9 · Anúncio online", "第 5/9 步 · 房源已上线", "الخطوة 5 من 9 · الإعلان منشور"], "Votre rémunération estimée": ["Your estimated commission", "Tu comisión estimada", "A sua comissão estimada", "您的预估佣金", "عمولتك المقدّرة"], "10 % de mes honoraires nets": ["10% of my net fees", "10 % de mis honorarios netos", "10 % dos meus honorários líquidos", "我净佣金的 10%", "10% من صافي أتعابي"], "Premières visites samedi.": ["First viewings on Saturday.", "Primeras visitas el sábado.", "Primeiras visitas no sábado.", "周六首次看房。", "أولى الزيارات يوم السبت."], "Comment ça marche": ["How it works", "Cómo funciona", "Como funciona", "如何运作", "كيف يعمل"], "3 étapes, c'est tout.": ["3 steps, that's it.", "3 pasos, nada más.", "3 passos, e pronto.", "只需 3 步。", "3 خطوات فقط."], "Vous recommandez": ["You refer", "Tú recomiendas", "Você recomenda", "您推荐", "أنت ترشّح"], "Créez votre espace et envoyez le contact d'un vendeur (avec son accord).": ["Create your space and send a seller's contact (with their consent).", "Crea tu espacio y envía el contacto de un vendedor (con su consentimiento).", "Crie o seu espaço e envie o contacto de um vendedor (com o seu consentimento).", "创建您的空间，发送卖家的联系方式（需征得其同意）。", "أنشئ مساحتك وأرسل بيانات بائع (بموافقته)."], "Vente de la propriété": ["Sale of the property", "Venta de la propiedad", "Venda do imóvel", "房产出售", "بيع العقار"], "Estimation, annonce, visites, négociation : je m'occupe de tout. Hors de mon secteur, un agent partenaire s'en charge.": ["Valuation, listing, viewings, negotiation: I handle everything. Outside my area, a partner agent takes over.", "Tasación, anuncio, visitas, negociación: me encargo de todo. Fuera de mi zona, se ocupa un agente colaborador.", "Avaliação, anúncio, visitas, negociação: trato de tudo. Fora da minha zona, um agente parceiro assume.", "估价、挂牌、看房、谈判：全部由我负责。超出我的区域时，由合作经纪人接手。", "التقييم، الإعلان، الزيارات، التفاوض: أتولى كل شيء. خارج منطقتي يتولاه وكيل شريك."], "Vous êtes payé": ["You get paid", "Cobras", "Você recebe", "您获得报酬", "تحصل على أجرك"], "10 % de mes honoraires nets à la signature de l'acte. Vous suivez chaque étape en ligne.": ["10% of my net fees when the deed is signed. You follow every step online.", "El 10 % de mis honorarios netos en la firma de la escritura. Sigues cada paso en línea.", "10 % dos meus honorários líquidos na assinatura da escritura. Acompanha cada etapa online.", "签署契约时获得我净佣金的 10%。每一步都可在线跟进。", "10% من صافي أتعابي عند توقيع العقد. تتابع كل خطوة عبر الإنترنت."], "Pays": ["Country", "País", "País", "国家", "البلد"], "Qui vend ?": ["Who sells?", "¿Quién vende?", "Quem vende?", "谁来卖？", "من يبيع؟"], "Moi": ["Me", "Yo", "Eu", "我", "أنا"], "Partenaire": ["Partner", "Colaborador", "Parceiro", "合作伙伴", "شريك"], "Prix de vente": ["Sale price", "Precio de venta", "Preço de venda", "售价", "سعر البيع"], "Détail du calcul": ["Calculation details", "Detalle del cálculo", "Detalhe do cálculo", "计算明细", "تفاصيل الحساب"], "Honoraires TTC": ["Fees incl. VAT", "Honorarios con IVA", "Honorários com IVA", "含税佣金", "الأتعاب شاملة الضريبة"], "Estimation indicative :": ["Indicative estimate:", "Estimación orientativa:", "Estimativa indicativa:", "参考估算：", "تقدير إرشادي:"], "Vous gagnez": ["You earn", "Ganas", "Você ganha", "您可赚取", "تربح"], "Je recommande un vendeur": ["I refer a seller", "Recomiendo un vendedor", "Recomendo um vendedor", "我要推荐卖家", "أرشّح بائعًا"], "TVA": ["VAT", "IVA", "IVA", "增值税", "الضريبة"], "Honoraires HT": ["Fees excl. VAT", "Honorarios sin IVA", "Honorários sem IVA", "不含税佣金", "الأتعاب دون ضريبة"], "Ma part du partage": ["My share of the split", "Mi parte del reparto", "A minha parte da partilha", "我的分成", "حصتي من التقاسم"], "Ma part réseau": ["My network share", "Mi parte de red", "A minha parte de rede", "我的网络分成", "حصتي من الشبكة"], "Mes honoraires nets": ["My net fees", "Mis honorarios netos", "Os meus honorários líquidos", "我的净佣金", "صافي أتعابي"], "apporteur": ["referrer", "colaborador", "angariador", "推荐人", "الوسيط"], "Questions fréquentes": ["FAQ", "Preguntas frecuentes", "Perguntas frequentes", "常见问题", "الأسئلة الشائعة"], "L'essentiel": ["The essentials", "Lo esencial", "O essencial", "要点", "الأساسيات"], "Quand suis-je payé ?": ["When do I get paid?", "¿Cuándo cobro?", "Quando recebo?", "我什么时候拿到报酬？", "متى أحصل على أجري؟"], "À la signature de l'acte, une fois les honoraires encaissés. Si la vente n'aboutit pas, rien n'est dû.": ["When the deed is signed and the fees are collected. If the sale falls through, nothing is owed.", "En la firma de la escritura, una vez cobrados los honorarios. Si la venta no se cierra, no se debe nada.", "Na assinatura da escritura, depois de recebidos os honorários. Se a venda não se concretizar, nada é devido.", "在签署契约并收到佣金后支付。如果交易未成，则无需支付。", "عند توقيع العقد بعد تحصيل الأتعاب. إذا لم تتم البيعة فلا شيء مستحق."], "Qu'est-ce que « honoraires nets » ?": ["What are \"net fees\"?", "¿Qué son los «honorarios netos»?", "O que são «honorários líquidos»?", "什么是\"净佣金\"？", "ما المقصود بـ«صافي الأتعاب»؟"], "Les honoraires payés par le client, sans la TVA, multipliés par ma part réellement perçue. Vous recevez 10 % de ce montant.": ["The fees paid by the client, excluding VAT, multiplied by the share I actually receive. You get 10% of that amount.", "Los honorarios pagados por el cliente, sin IVA, multiplicados por la parte que realmente percibo. Recibes el 10 % de esa cantidad.", "Os honorários pagos pelo cliente, sem IVA, multiplicados pela parte que realmente recebo. Recebe 10 % desse valor.", "客户支付的佣金（不含税）乘以我实际获得的比例。您获得该金额的 10%。", "الأتعاب التي يدفعها العميل دون الضريبة، مضروبة في الحصة التي أحصل عليها فعليًا. تحصل على 10% من هذا المبلغ."], "Que dois-je faire ?": ["What do I have to do?", "¿Qué tengo que hacer?", "O que tenho de fazer?", "我需要做什么？", "ماذا عليّ أن أفعل؟"], "Seulement transmettre le contact d'un propriétaire d'accord pour être appelé. Pas de visite, pas de négociation.": ["Just pass on the contact of an owner who agrees to be called. No viewings, no negotiation.", "Solo pasar el contacto de un propietario que acepte ser llamado. Sin visitas ni negociación.", "Apenas passar o contacto de um proprietário que aceite ser contactado. Sem visitas, sem negociação.", "只需提供同意被联系的业主的联系方式。无需看房，无需谈判。", "فقط أرسل بيانات مالك يوافق على الاتصال به. لا زيارات ولا تفاوض."], "France, Suisse, Espagne : quelles règles ?": ["France, Switzerland, Spain: what are the rules?", "Francia, Suiza, España: ¿qué normas?", "França, Suíça, Espanha: que regras?", "法国、瑞士、西班牙：有哪些规定？", "فرنسا، سويسرا، إسبانيا: ما القواعد؟"], "Une convention écrite est signée avant tout versement. TVA : 20 % en France, 8,1 % en Suisse, 21 % en Espagne. La rémunération se déclare fiscalement ; un statut d'indépendant permet de facturer si l'activité est régulière.": ["A written agreement is signed before any payment. VAT: 20% in France, 8.1% in Switzerland, 21% in Spain. The commission must be declared for tax; self-employed status lets you invoice if you refer regularly.", "Se firma un convenio por escrito antes de cualquier pago. IVA: 20 % en Francia, 8,1 % en Suiza, 21 % en España. La comisión debe declararse a Hacienda; darse de alta como autónomo permite facturar si la actividad es habitual.", "É assinado um acordo escrito antes de qualquer pagamento. IVA: 20 % em França, 8,1 % na Suíça, 21 % em Espanha. A comissão deve ser declarada; o estatuto de trabalhador independente permite faturar se a atividade for regular.", "任何付款前均需签署书面协议。增值税：法国 20%，瑞士 8.1%，西班牙 21%。佣金需依法申报纳税；如经常推荐，可登记为个体经营者开具发票。", "يُوقَّع اتفاق مكتوب قبل أي دفعة. الضريبة: 20% في فرنسا، 8.1% في سويسرا، 21% في إسبانيا. يجب التصريح بالعمولة ضريبيًا، ويتيح وضع العامل المستقل إصدار الفواتير إذا كان النشاط منتظمًا."], "Montants indicatifs et non contractuels. Seule la convention signée fait foi.": ["Amounts are indicative and non-binding. Only the signed agreement is binding.", "Importes orientativos y no contractuales. Solo el convenio firmado es vinculante.", "Valores indicativos e não contratuais. Só o acordo assinado é vinculativo.", "金额仅供参考，不具合同效力。以签署的协议为准。", "المبالغ إرشادية وغير ملزمة. الاتفاق الموقّع وحده هو المرجع."], "Votre interlocuteur": ["Your contact", "Tu contacto", "O seu contacto", "您的联系人", "جهة اتصالك"], "Appeler": ["Call", "Llamar", "Ligar", "致电", "اتصال"], "E-mail": ["Email", "Correo electrónico", "E-mail", "电子邮件", "البريد الإلكتروني"], "Secteur": ["Area", "Zona", "Zona", "区域", "المنطقة"], "Créer mon espace apporteur": ["Create my referrer space", "Crear mi espacio de colaborador", "Criar o meu espaço de angariador", "创建我的推荐人空间", "أنشئ مساحتي كوسيط"], "Études supérieures en immobilier · Marchand de biens · Transaction": ["Real estate studies · Property dealer · Transactions", "Estudios superiores inmobiliarios · Compraventa · Transacciones", "Estudos superiores em imobiliário · Compra e venda · Transações", "房地产高等教育 · 房产买卖 · 交易", "دراسات عليا في العقارات · تجارة العقارات · المعاملات"], "Drôme, France · Suisse · Espagne": ["Drôme, France · Switzerland · Spain", "Drôme, Francia · Suiza · España", "Drôme, França · Suíça · Espanha", "德龙省（法国）· 瑞士 · 西班牙", "دروم، فرنسا · سويسرا · إسبانيا"], "Espace apporteur": ["Referrer space", "Espacio colaborador", "Espaço do angariador", "推荐人空间", "مساحة الوسيط"], "Recommandez, suivez, encaissez.": ["Refer, track, get paid.", "Recomienda, sigue, cobra.", "Recomende, acompanhe, receba.", "推荐、跟进、收款。", "رشّح، تابع، اقبض."], "Transmettez un vendeur en deux minutes": ["Refer a seller in two minutes", "Recomienda un vendedor en dos minutos", "Recomende um vendedor em dois minutos", "两分钟内推荐卖家", "رشّح بائعًا في دقيقتين"], "Suivez chaque étape de la vente et l'annonce en ligne": ["Follow every step of the sale and the online listing", "Sigue cada paso de la venta y el anuncio en línea", "Acompanhe cada etapa da venda e o anúncio online", "跟进每个销售步骤和在线房源", "تابع كل مراحل البيع والإعلان عبر الإنترنت"], "Voyez votre rémunération estimée en temps réel": ["See your estimated commission in real time", "Ve tu comisión estimada en tiempo real", "Veja a sua comissão estimada em tempo real", "实时查看预估佣金", "اطّلع على عمولتك المقدّرة لحظة بلحظة"], "Vos données ne sont visibles que par vous et votre conseiller": ["Your data is visible only to you and your advisor", "Tus datos solo los ves tú y tu asesor", "Os seus dados só são visíveis para si e para o seu consultor", "您的数据仅您和您的顾问可见", "بياناتك لا يراها سواك ومستشارك"], "Créer mon espace": ["Create my space", "Crear mi espacio", "Criar o meu espaço", "创建我的空间", "أنشئ مساحتي"], "Bon retour !": ["Welcome back!", "¡Hola de nuevo!", "Bem-vindo de volta!", "欢迎回来！", "مرحبًا بعودتك!"], "Connectez-vous pour suivre vos recommandations.": ["Log in to follow your referrals.", "Inicia sesión para seguir tus recomendaciones.", "Inicie sessão para acompanhar as suas recomendações.", "登录以跟进您的推荐。", "سجّل الدخول لمتابعة ترشيحاتك."], "Mot de passe": ["Password", "Contraseña", "Palavra-passe", "密码", "كلمة المرور"], "Se connecter": ["Log in", "Entrar", "Entrar", "登录", "دخول"], "Mot de passe oublié ?": ["Forgot password?", "¿Olvidaste la contraseña?", "Esqueceu a palavra-passe?", "忘记密码？", "نسيت كلمة المرور؟"], "Gratuit, sans engagement.": ["Free, no commitment.", "Gratis y sin compromiso.", "Grátis e sem compromisso.", "免费，无任何义务。", "مجانًا ودون أي التزام."], "Nom et prénom": ["Full name", "Nombre y apellidos", "Nome completo", "姓名", "الاسم الكامل"], "Téléphone": ["Phone", "Teléfono", "Telefone", "电话", "الهاتف"], "Pays de résidence": ["Country of residence", "País de residencia", "País de residência", "居住国家", "بلد الإقامة"], "Statut": ["Status", "Situación", "Estatuto", "身份", "الصفة"], "(8 caractères minimum)": ["(8 characters minimum)", "(mínimo 8 caracteres)", "(mínimo 8 caracteres)", "（至少 8 个字符）", "(8 أحرف على الأقل)"], "J'accepte les conditions du programme : 10 % des honoraires nets, versés après l'acte et l'encaissement, sous réserve d'une convention signée.": ["I accept the programme terms: 10% of net fees, paid after the deed and collection, subject to a signed agreement.", "Acepto las condiciones del programa: 10 % de los honorarios netos, pagados tras la escritura y el cobro, sujeto a un convenio firmado.", "Aceito as condições do programa: 10 % dos honorários líquidos, pagos após a escritura e o recebimento, mediante acordo assinado.", "我接受计划条款：净佣金的 10%，在签约并收款后支付，以签署协议为准。", "أوافق على شروط البرنامج: 10% من صافي الأتعاب، تُدفع بعد العقد والتحصيل، رهنًا باتفاق موقّع."], "Nouveau mot de passe": ["New password", "Nueva contraseña", "Nova palavra-passe", "新密码", "كلمة مرور جديدة"], "Enregistrer": ["Save", "Guardar", "Guardar", "保存", "حفظ"], "Particulier": ["Private individual", "Particular", "Particular", "个人", "فرد"], "Indépendant / auto-entrepreneur": ["Self-employed", "Autónomo", "Trabalhador independente", "个体经营者", "عامل مستقل"], "Société": ["Company", "Empresa", "Empresa", "公司", "شركة"], "Professionnel (notaire, artisan, gestionnaire…)": ["Professional (notary, tradesperson, manager…)", "Profesional (notario, artesano, administrador…)", "Profissional (notário, artesão, gestor…)", "专业人士（公证人、工匠、物业经理…）", "مهني (كاتب عدل، حرفي، مدير…)"], "Appartement": ["Apartment", "Piso", "Apartamento", "公寓", "شقة"], "Maison / villa": ["House / villa", "Casa / chalet", "Moradia / vivenda", "独栋 / 别墅", "منزل / فيلا"], "Terrain": ["Land", "Terreno", "Terreno", "土地", "أرض"], "Immeuble": ["Building", "Edificio", "Prédio", "整栋楼", "عمارة"], "Local commercial": ["Commercial premises", "Local comercial", "Espaço comercial", "商铺", "محل تجاري"], "Autre": ["Other", "Otro", "Outro", "其他", "أخرى"], "Bien": ["Property", "Inmueble", "Imóvel", "房产", "عقار"], "Vos recommandations et l'avancement de chaque vente.": ["Your referrals and the progress of each sale.", "Tus recomendaciones y el avance de cada venta.", "As suas recomendações e o progresso de cada venda.", "您的推荐及每笔交易的进展。", "ترشيحاتك وتقدّم كل عملية بيع."], "Mon profil": ["My profile", "Mi perfil", "O meu perfil", "我的资料", "ملفي"], "Nouvelle recommandation": ["New referral", "Nueva recomendación", "Nova recomendação", "新推荐", "ترشيح جديد"], "Bonjour": ["Hello", "Hola", "Olá", "您好", "مرحبًا"], "Recommandations": ["Referrals", "Recomendaciones", "Recomendações", "推荐数", "الترشيحات"], "Ventes en cours": ["Sales in progress", "Ventas en curso", "Vendas em curso", "进行中的交易", "مبيعات جارية"], "Ventes signées": ["Signed sales", "Ventas firmadas", "Vendas assinadas", "已签约交易", "مبيعات موقّعة"], "Rémunération estimée": ["Estimated commission", "Comisión estimada", "Comissão estimada", "预估佣金", "العمولة المقدّرة"], "Déjà versé": ["Already paid", "Ya pagado", "Já pago", "已支付", "المدفوع"], "Propriétaire :": ["Owner:", "Propietario:", "Proprietário:", "业主：", "المالك:"], "envoyé le": ["sent on", "enviado el", "enviado em", "发送于", "أُرسل في"], "Prix affiché": ["Listed price", "Precio publicado", "Preço anunciado", "挂牌价", "السعر المعلن"], "Vendu": ["Sold", "Vendido", "Vendido", "成交价", "بيع بـ"], "Voir l'annonce": ["View listing", "Ver anuncio", "Ver anúncio", "查看房源", "عرض الإعلان"], "Votre rémunération": ["Your commission", "Tu comisión", "A sua comissão", "您的佣金", "عمولتك"], "Estimation": ["Estimate", "Estimación", "Estimativa", "预估", "تقدير"], "Rémunération calculée après l'estimation": ["Commission calculated after the valuation", "Comisión calculada tras la tasación", "Comissão calculada após a avaliação", "估价后计算佣金", "تُحسب العمولة بعد التقييم"], "Voir l'historique": ["View history", "Ver historial", "Ver histórico", "查看历史", "عرض السجل"], "Dossier clos": ["Closed", "Expediente cerrado", "Processo encerrado", "已结案", "ملف مغلق"], "Étape {i} sur 9": ["Step {i} of 9", "Paso {i} de 9", "Etapa {i} de 9", "第 {i}/9 步", "الخطوة {i} من 9"], "Prochaine étape :": ["Next step:", "Siguiente paso:", "Próxima etapa:", "下一步：", "الخطوة التالية:"], "Terminé 🎉": ["Done 🎉", "Terminado 🎉", "Concluído 🎉", "完成 🎉", "تم 🎉"], "Reçue": ["Received", "Recibida", "Recebida", "已收到", "مستلم"], "Vendeur contacté": ["Seller contacted", "Vendedor contactado", "Vendedor contactado", "已联系卖家", "تم الاتصال بالبائع"], "Mandat signé": ["Mandate signed", "Mandato firmado", "Mediação assinada", "委托已签", "تم توقيع التفويض"], "En vente": ["On sale", "En venta", "À venda", "在售", "معروض للبيع"], "Offre acceptée": ["Offer accepted", "Oferta aceptada", "Proposta aceite", "报价已接受", "تم قبول العرض"], "Compromis signé": ["Preliminary contract signed", "Contrato de arras firmado", "CPCV assinado", "预售合同已签", "تم توقيع العقد الأولي"], "Acte signé": ["Deed signed", "Escritura firmada", "Escritura assinada", "契约已签", "تم توقيع العقد النهائي"], "Rémunération versée": ["Commission paid", "Comisión pagada", "Comissão paga", "佣金已支付", "تم دفع العمولة"], "Sans suite": ["Closed without sale", "Sin continuidad", "Sem seguimento", "未成交", "لم يتم"], "Votre première recommandation": ["Your first referral", "Tu primera recomendación", "A sua primeira recomendação", "您的第一个推荐", "ترشيحك الأول"], "Vous connaissez quelqu'un qui veut vendre ? Transmettez son contact en deux minutes.": ["Know someone who wants to sell? Send their contact in two minutes.", "¿Conoces a alguien que quiera vender? Envía su contacto en dos minutos.", "Conhece alguém que quer vender? Envie o contacto em dois minutos.", "认识想卖房的人吗？两分钟内发送其联系方式。", "هل تعرف شخصًا يريد البيع؟ أرسل بياناته في دقيقتين."], "Le propriétaire": ["The owner", "El propietario", "O proprietário", "业主", "المالك"], "Nom": ["Name", "Nombre", "Nome", "姓名", "الاسم"], "(facultatif)": ["(optional)", "(opcional)", "(opcional)", "（可选）", "(اختياري)"], "Le bien": ["The property", "El inmueble", "O imóvel", "房产", "العقار"], "Ville / code postal": ["City / postcode", "Ciudad / código postal", "Cidade / código postal", "城市 / 邮编", "المدينة / الرمز البريدي"], "Type de bien": ["Property type", "Tipo de inmueble", "Tipo de imóvel", "房产类型", "نوع العقار"], "Prix estimé": ["Estimated price", "Precio estimado", "Preço estimado", "预估价格", "السعر التقديري"], "(si connu)": ["(if known)", "(si se conoce)", "(se souber)", "（如已知）", "(إن كان معروفًا)"], "Informations utiles": ["Useful information", "Información útil", "Informações úteis", "补充信息", "معلومات مفيدة"], "Délai souhaité, situation, meilleur moment pour appeler…": ["Desired timeline, situation, best time to call…", "Plazo deseado, situación, mejor momento para llamar…", "Prazo pretendido, situação, melhor altura para ligar…", "期望时间、情况、最佳致电时间…", "المدة المرغوبة، الوضع، أفضل وقت للاتصال…"], "Le propriétaire est informé et d'accord pour être contacté.": ["The owner is informed and agrees to be contacted.", "El propietario está informado y acepta ser contactado.", "O proprietário está informado e aceita ser contactado.", "业主已知情并同意被联系。", "المالك على علم ويوافق على التواصل معه."], "Envoyer la recommandation": ["Send referral", "Enviar recomendación", "Enviar recomendação", "发送推荐", "أرسل الترشيح"], "Merci ! Recommandation envoyée.": ["Thank you! Referral sent.", "¡Gracias! Recomendación enviada.", "Obrigado! Recomendação enviada.", "谢谢！推荐已发送。", "شكرًا! تم إرسال الترشيح."], "Profil mis à jour": ["Profile updated", "Perfil actualizado", "Perfil atualizado", "资料已更新", "تم تحديث الملف"], "Connecté": ["Logged in", "Sesión iniciada", "Sessão iniciada", "已登录", "تم تسجيل الدخول"], "Bienvenue ! Votre espace est prêt.": ["Welcome! Your space is ready.", "¡Bienvenido! Tu espacio está listo.", "Bem-vindo! O seu espaço está pronto.", "欢迎！您的空间已准备就绪。", "أهلًا! مساحتك جاهزة."], "Mot de passe modifié": ["Password changed", "Contraseña cambiada", "Palavra-passe alterada", "密码已修改", "تم تغيير كلمة المرور"], "E-mail ou mot de passe incorrect.": ["Incorrect email or password.", "Correo o contraseña incorrectos.", "E-mail ou palavra-passe incorretos.", "邮箱或密码错误。", "البريد أو كلمة المرور غير صحيحة."], "Saisissez d'abord votre e-mail.": ["Enter your email first.", "Introduce primero tu correo.", "Introduza primeiro o seu e-mail.", "请先输入您的邮箱。", "أدخل بريدك الإلكتروني أولًا."], "Un e-mail de réinitialisation vous a été envoyé.": ["A reset email has been sent.", "Te hemos enviado un correo para restablecerla.", "Foi-lhe enviado um e-mail de redefinição.", "重置邮件已发送。", "تم إرسال بريد لإعادة التعيين."], "Compte créé ! Confirmez votre adresse via l'e-mail reçu, puis connectez-vous.": ["Account created! Confirm your address via the email you received, then log in.", "¡Cuenta creada! Confirma tu dirección con el correo recibido y luego inicia sesión.", "Conta criada! Confirme o seu endereço através do e-mail recebido e depois inicie sessão.", "账户已创建！请通过收到的邮件确认地址，然后登录。", "تم إنشاء الحساب! أكّد عنوانك عبر البريد المستلم ثم سجّل الدخول."], "Envoi impossible :": ["Could not send:", "No se pudo enviar:", "Não foi possível enviar:", "发送失败：", "تعذّر الإرسال:"], "Langue": ["Language", "Idioma", "Idioma", "语言", "اللغة"]}, "H": {"hero.h": ["Un propriétaire veut vendre&nbsp;? \u003cem>Recommandez-le, touchez 10&nbsp;%.\u003c/em>", "A homeowner wants to sell? \u003cem>Refer them, earn 10%.\u003c/em>", "¿Un propietario quiere vender? \u003cem>Recomiéndalo y gana un 10&nbsp;%.\u003c/em>", "Um proprietário quer vender? \u003cem>Recomende-o e ganhe 10&nbsp;%.\u003c/em>", "有业主想卖房？\u003cem>推荐给我，赚取 10%。\u003c/em>", "مالك يريد البيع؟ \u003cem>رشّحه واربح 10%.\u003c/em>"], "hero.p": ["Vous me donnez le contact, la propriété est vendue, vous recevez \u003cb style=\"color:#fff\">10&nbsp;% de mes honoraires nets\u003c/b> à la signature.", "You give me the contact, the property gets sold, you receive \u003cb style=\"color:#fff\">10% of my net fees\u003c/b> at signing.", "Tú me das el contacto, la propiedad se vende y tú recibes \u003cb style=\"color:#fff\">el 10&nbsp;% de mis honorarios netos\u003c/b> en la firma.", "Dá-me o contacto, o imóvel é vendido e recebe \u003cb style=\"color:#fff\">10&nbsp;% dos meus honorários líquidos\u003c/b> na escritura.", "您提供联系方式，房产售出后，签约时您获得\u003cb style=\"color:#fff\">我净佣金的 10%\u003c/b>。", "أنت تعطيني جهة الاتصال، يُباع العقار، وتحصل على \u003cb style=\"color:#fff\">10% من صافي أتعابي\u003c/b> عند التوقيع."]}};
+const LANGS=[["fr","Français"],["en","English"],["es","Español"],["pt","Português"],["zh","中文"],["ar","العربية"]];
+const LOCS={fr:"fr-FR",en:"en-GB",es:"es-ES",pt:"pt-PT",zh:"zh-CN",ar:"ar-u-nu-latn"};
+let LANG=(()=>{ try{ const v=localStorage.getItem("lang"); if(v&&LOCS[v]) return v; }catch{} const n=(navigator.language||"fr").slice(0,2).toLowerCase(); return LOCS[n]?n:"fr"; })();
+const LI=()=>["en","es","pt","zh","ar"].indexOf(LANG);
+const tr=(fr,vars)=>{ const k=String(fr??"").replace(/\u00a0/g," ").trim(); let o=LANG==="fr"?k:(I18N.D[k]?.[LI()]??k); if(vars) for(const v in vars) o=o.replace("{"+v+"}",vars[v]); return o; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => { const n = parseFloat(v); return isNaN(n) ? null : n; };
+const money = (n,p="FR") => n==null ? "–" : new Intl.NumberFormat(LANG==="fr"?(PAYS[p]?.loc||"fr-FR"):LOCS[LANG],{style:"currency",currency:PAYS[p]?.cur||"EUR",maximumFractionDigits:n%1?2:0}).format(n);
+const r2 = n => Math.round(n*100)/100;
+const date = s => s ? new Date(s).toLocaleDateString(LOCS[LANG],{day:"numeric",month:"short",year:"numeric"}) : "";
+const safeUrl = u => /^https:\/\//i.test(u||"") ? u : "";
+const tot = () => ({});
+const addT = (t,p,v) => { const c=PAYS[p]?.cur||"EUR"; t[c]=(t[c]||0)+v; };
+const fmtT = t => { const k=Object.keys(t).filter(c=>Math.round(t[c])); return k.length ? k.map(c=>new Intl.NumberFormat(LOCS[LANG],{style:"currency",currency:c,maximumFractionDigits:0}).format(Math.round(t[c]))).join(" + ") : new Intl.NumberFormat(LOCS[LANG],{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(0); };
+const show = (el,txt,ok) => { el.textContent = txt; el.className = "msg on " + (ok ? "ok" : "err"); };
+const initials = s => (s||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const hue = s => { let h=0; for(const c of String(s)) h=(h*31+c.charCodeAt(0))%360; return `hsl(${h} 62% 48%)`; };
+const flag = p => `<svg viewBox="0 0 30 30"><use href="#f-${esc(p)}"/></svg>`;
+const I = {
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  coins:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  wallet:'<path d="M20 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/><path d="M17 13h.01"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  pin:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  trend:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24">${I[n]}</svg>`;
+let toastTm;
+const toast = t => { $("toastT").textContent=t; $("toast").classList.add("on"); clearTimeout(toastTm); toastTm=setTimeout(()=>$("toast").classList.remove("on"),3200); };
+
+/* ================= Calcul ================= */
+function calc(o){
+  const prix=o.prix||0, ttc=prix*(o.taux||0)/100, ht=ttc/(1+(o.tva||0)/100);
+  const base = o.scen==="B" ? ht*(o.partage??30)/100 : ht;
+  const net = base*(o.split??70)/100;
+  return {prix, ttc, tvaM:ttc-ht, ht, base, net, pay: net*(o.apport??10)/100};
+}
+function lettres(n,ch){
+  const u=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"];
+  const d=["","dix","vingt","trente","quarante","cinquante","soixante"];
+  const c100=x=>{ if(x<20) return u[x]; const t=Math.floor(x/10), r=x%10;
+    if(ch && t>=7){ const w={7:"septante",8:"huitante",9:"nonante"}[t]; return r===0?w:r===1?w+"-et-un":w+"-"+u[r]; }
+    if(t===7) return "soixante"+(r===1?"-et-onze":"-"+u[10+r]);
+    if(t===9) return "quatre-vingt-"+u[10+r];
+    if(t===8) return r===0?"quatre-vingts":"quatre-vingt-"+u[r];
+    return r===0?d[t]:r===1?d[t]+"-et-un":d[t]+"-"+u[r]; };
+  const c1000=x=>{ const c=Math.floor(x/100), r=x%100; let s=c?(c===1?"cent":u[c]+"-cent"+(r?"":"s")):""; if(r) s+=(s?"-":"")+c100(r); return s; };
+  if(!n) return "zéro";
+  const m=Math.floor(n/1e6), k=Math.floor(n%1e6/1000), r=n%1000, p=[];
+  if(m) p.push(c1000(m)+"-million"+(m>1?"s":""));
+  if(k) p.push(k===1?"mille":c1000(k).replace(/cents$/,"cent")+"-mille");
+  if(r) p.push(c1000(r));
+  return p.join("-");
+}
+function enLettres(v,p){
+  const ch=p==="CH", e=Math.floor(v+1e-9), c=Math.round((v-e)*100);
+  let s=lettres(e,ch)+" "+(ch?(e>1?"francs suisses":"franc suisse"):(e>1?"euros":"euro"));
+  if(c) s+=" et "+lettres(c,ch)+" centime"+(c>1?"s":"");
+  return s[0].toUpperCase()+s.slice(1);
+}
+function resRows(r,o,p){
+  const rows=[[tr("Honoraires TTC"),money(r.ttc,p)],[tr("TVA")+" "+(o.tva||0)+" %","− "+money(r.tvaM,p)],[tr("Honoraires HT"),money(r.ht,p)]];
+  if(o.scen==="B") rows.push([tr("Ma part du partage")+" ("+(o.partage??30)+" %)",money(r.base,p)]);
+  rows.push([tr("Ma part réseau")+" ("+(o.split??70)+" %)",money(r.net,p)]);
+  return rows.map(([a,b])=>`<span>${esc(a)}</span><span>${esc(b)}</span>`).join("")+
+    `<span class="tot">${esc(tr("Mes honoraires nets"))}</span><span class="tot">${esc(money(r.net,p))}</span>`;
+}
+
+/* ================= Calculateur public ================= */
+let SETTINGS = {nom:"Axel Binder Dubois",tel:"+33 6 10 50 12 85",email:"axel.immopro@gmail.com",whatsapp:"+33 6 24 82 41 99",instagram:"https://www.instagram.com/axel.realty41",linkedin:"https://www.linkedin.com/in/axel-binder-dubois-04573536a",titre:"Études supérieures en immobilier · Marchand de biens · Transaction",zone:"Drôme, France · Suisse · Espagne",mentions:"",split_defaut:70};
+const DEF_SETTINGS = {...SETTINGS};
+const cs = {pays:"FR",scen:"A"};
+function drawSegs(){
+  $("cPays").innerHTML = Object.entries(PAYS).map(([k,v])=>`<button type="button" data-v="${k}" class="${k===cs.pays?"on":""}">${flag(k)}${esc(tr(v.nom))}</button>`).join("");
+  const np=$("nPays").value||"FR";
+  $("nPaysSeg").innerHTML=Object.entries(PAYS).map(([k,v])=>`<button type="button" data-v="${k}" class="${k===np?"on":""}">${flag(k)}${esc(tr(v.nom))}</button>`).join("");
+}
+drawSegs();
+function segInit(id,key,cb){ $(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  $(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); cs[key]=b.dataset.v; cb&&cb(); drawCalc(); }); }
+segInit("cPays","pays",()=>{ $("cTaux").value=PAYS[cs.pays].taux; $("cCur").textContent=PAYS[cs.pays].cur; });
+segInit("cScen","scen");
+$("cPrix").addEventListener("input",()=>{ $("cRange").value=$("cPrix").value; drawCalc(); });
+$("cRange").addEventListener("input",()=>{ $("cPrix").value=$("cRange").value; drawCalc(); });
+$("cTaux").addEventListener("input",drawCalc);
+function drawCalc(){
+  const P=PAYS[cs.pays], o={prix:num($("cPrix").value),taux:num($("cTaux").value),tva:P.tva,split:SETTINGS.split_defaut??70,scen:cs.scen,partage:30,apport:10};
+  const r=calc(o);
+  $("cRes").innerHTML=resRows(r,o,cs.pays);
+  $("cPay").textContent=money(r2(r.pay),cs.pays);
+  $("cWords").textContent=LANG==="fr"?enLettres(r2(r.pay),cs.pays):"";
+  $("cParams").textContent=`${tr("TVA")} ${P.tva} %, ${tr("Ma part réseau")} ${o.split} %`+(cs.scen==="B"?`, ${tr("Ma part du partage")} 30 %`:"")+`, ${tr("apporteur")} 10 %`;
+}
+drawCalc();
+
+/* ================= Couche données : Supabase ou démo ================= */
+const C = window.CONFIG||{};
+const DEMO = !(C.SUPABASE_URL && C.SUPABASE_ANON_KEY);
+let api;
+
+function loadScript(src){ return new Promise((ok,ko)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=ko; document.head.appendChild(s); }); }
+
+function supabaseApi(sb){
+  const chk = ({data,error}) => { if(error) throw error; return data; };
+  return {
+    onRecovery(cb){ sb.auth.onAuthStateChange(ev=>{ if(ev==="PASSWORD_RECOVERY") cb(); }); },
+    async session(){
+      const {data:{session}} = await sb.auth.getSession(); if(!session) return null;
+      const prof = chk(await sb.from("profiles").select("*").eq("id",session.user.id).maybeSingle());
+      return prof ? prof : {id:session.user.id,email:session.user.email,role:"apporteur"};
+    },
+    async signUp(o){ const d=chk(await sb.auth.signUp({email:o.email,password:o.password,options:{data:{nom:o.nom,tel:o.tel,statut:o.statut,pays:o.pays},emailRedirectTo:location.origin+location.pathname}})); return !!d.session; },
+    async signIn(e,p){ chk(await sb.auth.signInWithPassword({email:e,password:p})); },
+    async signOut(){ await sb.auth.signOut(); },
+    async reset(e){ chk(await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname})); },
+    async newPassword(p){ chk(await sb.auth.updateUser({password:p})); },
+    async settings(){ return chk(await sb.from("reglages").select("*").eq("id",1).maybeSingle()) || {}; },
+    async saveSettings(o){ chk(await sb.from("reglages").upsert({id:1,...o})); },
+    async saveProfile(id,o){ chk(await sb.from("profiles").update(o).eq("id",id)); },
+    async myLeads(id){ return chk(await sb.from("leads").select("*, suivi(*)").eq("apporteur_id",id).order("created_at",{ascending:false})); },
+    async addLead(o){ chk(await sb.from("leads").insert(o)); },
+    async allLeads(){ return chk(await sb.from("leads").select("*, suivi(*), profiles(nom,tel,email,statut,pays)").order("created_at",{ascending:false})); },
+    async apporteurs(){ return chk(await sb.from("profiles").select("*").eq("role","apporteur").order("created_at",{ascending:false})); },
+    async saveSuivi(id,o){ chk(await sb.from("suivi").upsert({lead_id:id,...o,updated_at:new Date().toISOString()})); },
+    async delLead(id){ chk(await sb.from("leads").delete().eq("id",id)); }
+  };
+}
+
+function demoApi(){
+  const K="apporteur-demo-v1";
+  const seed=()=>{ const now=Date.now(), day=864e5;
+    return {as:"admin",settings:{mentions:"Carte professionnelle n° … – exemple"},
+      profiles:[{id:"admin",role:"admin",nom:"Vous (conseiller)",email:"vous@exemple.com"},
+        {id:"a1",role:"apporteur",nom:"Marie Laurent",tel:"+33 6 12 34 56 78",email:"marie@exemple.com",statut:"Particulier",pays:"FR",created_at:new Date(now-40*day).toISOString()},
+        {id:"a2",role:"apporteur",nom:"Luca Bernasconi",tel:"+41 79 123 45 67",email:"luca@exemple.ch",statut:"Indépendant / auto-entrepreneur",pays:"CH",created_at:new Date(now-20*day).toISOString()}],
+      leads:[{id:"l1",apporteur_id:"a1",created_at:new Date(now-35*day).toISOString(),vendeur_nom:"M. et Mme Girard",vendeur_tel:"+33 6 98 76 54 32",pays:"FR",ville:"Annecy 74000",type_bien:"Maison / villa",prix_estime:620000,infos:"Mutation prévue au printemps."},
+        {id:"l2",apporteur_id:"a2",created_at:new Date(now-12*day).toISOString(),vendeur_nom:"Mme Rossi",vendeur_tel:"+41 78 555 44 33",pays:"CH",ville:"Lausanne 1003",type_bien:"Appartement",prix_estime:1150000,infos:""},
+        {id:"l3",apporteur_id:"a1",created_at:new Date(now-3*day).toISOString(),vendeur_nom:"M. Ortega",vendeur_tel:"+34 600 11 22 33",pays:"ES",ville:"Marbella",type_bien:"Appartement",prix_estime:480000,infos:"Résidence secondaire."}],
+      suivi:{l1:{etape:"en_vente",scenario:"A",annonce_url:"https://example.com/annonce-annecy",prix_affiche:640000,taux_ttc:5,tva:20,split:70,partage:30,taux_apport:10,note:"Annonce en ligne, premières visites samedi.",historique:[{d:new Date(now-30*day).toISOString(),etape:"mandat",note:"Mandat exclusif signé."},{d:new Date(now-20*day).toISOString(),etape:"en_vente",note:"Annonce en ligne, premières visites samedi."}]},
+        l2:{etape:"contact",scenario:"A",taux_ttc:3,tva:8.1,split:70,partage:30,taux_apport:10,note:"Rendez-vous d'estimation fixé.",historique:[{d:new Date(now-10*day).toISOString(),etape:"contact",note:"Rendez-vous d'estimation fixé."}]},
+        l3:{etape:"recue",scenario:"B",taux_ttc:4,tva:21,split:70,partage:30,taux_apport:10,historique:[]}}}; };
+  let S; try{ S=JSON.parse(localStorage.getItem(K))||seed(); }catch{ S=seed(); }
+  const save=()=>{ try{ localStorage.setItem(K,JSON.stringify(S)); }catch{} };
+  const join=l=>({...l,suivi:S.suivi[l.id]||null,profiles:S.profiles.find(p=>p.id===l.apporteur_id)||null});
+  const sort=a=>a.sort((x,y)=>y.created_at.localeCompare(x.created_at));
+  return {
+    demo:true, get S(){return S;}, setAs(id){ S.as=id; save(); }, reset(){ S=seed(); save(); },
+    onRecovery(){},
+    async session(){ return S.as ? S.profiles.find(p=>p.id===S.as)||null : null; },
+    async signUp(o){ const id="a"+Date.now(); S.profiles.push({id,role:"apporteur",nom:o.nom,tel:o.tel,email:o.email,statut:o.statut,pays:o.pays,created_at:new Date().toISOString()}); S.as=id; save(); return true; },
+    async signIn(e){ const p=S.profiles.find(p=>p.email.toLowerCase()===e.toLowerCase()); if(!p) throw new Error("En démo, utilisez le sélecteur « Voir comme » en haut, ou créez un compte."); S.as=p.id; save(); },
+    async signOut(){ S.as=""; save(); },
+    async reset(){ throw new Error("Non disponible en mode démo."); },
+    async newPassword(){},
+    async settings(){ return S.settings; },
+    async saveSettings(o){ S.settings={...S.settings,...o}; save(); },
+    async saveProfile(id,o){ Object.assign(S.profiles.find(p=>p.id===id),o); save(); },
+    async myLeads(id){ return sort(S.leads.filter(l=>l.apporteur_id===id).map(join)); },
+    async addLead(o){ S.leads.push({...o,id:"l"+Date.now(),created_at:new Date().toISOString()}); save(); },
+    async allLeads(){ return sort(S.leads.map(join)); },
+    async apporteurs(){ return S.profiles.filter(p=>p.role==="apporteur"); },
+    async saveSuivi(id,o){ S.suivi[id]={...(S.suivi[id]||{}),...o,updated_at:new Date().toISOString()}; save(); },
+    async delLead(id){ S.leads=S.leads.filter(l=>l.id!==id); delete S.suivi[id]; save(); }
+  };
+}
+
+
+/* ================= Session & navigation ================= */
+let ME=null, LEADS=[], APPS=[];
+const one = s => Array.isArray(s) ? (s[0]||null) : (s||null);
+const isAdmin = () => ME?.role==="admin";
+const SECTIONS = ["calculateur","fonctionnement","faq","contact"];
+
+function route(){
+  let v=(location.hash||"#accueil").slice(1), anchor=null;
+  if(SECTIONS.includes(v)){ anchor=v; v="accueil"; }
+  if(v==="inscription"){ v=ME?"espace":"connexion"; if(!ME) authTab("signup"); else setTimeout(()=>$("openLead").click(),50); }
+  if(!["accueil","connexion","espace","crm"].includes(v)) v="accueil";
+  if(v==="espace" && !ME) v="connexion";
+  if(v==="crm" && !isAdmin()) v = ME ? "espace" : "connexion";
+  if(v==="connexion" && ME && $("fNewPass").hidden) v = isAdmin() ? "crm" : "espace";
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+  document.querySelectorAll("#nav a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v===(["calculateur","contact"].includes(anchor)?anchor:v)));
+  $("navCrm").hidden=!isAdmin(); $("navEspace").hidden=!ME||isAdmin(); $("navLogin").hidden=!!ME; $("navJoin").hidden=!!ME; $("navLogout").hidden=!ME;
+  $("nav").classList.remove("open");
+  if(v==="espace") loadEspace();
+  if(v==="crm") loadCrm();
+  if(anchor) requestAnimationFrame(()=>$(anchor).scrollIntoView()); else scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+$("burger").addEventListener("click",()=>{ const o=$("nav").classList.toggle("open"); $("burger").setAttribute("aria-expanded",o); });
+$("navLogout").addEventListener("click",async e=>{ e.preventDefault(); await api.signOut(); ME=null; if(api.demo) $("demoAs").value=""; location.hash="#accueil"; route(); });
+
+const SOC = {ig:'<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',li:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',wa:'<path d="M3 21l1.7-4.3A9 9 0 1 1 7.6 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>'};
+function applySettings(){
+  for(const k in DEF_SETTINGS) if(SETTINGS[k]==null || SETTINGS[k]==="") SETTINGS[k]=DEF_SETTINGS[k];
+  const s=SETTINGS, n=s.nom||"Axel Binder Dubois";
+  $("brandName").textContent=n; $("fName").textContent=n; 
+  $("fContact").textContent=[s.tel,s.email].filter(Boolean).join(" · ");
+  $("fMent").textContent=s.mentions||""; $("fRole").textContent=tr(s.titre||"");
+  const tel=(s.tel||"").replace(/[^+\d]/g,""), wa=(s.whatsapp||s.tel||"").replace(/\D/g,"");
+  const waUrl=wa?"https://wa.me/"+wa:"";
+  const links=[["ig","Instagram",safeUrl(s.instagram)],["li","LinkedIn",safeUrl(s.linkedin)],["wa","WhatsApp",waUrl]].filter(x=>x[2]);
+  const ico=k=>`<svg class="i" viewBox="0 0 24 24">${SOC[k]}</svg>`;
+  const icons=links.map(([k,l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${l}" title="${l}" class="${k}">${ico(k)}</a>`).join("");
+  const labeled=links.map(([k,l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" class="sbtn ${k}">${ico(k)}${l}</a>`).join("");
+  $("fSoc").innerHTML=icons; $("hSoc").innerHTML=icons; $("heroSoc").innerHTML=labeled;
+  drawCalc();
+}
+
+/* ================= Authentification ================= */
+function authTab(t){
+  $("authTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
+  $("fLogin").hidden=t!=="login"; $("fSignup").hidden=t!=="signup"; $("fNewPass").hidden=true;
+}
+$("authTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) authTab(b.dataset.t); });
+$("fLogin").addEventListener("submit",async e=>{ e.preventDefault();
+  try{ await api.signIn($("lEmail").value.trim(),$("lPass").value); ME=await api.session(); $("lPass").value="";
+    location.hash = isAdmin() ? "#crm" : "#espace"; route(); toast(tr("Connecté")); }
+  catch(err){ show($("lMsg"),err.message==="Invalid login credentials"?tr("E-mail ou mot de passe incorrect."):err.message,false); } });
+$("lForgot").addEventListener("click",async()=>{ const em=$("lEmail").value.trim();
+  if(!em) return show($("lMsg"),tr("Saisissez d'abord votre e-mail."),false);
+  try{ await api.reset(em); show($("lMsg"),tr("Un e-mail de réinitialisation vous a été envoyé."),true); }catch(err){ show($("lMsg"),err.message,false); } });
+$("fSignup").addEventListener("submit",async e=>{ e.preventDefault();
+  try{ const logged=await api.signUp({nom:$("sNom").value.trim(),tel:$("sTel").value.trim(),pays:$("sPays").value,statut:$("sStatut").value,email:$("sEmail").value.trim(),password:$("sPass").value});
+    $("sPass").value="";
+    if(logged){ ME=await api.session(); e.target.reset(); location.hash="#espace"; route(); toast(tr("Bienvenue ! Votre espace est prêt.")); }
+    else show($("sMsg"),tr("Compte créé ! Confirmez votre adresse via l'e-mail reçu, puis connectez-vous."),true);
+  }catch(err){ show($("sMsg"),err.message,false); } });
+$("fNewPass").addEventListener("submit",async e=>{ e.preventDefault();
+  try{ await api.newPassword($("npPass").value); $("npPass").value=""; $("fNewPass").hidden=true; ME=await api.session(); location.hash=isAdmin()?"#crm":"#espace"; route(); toast(tr("Mot de passe modifié")); }
+  catch(err){ show($("npMsg"),err.message,false); } });
+
+/* ================= Fenêtres ================= */
+document.querySelectorAll("dialog").forEach(d=>{
+  d.addEventListener("click",e=>{ if(e.target===d || e.target.closest("[data-close]")) d.close(); });
+});
+$("nPaysSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  $("nPaysSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); $("nPays").value=b.dataset.v; });
+$("openLead").addEventListener("click",()=>{ $("nMsg").className="msg"; $("dlgLead").showModal(); $("nNom").focus(); });
+$("openProfil").addEventListener("click",()=>{ ["nom","tel","pays","statut"].forEach(k=>{ const el=$("p"+k[0].toUpperCase()+k.slice(1)); if(ME[k]) el.value=ME[k]; }); $("pMsg").className="msg"; $("dlgProfil").showModal(); });
+
+/* ================= Espace apporteur ================= */
+function leadCalc(l){
+  const s=one(l.suivi)||{}, p=l.pays||"FR", P=PAYS[p]||PAYS.FR;
+  const prix = s.prix_vente ?? s.prix_affiche ?? l.prix_estime;
+  const o={prix,taux:s.taux_ttc??P.taux,tva:s.tva??P.tva,split:s.split??SETTINGS.split_defaut??70,scen:s.scenario||"A",partage:s.partage??30,apport:s.taux_apport??10};
+  return {s,o,r:calc(o),prixKnown:prix!=null,final:s.prix_vente!=null};
+}
+function pill(et){ const c=et==="abandon"?"bad":IDX[et]>=7?"ok":IDX[et]>=5?"wa":""; return `<span class="pill ${c}">${esc(tr(ETAPE[et]||ETAPE.recue))}</span>`; }
+function track(et){
+  const i=et==="abandon"?-1:(IDX[et]??0);
+  return `<div class="track ${i>=7?"ok":""}">${ETAPES.slice(0,9).map((e,j)=>`<i class="${j<=i?"d":""} ${j===i?"cur":""}" title="${esc(tr(e[1]))}"></i>`).join("")}</div>
+    <div class="tracklbl"><span>${et==="abandon"?esc(tr("Dossier clos")):esc(tr("Étape {i} sur 9",{i:i+1}))}</span><span>${i<8&&i>=0?esc(tr("Prochaine étape :")+" "+tr(ETAPES[i+1][1])):i===8?esc(tr("Terminé 🎉")):""}</span></div>`;
+}
+function kpi(icon,val,lbl,cls=""){ return `<div class="kpi ${cls}"><div class="ic">${ic(icon)}</div><div><b>${esc(val)}</b><span>${esc(tr(lbl))}</span></div></div>`; }
+
+async function loadEspace(){
+  if(!ME) return;
+  $("eHello").textContent=ME.nom?tr("Bonjour")+" "+ME.nom.split(" ")[0]+" 👋":tr("Mon espace");
+  try{ LEADS=await api.myLeads(ME.id); }catch(err){ $("eList").innerHTML=`<div class="empty">Impossible de charger vos recommandations : ${esc(err.message)}</div>`; return; }
+  let enCours=0, estim=tot(), verse=tot(), signees=0;
+  LEADS.forEach(l=>{ const {s,r,prixKnown}=leadCalc(l), et=s.etape||"recue";
+    if(et==="paye") addT(verse,l.pays,r.pay); else if(et!=="abandon"){ if(prixKnown) addT(estim,l.pays,r.pay); if(IDX[et]<7) enCours++; }
+    if(IDX[et]>=7 && et!=="abandon") signees++; });
+  $("eKpis").innerHTML=kpi("send",LEADS.length,"Recommandations")+kpi("clock",enCours,"Ventes en cours","a")+kpi("check",signees,"Ventes signées","m")+kpi("trend",fmtT(estim),"Rémunération estimée")+kpi("wallet",fmtT(verse),"Déjà versé","hl");
+  $("eList").innerHTML = LEADS.length ? LEADS.map(l=>{
+    const {s,r,prixKnown,final}=leadCalc(l), et=s.etape||"recue", url=safeUrl(s.annonce_url), hist=(s.historique||[]).slice().reverse();
+    return `<article class="lc">
+      <div class="top2"><div class="thumb">${ic("home")}</div>
+        <div style="flex:1"><div class="row" style="gap:8px"><h3>${esc(tr(l.type_bien||"Bien"))} · ${esc(l.ville)}</h3><span class="sp">${pill(et)}</span></div>
+        <div class="sm mut">${esc(tr("Propriétaire :"))} ${esc(l.vendeur_nom)} · ${esc(tr("envoyé le"))} ${esc(date(l.created_at))}</div></div></div>
+      ${track(et)}
+      <div class="meta">
+        <span>${flag(l.pays)} ${esc(tr(PAYS[l.pays]?.nom||""))}</span>
+        ${s.prix_affiche!=null?`<span>${ic("tag")} ${esc(tr("Prix affiché"))} <b>${esc(money(s.prix_affiche,l.pays))}</b></span>`:""}
+        ${s.prix_vente!=null?`<span>${ic("check")} ${esc(tr("Vendu"))} <b>${esc(money(s.prix_vente,l.pays))}</b></span>`:""}
+        ${url?`<a href="${esc(url)}" target="_blank" rel="noopener" class="btn soft" style="min-height:36px;padding:6px 12px">${ic("link")} ${esc(tr("Voir l'annonce"))}</a>`:""}
+        ${et==="abandon"?"":prixKnown?`<span class="earn">${esc(tr(final?"Votre rémunération":"Estimation"))}${LANG==="fr"?" :":":"} ${esc(money(r2(r.pay),l.pays))}</span>`:`<span class="earn pend">${esc(tr("Rémunération calculée après l'estimation"))}</span>`}
+      </div>
+      ${s.note?`<div class="bubble"><span class="av ph" role="img" aria-label="Axel Binder Dubois"></span><div><b class="sm">${esc(SETTINGS.nom||"Axel Binder Dubois")}</b><br>${esc(s.note)}</div></div>`:""}
+      ${hist.length?`<details><summary>${esc(tr("Voir l'historique"))} (${hist.length})</summary><ul class="hist">${hist.map(h=>`<li><b>${esc(tr(ETAPE[h.etape]||""))}</b>${esc(date(h.d))}${h.note?" – "+esc(h.note):""}</li>`).join("")}</ul></details>`:""}
+    </article>`; }).join("") : `<div class="empty"><div class="ic">${ic("send")}</div><h3>${esc(tr("Votre première recommandation"))}</h3><p>${esc(tr("Vous connaissez quelqu'un qui veut vendre ? Transmettez son contact en deux minutes."))}</p><button class="btn" onclick="document.getElementById('openLead').click()">${ic("plus")} ${esc(tr("Recommander un vendeur"))}</button></div>`;
+}
+$("fLead").addEventListener("submit",async e=>{ e.preventDefault();
+  const o={apporteur_id:ME.id,vendeur_nom:$("nNom").value.trim(),vendeur_tel:$("nTel").value.trim(),vendeur_email:$("nEmail").value.trim()||null,
+    pays:$("nPays").value,ville:$("nVille").value.trim(),type_bien:$("nType").value,prix_estime:num($("nPrix").value),infos:$("nInfo").value.trim(),accord_vendeur:$("nAccord").checked};
+  try{ await api.addLead(o); e.target.reset(); $("nPays").value="FR"; $("nPaysSeg").querySelectorAll("button").forEach((x,i)=>x.classList.toggle("on",!i));
+    $("dlgLead").close(); toast(tr("Merci ! Recommandation envoyée.")); loadEspace(); }
+  catch(err){ show($("nMsg"),tr("Envoi impossible :")+" "+err.message,false); } });
+$("fProfil").addEventListener("submit",async e=>{ e.preventDefault();
+  const o={nom:$("pNom").value.trim(),tel:$("pTel").value.trim(),pays:$("pPays").value,statut:$("pStatut").value};
+  try{ await api.saveProfile(ME.id,o); Object.assign(ME,o); $("dlgProfil").close(); toast(tr("Profil mis à jour")); loadEspace(); }
+  catch(err){ show($("pMsg"),err.message,false); } });
+
+/* ================= CRM ================= */
+$("fEtape").innerHTML+=ETAPES.map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+$("dEtape").innerHTML=ETAPES.map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+$("crmTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  $("crmTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+  ["pipe","leads","app","reg"].forEach(t=>$("t-"+t).hidden=t!==b.dataset.t);
+  $("filters").hidden=!["pipe","leads"].includes(b.dataset.t); });
+["fQ","fPays","fEtape","fApp"].forEach(i=>$(i).addEventListener("input",drawLeadsViews));
+
+async function loadCrm(){
+  try{ [LEADS,APPS]=await Promise.all([api.allLeads(),api.apporteurs()]); }
+  catch(err){ $("kanban").innerHTML=`<div class="empty">Chargement impossible : ${esc(err.message)}</div>`; return; }
+  const sel=$("fApp").value;
+  $("fApp").innerHTML=`<option value="">Tous les apporteurs</option>`+APPS.map(a=>`<option value="${esc(a.id)}">${esc(a.nom||a.email)}</option>`).join("");
+  $("fApp").value=sel;
+  let enCours=0, signees=0, du=tot(), verse=tot(), hon=tot();
+  LEADS.forEach(l=>{ const {s,r}=leadCalc(l), et=s.etape||"recue";
+    if(et==="abandon") return; if(IDX[et]<7) enCours++; else signees++;
+    if(et==="acte") addT(du,l.pays,r.pay); if(et==="paye") addT(verse,l.pays,r.pay); if(IDX[et]>=7) addT(hon,l.pays,r.net); });
+  $("kKpis").innerHTML=kpi("users",APPS.length,"Apporteurs")+kpi("clock",enCours,"Ventes en cours","a")+kpi("check",signees,"Ventes signées","m")+kpi("trend",fmtT(hon),"Mes honoraires nets signés")+kpi("wallet",fmtT(du),"À verser aux apporteurs","hl");
+  $("cntLeads").textContent=LEADS.length; $("cntApps").textContent=APPS.length;
+  drawLeadsViews(); drawApps();
+  const s=SETTINGS; [["rNom","nom"],["rTel","tel"],["rEmail","email"],["rSplit","split_defaut"],["rMent","mentions"],["rTitre","titre"],["rZone","zone"],["rWa","whatsapp"],["rInsta","instagram"],["rLinked","linkedin"]].forEach(([i,k])=>{ if(document.activeElement!==$(i)) $(i).value=s[k]??""; });
+}
+function filtered(){
+  const q=$("fQ").value.trim().toLowerCase(), fp=$("fPays").value, fe=$("fEtape").value, fa=$("fApp").value;
+  return LEADS.filter(l=>{ const s=one(l.suivi)||{}, a=one(l.profiles)||{};
+    return (!fp||l.pays===fp)&&(!fe||(s.etape||"recue")===fe)&&(!fa||l.apporteur_id===fa)&&
+      (!q||[l.vendeur_nom,l.ville,l.type_bien,a.nom,a.email].join(" ").toLowerCase().includes(q)); });
+}
+function drawLeadsViews(){
+  const rows=filtered();
+  $("kEmpty").hidden=rows.length>0;
+  $("kRows").innerHTML=rows.map(l=>{ const {s,r,prixKnown}=leadCalc(l), a=one(l.profiles)||{}, prix=s.prix_vente??s.prix_affiche??l.prix_estime;
+    return `<tr data-id="${esc(l.id)}"><td>${esc(date(l.created_at))}</td><td><b>${esc(l.vendeur_nom)}</b><br><span class="mut sm">${esc(l.type_bien||"")} · ${esc(l.ville)} (${esc(l.pays)})</span></td>
+      <td><div class="who"><span class="av2" style="background:${hue(a.nom||a.email)}">${esc(initials(a.nom||a.email))}</span>${esc(a.nom||a.email||"")}</div></td><td>${pill(s.etape||"recue")}</td><td class="n">${esc(money(prix,l.pays))}</td><td class="n"><b>${prixKnown?esc(money(r2(r.pay),l.pays)):"–"}</b></td></tr>`; }).join("");
+  $("kanban").innerHTML=ETAPES.map(([k,lbl],i)=>{ const items=rows.filter(l=>((one(l.suivi)||{}).etape||"recue")===k);
+    return `<div class="col"><h4><span class="dot" style="background:${COLS[i]}"></span>${esc(lbl)}<span class="cnt">${items.length}</span></h4>${items.map(l=>{ const {r,prixKnown}=leadCalc(l), a=one(l.profiles)||{};
+      return `<button class="kc" data-id="${esc(l.id)}"><b>${esc(l.vendeur_nom)}</b><span class="xs">${esc(l.type_bien||"")} · ${esc(l.ville)}</span>
+        <div class="ft"><span class="who xs">${flag(l.pays).replace("<svg","<svg style='width:16px;height:16px;border-radius:50%'")} ${esc(a.nom||"")}</span>${prixKnown?`<b>${esc(money(r2(r.pay),l.pays))}</b>`:""}</div></button>`; }).join("")}</div>`; }).join("");
+}
+function drawApps(){
+  $("aEmpty").hidden=APPS.length>0;
+  $("aRows").innerHTML=APPS.map(a=>{ const mine=LEADS.filter(l=>l.apporteur_id===a.id); let sig=0,du=tot(),ve=tot();
+    mine.forEach(l=>{ const {s,r}=leadCalc(l), et=s.etape||"recue"; if(et==="acte"||et==="paye") sig++; if(et==="acte") addT(du,l.pays,r.pay); if(et==="paye") addT(ve,l.pays,r.pay); });
+    return `<tr data-app="${esc(a.id)}"><td><div class="who"><span class="av2" style="background:${hue(a.nom||a.email)}">${esc(initials(a.nom||a.email))}</span><div><b>${esc(a.nom||"")}</b><br><span class="mut xs">depuis le ${esc(date(a.created_at))}</span></div></div></td><td>${esc(a.email||"")}<br><span class="mut sm">${esc(a.tel||"")}</span></td>
+      <td>${esc(PAYS[a.pays]?.nom||"")}<br><span class="mut sm">${esc(a.statut||"")}</span></td><td class="n">${mine.length}</td><td class="n">${sig}</td><td class="n"><b>${esc(fmtT(du))}</b></td><td class="n">${esc(fmtT(ve))}</td></tr>`; }).join("");
+}
+$("aRows").addEventListener("click",e=>{ const tr=e.target.closest("tr"); if(!tr) return;
+  $("fApp").value=tr.dataset.app; $("crmTabs").querySelector('[data-t="leads"]').click(); drawLeadsViews(); });
+
+/* ---- Fiche (tiroir) ---- */
+let CUR=null;
+$("kRows").addEventListener("click",e=>{ const tr=e.target.closest("tr"); if(tr) openLead(tr.dataset.id); });
+$("kanban").addEventListener("click",e=>{ const c=e.target.closest(".kc"); if(c) openLead(c.dataset.id); });
+function openLead(id){
+  const l=LEADS.find(x=>x.id===id); if(!l) return; CUR=l;
+  const s=one(l.suivi)||{}, a=one(l.profiles)||{}, P=PAYS[l.pays]||PAYS.FR;
+  $("dTitle").textContent=l.vendeur_nom;
+  $("dSub").textContent=(l.type_bien||"")+" · "+l.ville+" · "+P.nom;
+  const dl=[["Téléphone",l.vendeur_tel],["E-mail",l.vendeur_email],["Prix estimé",l.prix_estime!=null?money(l.prix_estime,l.pays):""],["Infos",l.infos],["Envoyé le",date(l.created_at)],
+    ["Apporteur",a.nom],["Contact",[a.tel,a.email].filter(Boolean).join(" · ")],["Statut",[a.statut,PAYS[a.pays]?.nom].filter(Boolean).join(" · ")]].filter(x=>x[1]);
+  $("dInfo").innerHTML="<dl>"+dl.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")+"</dl>";
+  $("dEtape").value=s.etape||"recue"; $("dScen").value=s.scenario||"A"; $("dUrl").value=s.annonce_url||"";
+  $("dPrixAff").value=s.prix_affiche??""; $("dPrixVente").value=s.prix_vente??"";
+  $("dTaux").value=s.taux_ttc??P.taux; $("dTva").value=s.tva??P.tva; $("dSplit").value=s.split??SETTINGS.split_defaut??70;
+  $("dPartage").value=s.partage??30; $("dApport").value=s.taux_apport??10; $("dNote").value="";
+  $("dMsg").className="msg"; $("dDel").textContent="Supprimer";
+  $("dHist").innerHTML=(s.historique||[]).slice().reverse().map(h=>`<li><b>${esc(tr(ETAPE[h.etape]||""))}</b>${esc(date(h.d))}${h.note?" – "+esc(h.note):""}</li>`).join("")||`<li>Aucun événement pour l'instant.</li>`;
+  drawDrawerCalc();
+  $("drawer").classList.add("on"); $("shade").classList.add("on"); $("drawer").scrollTop=0; $("dEtape").focus();
+}
+function drawerVals(){ return {prix:num($("dPrixVente").value)??num($("dPrixAff").value)??CUR.prix_estime,taux:num($("dTaux").value),tva:num($("dTva").value),split:num($("dSplit").value),scen:$("dScen").value,partage:num($("dPartage").value),apport:num($("dApport").value)}; }
+function drawDrawerCalc(){ if(!CUR) return; const o=drawerVals(), r=calc(o);
+  $("dRes").innerHTML=`<span>Prix retenu</span><span>${esc(money(o.prix,CUR.pays))}</span>`+resRows(r,o,CUR.pays);
+  $("dPay").textContent=money(r2(r.pay),CUR.pays)+" ("+(o.apport??10)+" %)";
+  $("dWords").textContent=enLettres(r2(r.pay),CUR.pays); }
+["dScen","dPrixAff","dPrixVente","dTaux","dTva","dSplit","dPartage","dApport"].forEach(i=>$(i).addEventListener("input",drawDrawerCalc));
+const closeDrawer=()=>{ $("drawer").classList.remove("on"); $("shade").classList.remove("on"); CUR=null; };
+$("dClose").addEventListener("click",closeDrawer); $("shade").addEventListener("click",closeDrawer);
+addEventListener("keydown",e=>{ if(e.key==="Escape") closeDrawer(); });
+$("fSuivi").addEventListener("submit",async e=>{ e.preventDefault(); if(!CUR) return;
+  const s=one(CUR.suivi)||{}, et=$("dEtape").value, note=$("dNote").value.trim(), url=$("dUrl").value.trim();
+  if(url && !safeUrl(url)) return show($("dMsg"),"Le lien de l'annonce doit commencer par https://",false);
+  const hist=(s.historique||[]).slice();
+  if(et!==(s.etape||"recue") || note) hist.push({d:new Date().toISOString(),etape:et,note});
+  const o={etape:et,scenario:$("dScen").value,annonce_url:url||null,prix_affiche:num($("dPrixAff").value),prix_vente:num($("dPrixVente").value),
+    taux_ttc:num($("dTaux").value),tva:num($("dTva").value),split:num($("dSplit").value),partage:num($("dPartage").value),taux_apport:num($("dApport").value),
+    note:note||s.note||null,historique:hist};
+  try{ await api.saveSuivi(CUR.id,o); const id=CUR.id; await loadCrm(); openLead(id); toast("Suivi enregistré, visible par l'apporteur"); }
+  catch(err){ show($("dMsg"),err.message,false); } });
+let delArm=0;
+$("dDel").addEventListener("click",async()=>{ if(!CUR) return;
+  if(Date.now()-delArm>4000){ delArm=Date.now(); $("dDel").textContent="Cliquer encore pour confirmer"; setTimeout(()=>{ $("dDel").textContent="Supprimer"; },4000); return; }
+  try{ await api.delLead(CUR.id); closeDrawer(); toast("Recommandation supprimée"); loadCrm(); }catch(err){ show($("dMsg"),err.message,false); } });
+$("t-reg").addEventListener("submit",async e=>{ e.preventDefault();
+  const o={nom:$("rNom").value.trim(),tel:$("rTel").value.trim(),email:$("rEmail").value.trim(),split_defaut:num($("rSplit").value)??70,mentions:$("rMent").value.trim(),titre:$("rTitre").value.trim(),zone:$("rZone").value.trim(),whatsapp:$("rWa").value.trim(),instagram:$("rInsta").value.trim(),linkedin:$("rLinked").value.trim()};
+  if((o.instagram&&!safeUrl(o.instagram))||(o.linkedin&&!safeUrl(o.linkedin))) return show($("rMsg"),"Les liens Instagram et LinkedIn doivent commencer par https://",false);
+  try{ await api.saveSettings(o); SETTINGS={...SETTINGS,...o}; applySettings(); toast("Réglages enregistrés"); }
+  catch(err){ show($("rMsg"),err.message,false); } });
+
+/* ================= Langues ================= */
+$("langSel").innerHTML=LANGS.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+function applyLang(){
+  const h=document.documentElement; h.lang=LANG; h.dir=LANG==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(e=>{ if(e.dataset.fr==null) e.dataset.fr=e.textContent; e.textContent=tr(e.dataset.fr); });
+  document.querySelectorAll("[data-ip]").forEach(e=>{ if(e.dataset.fr==null) e.dataset.fr=e.placeholder; e.placeholder=tr(e.dataset.fr); });
+  document.querySelectorAll("[data-ih]").forEach(e=>{ const v=I18N.H[e.dataset.ih]; if(v) e.innerHTML=LANG==="fr"?v[0]:v[1+LI()]; });
+  $("langSel").value=LANG;
+  drawSegs(); applySettings();
+  if($("v-espace").classList.contains("on")) loadEspace();
+}
+$("langSel").addEventListener("change",()=>{ LANG=$("langSel").value; try{ localStorage.setItem("lang",LANG); }catch{} applyLang(); });
+applyLang();
+
+/* ================= Démarrage ================= */
+async function start(){
+  if(DEMO){ api=demoApi();
+    $("demoBar").hidden=false;
+    const fill=()=>{ $("demoAs").innerHTML=`<option value="">Visiteur</option>`+api.S.profiles.map(p=>`<option value="${esc(p.id)}">${esc(p.role==="admin"?"Vous (conseiller)":"Apporteur : "+p.nom)}</option>`).join(""); $("demoAs").value=api.S.as||""; };
+    fill();
+    $("demoAs").addEventListener("change",async()=>{ api.setAs($("demoAs").value); ME=await api.session(); location.hash=isAdmin()?"#crm":ME?"#espace":"#accueil"; route(); });
+    $("demoReset").addEventListener("click",async()=>{ api.reset(); fill(); SETTINGS={...SETTINGS,...await api.settings()}; applySettings(); ME=await api.session(); route(); });
+  } else {
+    try{ await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.99.3/dist/umd/supabase.js");
+      api=supabaseApi(window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY)); }
+    catch{ document.body.insertAdjacentHTML("afterbegin",`<div class="msg err on" style="margin:0;border-radius:0">Connexion à la base impossible. Vérifiez votre connexion internet.</div>`); route(); return; }
+    api.onRecovery(()=>{ $("fLogin").hidden=$("fSignup").hidden=true; $("fNewPass").hidden=false; location.hash="#connexion"; route(); });
+  }
+  try{ SETTINGS={...SETTINGS,...(await api.settings())}; }catch{}
+  applySettings();
+  try{ ME=await api.session(); }catch{ ME=null; }
+  route();
+}
+start();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
