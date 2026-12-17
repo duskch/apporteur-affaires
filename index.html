@@ -425,6 +425,50 @@ footer .soc a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}f
 .slider svg{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;display:block}
 .sarr{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(10,15,30,.55);backdrop-filter:blur(6px);color:#fff;font:600 24px/1 Inter;cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
 .sarr.l{left:10px}.sarr.r{right:10px}.sarr:disabled{opacity:0;pointer-events:none}
+.slider [class*="a-"]{transform-box:fill-box;transform-origin:center}
+.slider .d1{animation-delay:.1s!important}.slider .d2{animation-delay:.25s!important}.slider .d3{animation-delay:.4s!important}.slider .d4{animation-delay:.55s!important}.slider .d5{animation-delay:.7s!important}.slider .d6{animation-delay:.9s!important}
+.slider .a-tw{animation:aTw 2.4s ease-in-out infinite}
+.slider .a-glow{animation:aGlow 4s ease-in-out infinite}
+.slider svg.on .a-up{animation:aUp .7s cubic-bezier(.2,.8,.2,1) both}
+.slider svg.on .a-drop{animation:aDrop .7s cubic-bezier(.2,1.4,.4,1) both}
+.slider svg.on .a-pop{animation:aPop .55s cubic-bezier(.2,1.6,.4,1) both}
+.slider svg.on .a-pulse{animation:aPulse 1.4s ease-in-out 1.2s infinite}
+.slider svg.on .a-fly{animation:aFly 1.6s cubic-bezier(.3,.7,.3,1) both}
+.slider svg.on .a-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:aDraw .9s ease-out forwards}
+.slider svg.on .a-draw.slow{animation-duration:1.6s}
+.slider svg.on .a-ring{animation:aUp .7s both,aRing 1.6s ease-in-out .8s infinite}
+.slider svg.on .a-wave{animation:aWave 1.6s ease-out infinite}
+.slider svg.on .a-grow{transform-origin:bottom;animation:aGrow .8s cubic-bezier(.2,.8,.2,1) both}
+.slider svg.on .a-scan{animation:aScan 3s ease-in-out infinite}
+.slider svg.on .a-write{animation:aWrite 1.6s ease-in-out .4s both}
+.slider svg.on .a-lit{animation:aLit .6s ease-out both}
+.slider svg.on .a-swing{transform-origin:top center;animation:aSwing 2.6s ease-in-out both}
+.slider svg.on .a-fall{animation:aFall 2.2s ease-in infinite}
+.slider svg.on .a-slidel{animation:aSlideL .8s cubic-bezier(.2,.8,.2,1) both}
+.slider svg.on .a-stamp{animation:aStamp .5s cubic-bezier(.3,1.5,.5,1) both}
+.slider svg.on .a-turn{animation:aTurn 1.1s cubic-bezier(.2,1.2,.3,1) both}
+.slider svg.on .a-coin{animation:aCoin .8s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes aTw{50%{opacity:.15}}
+@keyframes aGlow{50%{opacity:.55}}
+@keyframes aUp{from{opacity:0;transform:translateY(22px) scale(.96)}}
+@keyframes aDrop{from{opacity:0;transform:translateY(-40px)}}
+@keyframes aPop{from{opacity:0;transform:scale(.2)}}
+@keyframes aPulse{50%{transform:scale(1.18)}}
+@keyframes aFly{from{opacity:0;transform:translate(-80px,50px) scale(.6)}}
+@keyframes aDraw{to{stroke-dashoffset:0}}
+@keyframes aRing{0%,40%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-6deg)}10%,20%,30%{transform:rotate(6deg)}}
+@keyframes aWave{from{opacity:.8;transform:scale(.85)}to{opacity:0;transform:scale(1.25)}}
+@keyframes aGrow{from{transform:scaleY(0)}}
+@keyframes aScan{0%,100%{transform:translate(0,0)}35%{transform:translate(-40px,12px)}70%{transform:translate(-12px,-8px)}}
+@keyframes aWrite{0%{opacity:0;transform:translate(30px,-30px)}20%{opacity:1;transform:translate(-120px,0)}40%{transform:translate(-95px,-6px)}60%{transform:translate(-70px,4px)}80%{transform:translate(-45px,-4px)}100%{transform:translate(0,0)}}
+@keyframes aLit{from{opacity:.15;filter:brightness(.3)}}
+@keyframes aSwing{0%{opacity:0;transform:rotate(-25deg)}30%{opacity:1;transform:rotate(14deg)}55%{transform:rotate(-8deg)}75%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+@keyframes aFall{0%{opacity:0;transform:translateY(-30px) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(60px) rotate(240deg)}}
+@keyframes aSlideL{from{opacity:0;transform:translateX(-40px) rotate(-10deg)}}
+@keyframes aStamp{from{opacity:0;transform:scale(2.4)}}
+@keyframes aTurn{from{opacity:0;transform:rotate(-120deg) scale(.5)}}
+@keyframes aCoin{from{opacity:0;transform:translateY(-70px)}}
+@media(prefers-reduced-motion:reduce){.slider *{animation:none!important;stroke-dashoffset:0!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -900,52 +944,50 @@ function drawCalc(){
   $("cParams").textContent=`${tr("TVA")} ${P.tva} %, ${tr("Ma part réseau")} ${o.split} %`+(cs.scen==="B"?`, ${tr("Ma part du partage")} 30 %`:"")+`, ${tr("apporteur")} 10 %`;
 }
 drawCalc();
-// Illustrations des 9 étapes (viewBox 400x230)
-const BG=(a,b)=>`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="gl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="230" fill="url(#g)"/><circle cx="200" cy="125" r="120" fill="url(#gl)"/>`;
-const dots=`<g fill="#fff" opacity=".5"><circle cx="40" cy="30" r="1.5"/><circle cx="360" cy="40" r="1.5"/><circle cx="70" cy="190" r="1.2"/><circle cx="340" cy="185" r="1.2"/><circle cx="300" cy="20" r="1"/></g>`;
+const BG=(a,b)=>`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="gl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="230" fill="url(#g)"/><circle class="a-glow" cx="200" cy="125" r="120" fill="url(#gl)"/>`;
+const dots=`<g fill="#fff"><circle class="a-tw" cx="40" cy="30" r="1.5"/><circle class="a-tw d2" cx="360" cy="40" r="1.5"/><circle class="a-tw d3" cx="70" cy="190" r="1.2"/><circle class="a-tw d1" cx="340" cy="185" r="1.2"/><circle class="a-tw d4" cx="300" cy="20" r="1"/></g>`;
+const CHK=(x,y,r,c,s)=>`<g class="a-pop ${s||''}"><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x-r*.45} ${y}l${r*.32} ${r*.32} ${r*.6}-${r*.6}" stroke="#fff" stroke-width="${r*.2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 const SLIDES=[
-// 1 Reçue : téléphone + nouveau contact
-BG("#1a2a6c","#2b3f9e")+dots+`<rect x="150" y="28" width="100" height="180" rx="18" fill="#0d1433"/><rect x="157" y="40" width="86" height="156" rx="10" fill="#18224d"/><rect x="185" y="33" width="30" height="4" rx="2" fill="#26315f"/>
-<rect x="164" y="70" width="72" height="54" rx="10" fill="#fff"/><circle cx="180" cy="86" r="9" fill="#6f8cff"/><circle cx="180" cy="83" r="3.5" fill="#fff"/><path d="M173 92a7 6 0 0 1 14 0" fill="#fff"/><rect x="194" y="80" width="34" height="5" rx="2.5" fill="#0b1220"/><rect x="194" y="90" width="24" height="4" rx="2" fill="#aab4d4"/><rect x="170" y="104" width="60" height="12" rx="6" fill="#3ddc97"/>
-<rect x="164" y="134" width="72" height="8" rx="4" fill="#26315f"/><rect x="164" y="148" width="52" height="8" rx="4" fill="#26315f"/>
-<circle cx="246" cy="62" r="13" fill="#ff5a5f"/><text x="246" y="67" font-family="Manrope,Arial" font-weight="800" font-size="14" fill="#fff" text-anchor="middle">1</text>
-<path d="M285 70 l45 -20 -14 42 -9 -12z" fill="#fff" opacity=".9"/><path d="M307 80 l9 12 2-14z" fill="#c9d4ff"/><path d="M280 96 q-20 20 -40 10" stroke="#fff" stroke-dasharray="3 5" fill="none" opacity=".5"/>`,
-// 2 Vendeur contacté : appel + bulles
-BG("#163a5c","#1f6f8b")+dots+`<rect x="160" y="40" width="80" height="150" rx="16" fill="#0d1a2e" transform="rotate(-10 200 115)"/><rect x="167" y="52" width="66" height="126" rx="9" fill="#14304a" transform="rotate(-10 200 115)"/>
-<circle cx="200" cy="118" r="26" fill="#3ddc97"/><path d="M190 108c2-3 5-3 6 0l2 5c1 2 0 4-2 5 2 4 5 7 9 9 1-2 3-3 5-2l5 2c3 1 3 4 0 6-3 3-8 3-12 1-7-4-12-9-16-16-2-4-2-8 3-10z" fill="#fff"/>
-<path d="M240 92a34 34 0 0 1 0 52" stroke="#fff" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/><path d="M252 82a50 50 0 0 1 0 72" stroke="#fff" stroke-width="4" fill="none" opacity=".35" stroke-linecap="round"/>
-<rect x="40" y="56" width="92" height="38" rx="14" fill="#fff"/><path d="M60 94l-6 12 16-12z" fill="#fff"/><rect x="54" y="68" width="60" height="5" rx="2.5" fill="#0b1220"/><rect x="54" y="78" width="40" height="5" rx="2.5" fill="#aab4d4"/>
-<rect x="276" y="138" width="88" height="36" rx="14" fill="#6f8cff"/><path d="M344 174l8 12-18-12z" fill="#6f8cff"/><rect x="288" y="150" width="56" height="5" rx="2.5" fill="#fff"/><rect x="288" y="160" width="36" height="5" rx="2.5" fill="#dbe3ff"/>`,
-// 3 Estimation : maison + loupe + graphique
-BG("#2a1f5c","#4b3aa0")+dots+`<rect x="60" y="150" width="22" height="40" rx="4" fill="#6f8cff" opacity=".5"/><rect x="88" y="128" width="22" height="62" rx="4" fill="#6f8cff" opacity=".7"/><rect x="116" y="104" width="22" height="86" rx="4" fill="#6f8cff"/><path d="M58 140 L99 118 L127 92 L150 80" stroke="#3ddc97" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="150" cy="80" r="6" fill="#3ddc97"/>
-<path d="M190 190v-60l50-40 50 40v60z" fill="#eef1fb"/><path d="M180 134l60-50 60 50" stroke="#0d1030" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="226" y="150" width="28" height="40" rx="3" fill="#3d2a1a"/><rect x="200" y="140" width="18" height="18" rx="2" fill="#ffd27a"/><rect x="262" y="140" width="18" height="18" rx="2" fill="#ffd27a"/>
-<circle cx="300" cy="100" r="34" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="8"/><path d="M325 125l30 30" stroke="#fff" stroke-width="12" stroke-linecap="round"/><text x="300" y="108" font-family="Manrope,Arial" font-weight="800" font-size="24" fill="#fff" text-anchor="middle">€</text>`,
-// 4 Mandat signé : document + stylo
-BG("#123c4a","#1b6b6b")+dots+`<rect x="130" y="26" width="140" height="180" rx="12" fill="#fff" transform="rotate(-4 200 116)"/><g transform="rotate(-4 200 116)"><rect x="150" y="48" width="70" height="8" rx="4" fill="#0b1220"/><rect x="150" y="70" width="100" height="5" rx="2.5" fill="#c7cede"/><rect x="150" y="82" width="100" height="5" rx="2.5" fill="#c7cede"/><rect x="150" y="94" width="80" height="5" rx="2.5" fill="#c7cede"/><rect x="150" y="106" width="100" height="5" rx="2.5" fill="#c7cede"/><rect x="150" y="118" width="60" height="5" rx="2.5" fill="#c7cede"/><path d="M150 168c10-14 16 8 24-4s10-10 16 2 12-8 22-2" stroke="#2155ff" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="150" y="178" width="100" height="2" fill="#c7cede"/></g>
-<g transform="rotate(35 280 150)"><rect x="270" y="70" width="16" height="96" rx="5" fill="#f5b748"/><path d="M270 166h16l-8 20z" fill="#0d1030"/><rect x="270" y="70" width="16" height="16" rx="4" fill="#0d1030"/></g>
-<circle cx="110" cy="70" r="16" fill="#3ddc97"/><path d="M103 70l5 5 10-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
-// 5 En vente : villa + panneau
-`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101b4d"/><stop offset=".6" stop-color="#3a3d8f"/><stop offset="1" stop-color="#e98b6d"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#f5a742"/></linearGradient></defs><rect width="400" height="230" fill="url(#g)"/>`+dots+`<circle cx="330" cy="50" r="14" fill="#fff4d6"/><path d="M0 160 Q90 128 200 150 T400 140 V230 H0Z" fill="#232661"/><rect x="0" y="190" width="400" height="40" fill="#121638"/>
-<rect x="112" y="92" width="190" height="7" fill="#0d1030"/><rect x="120" y="99" width="176" height="42" fill="#e9ecf6"/><rect x="130" y="106" width="52" height="28" rx="2" fill="url(#w)"/><rect x="190" y="106" width="40" height="28" rx="2" fill="url(#w)"/><rect x="238" y="106" width="48" height="28" rx="2" fill="#2b3566"/><rect x="96" y="141" width="232" height="8" fill="#0d1030"/><rect x="104" y="149" width="216" height="42" fill="#f4f6fb"/><rect x="114" y="156" width="80" height="28" rx="2" fill="url(#w)"/><rect x="202" y="156" width="26" height="35" rx="2" fill="#3d2a1a"/><rect x="236" y="156" width="74" height="28" rx="2" fill="url(#w)"/><rect x="84" y="198" width="250" height="12" rx="3" fill="#3fb6e6"/>
-<rect x="348" y="130" width="5" height="70" fill="#b98a5a"/><rect x="326" y="118" width="50" height="34" rx="5" fill="#ff5a5f"/><path d="M341 138l10-9 10 9v8h-20z" fill="#fff"/><path d="M40 196q-7-30 2-56q9 26 2 56z" fill="#0b2a2a"/>`,
-// 6 Offre acceptée : étiquette prix + validation
-BG("#3b2a12","#8a5a14")+dots+`<g transform="rotate(-12 190 120)"><path d="M110 80h130l40 40-40 40H110a12 12 0 0 1-12-12V92a12 12 0 0 1 12-12z" fill="#fff"/><circle cx="252" cy="120" r="8" fill="#8a5a14"/><text x="170" y="132" font-family="Manrope,Arial" font-weight="800" font-size="34" fill="#0b1220" text-anchor="middle">€</text><rect x="128" y="142" width="84" height="6" rx="3" fill="#c7cede"/></g>
-<circle cx="285" cy="70" r="30" fill="#3ddc97"/><path d="M271 70l10 10 18-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="#ffd166"><rect x="70" y="40" width="8" height="8" rx="2" transform="rotate(20 74 44)"/><rect x="330" y="150" width="8" height="8" rx="2" transform="rotate(40 334 154)"/><circle cx="320" cy="120" r="4"/><circle cx="80" cy="170" r="4"/></g><g fill="#ff8fa3"><rect x="350" y="70" width="7" height="7" rx="2"/><rect x="50" y="110" width="7" height="7" rx="2" transform="rotate(30 53 113)"/></g>`,
-// 7 Compromis signé : deux documents + tampon
-BG("#1c2a5e","#3a2f7a")+dots+`<rect x="110" y="44" width="120" height="156" rx="10" fill="#c9d4ff" transform="rotate(-8 170 122)"/><rect x="168" y="34" width="120" height="156" rx="10" fill="#fff"/><rect x="184" y="54" width="60" height="8" rx="4" fill="#0b1220"/><rect x="184" y="74" width="88" height="5" rx="2.5" fill="#c7cede"/><rect x="184" y="86" width="88" height="5" rx="2.5" fill="#c7cede"/><rect x="184" y="98" width="70" height="5" rx="2.5" fill="#c7cede"/><rect x="184" y="110" width="88" height="5" rx="2.5" fill="#c7cede"/>
-<path d="M184 166c8-10 12 6 18-2s8-8 12 2" stroke="#2155ff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M226 166c8-10 12 6 18-2s8-8 12 2" stroke="#2155ff" stroke-width="3" fill="none" stroke-linecap="round"/>
-<g transform="rotate(-14 286 150)"><circle cx="286" cy="150" r="30" fill="none" stroke="#3ddc97" stroke-width="5"/><circle cx="286" cy="150" r="22" fill="rgba(61,220,151,.15)"/><path d="M274 150l8 8 15-15" stroke="#3ddc97" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`,
-// 8 Acte signé : clés
-BG("#0f4a3c","#137a5c")+dots+`<circle cx="200" cy="118" r="70" fill="rgba(255,255,255,.08)"/>
-<g transform="rotate(-30 200 118)"><circle cx="150" cy="118" r="32" fill="none" stroke="#ffd166" stroke-width="14"/><rect x="178" y="111" width="110" height="14" rx="5" fill="#ffd166"/><rect x="252" y="125" width="12" height="20" rx="3" fill="#ffd166"/><rect x="272" y="125" width="12" height="28" rx="3" fill="#ffd166"/></g>
-<g transform="translate(250 40)"><path d="M0 40V18L22 2l22 16v22z" fill="#fff"/><rect x="16" y="24" width="12" height="16" rx="2" fill="#137a5c"/></g><path d="M272 82v28" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
-<g fill="#fff"><path d="M90 50l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M320 160l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>`,
-// 9 Rémunération versée : pièces + billet + validation
-BG("#0d5c40","#1f9d6c")+dots+`<rect x="120" y="70" width="150" height="80" rx="10" fill="#c8f5dc" transform="rotate(-8 195 110)"/><rect x="130" y="80" width="150" height="80" rx="10" fill="#e9fbf1"/><circle cx="205" cy="120" r="22" fill="#3ddc97"/><text x="205" y="129" font-family="Manrope,Arial" font-weight="800" font-size="24" fill="#fff" text-anchor="middle">€</text><circle cx="148" cy="96" r="5" fill="#3ddc97"/><circle cx="262" cy="144" r="5" fill="#3ddc97"/>
-<g><ellipse cx="110" cy="190" rx="34" ry="10" fill="#b8860b"/><rect x="76" y="166" width="68" height="24" fill="#f5b748"/><ellipse cx="110" cy="166" rx="34" ry="10" fill="#ffd166"/><ellipse cx="110" cy="166" rx="22" ry="5" fill="none" stroke="#e0a526" stroke-width="2"/></g>
-<g><ellipse cx="300" cy="196" rx="28" ry="8" fill="#b8860b"/><rect x="272" y="178" width="56" height="18" fill="#f5b748"/><ellipse cx="300" cy="178" rx="28" ry="8" fill="#ffd166"/></g>
-<circle cx="300" cy="62" r="28" fill="#fff"/><path d="M287 62l9 9 17-17" stroke="#1f9d6c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+// 1 Reçue
+BG("#1a2a6c","#2b3f9e")+dots+`<g class="a-up"><rect x="150" y="28" width="100" height="180" rx="18" fill="#0d1433"/><rect x="157" y="40" width="86" height="156" rx="10" fill="#18224d"/><rect x="185" y="33" width="30" height="4" rx="2" fill="#26315f"/>
+<rect x="164" y="134" width="72" height="8" rx="4" fill="#26315f"/><rect x="164" y="148" width="52" height="8" rx="4" fill="#26315f"/></g>
+<g class="a-drop d2"><rect x="164" y="70" width="72" height="54" rx="10" fill="#fff"/><circle cx="180" cy="86" r="9" fill="#6f8cff"/><circle cx="180" cy="83" r="3.5" fill="#fff"/><path d="M173 92a7 6 0 0 1 14 0" fill="#fff"/><rect x="194" y="80" width="34" height="5" rx="2.5" fill="#0b1220"/><rect x="194" y="90" width="24" height="4" rx="2" fill="#aab4d4"/><rect x="170" y="104" width="60" height="12" rx="6" fill="#3ddc97"/></g>
+<g class="a-pop d4"><g class="a-pulse"><circle cx="246" cy="62" r="13" fill="#ff5a5f"/><text x="246" y="67" font-family="Manrope,Arial" font-weight="800" font-size="14" fill="#fff" text-anchor="middle">1</text></g></g>
+<g class="a-fly d1"><path d="M285 70 l45 -20 -14 42 -9 -12z" fill="#fff" opacity=".9"/><path d="M307 80 l9 12 2-14z" fill="#c9d4ff"/></g><path class="a-draw d3" pathLength="1" d="M280 96 q-20 20 -40 10" stroke="#fff" stroke-dasharray="3 5" fill="none" opacity=".5"/>`,
+// 2 Vendeur contacté
+BG("#163a5c","#1f6f8b")+dots+`<g class="a-up"><g class="a-ring"><g transform="rotate(-10 200 115)"><rect x="160" y="40" width="80" height="150" rx="16" fill="#0d1a2e"/><rect x="167" y="52" width="66" height="126" rx="9" fill="#14304a"/></g>
+<circle cx="200" cy="118" r="26" fill="#3ddc97"/><path d="M190 108c2-3 5-3 6 0l2 5c1 2 0 4-2 5 2 4 5 7 9 9 1-2 3-3 5-2l5 2c3 1 3 4 0 6-3 3-8 3-12 1-7-4-12-9-16-16-2-4-2-8 3-10z" fill="#fff"/></g></g>
+<path class="a-wave" d="M240 92a34 34 0 0 1 0 52" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path class="a-wave d2" d="M252 82a50 50 0 0 1 0 72" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g class="a-pop d2"><rect x="40" y="56" width="92" height="38" rx="14" fill="#fff"/><path d="M60 94l-6 12 16-12z" fill="#fff"/><rect x="54" y="68" width="60" height="5" rx="2.5" fill="#0b1220"/><rect x="54" y="78" width="40" height="5" rx="2.5" fill="#aab4d4"/></g>
+<g class="a-pop d4"><rect x="276" y="138" width="88" height="36" rx="14" fill="#6f8cff"/><path d="M344 174l8 12-18-12z" fill="#6f8cff"/><rect x="288" y="150" width="56" height="5" rx="2.5" fill="#fff"/><rect x="288" y="160" width="36" height="5" rx="2.5" fill="#dbe3ff"/></g>`,
+// 3 Estimation
+BG("#2a1f5c","#4b3aa0")+dots+`<rect class="a-grow d1" x="60" y="150" width="22" height="40" rx="4" fill="#6f8cff" opacity=".5"/><rect class="a-grow d2" x="88" y="128" width="22" height="62" rx="4" fill="#6f8cff" opacity=".7"/><rect class="a-grow d3" x="116" y="104" width="22" height="86" rx="4" fill="#6f8cff"/><path class="a-draw d3" pathLength="1" d="M58 140 L99 118 L127 92 L150 80" stroke="#3ddc97" stroke-width="4" fill="none" stroke-linecap="round"/><circle class="a-pop d5" cx="150" cy="80" r="6" fill="#3ddc97"/>
+<g class="a-up"><path d="M190 190v-60l50-40 50 40v60z" fill="#eef1fb"/><path d="M180 134l60-50 60 50" stroke="#0d1030" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="226" y="150" width="28" height="40" rx="3" fill="#3d2a1a"/><rect x="200" y="140" width="18" height="18" rx="2" fill="#ffd27a"/><rect x="262" y="140" width="18" height="18" rx="2" fill="#ffd27a"/></g>
+<g class="a-scan"><circle cx="300" cy="100" r="34" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="8"/><path d="M325 125l30 30" stroke="#fff" stroke-width="12" stroke-linecap="round"/><text x="300" y="108" font-family="Manrope,Arial" font-weight="800" font-size="24" fill="#fff" text-anchor="middle">€</text></g>`,
+// 4 Mandat signé
+BG("#123c4a","#1b6b6b")+dots+`<g class="a-up"><g transform="rotate(-4 200 116)"><rect x="130" y="26" width="140" height="180" rx="12" fill="#fff"/><rect x="150" y="48" width="70" height="8" rx="4" fill="#0b1220"/><rect x="150" y="70" width="100" height="5" rx="2.5" fill="#c7cede"/><rect x="150" y="82" width="100" height="5" rx="2.5" fill="#c7cede"/><rect x="150" y="94" width="80" height="5" rx="2.5" fill="#c7cede"/><rect x="150" y="106" width="100" height="5" rx="2.5" fill="#c7cede"/><rect x="150" y="118" width="60" height="5" rx="2.5" fill="#c7cede"/><path class="a-draw d3 slow" pathLength="1" d="M150 168c10-14 16 8 24-4s10-10 16 2 12-8 22-2" stroke="#2155ff" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="150" y="178" width="100" height="2" fill="#c7cede"/></g></g>
+<g class="a-write"><g transform="rotate(35 280 150)"><rect x="270" y="70" width="16" height="96" rx="5" fill="#f5b748"/><path d="M270 166h16l-8 20z" fill="#0d1030"/><rect x="270" y="70" width="16" height="16" rx="4" fill="#0d1030"/></g></g>`+CHK(110,70,16,"#3ddc97","d6"),
+// 5 En vente
+`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101b4d"/><stop offset=".6" stop-color="#3a3d8f"/><stop offset="1" stop-color="#e98b6d"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#f5a742"/></linearGradient></defs><rect width="400" height="230" fill="url(#g)"/>`+dots+`<circle class="a-glow" cx="330" cy="50" r="14" fill="#fff4d6"/><path d="M0 160 Q90 128 200 150 T400 140 V230 H0Z" fill="#232661"/><rect x="0" y="190" width="400" height="40" fill="#121638"/>
+<g class="a-up"><rect x="112" y="92" width="190" height="7" fill="#0d1030"/><rect x="120" y="99" width="176" height="42" fill="#e9ecf6"/><rect x="238" y="106" width="48" height="28" rx="2" fill="#2b3566"/><rect x="96" y="141" width="232" height="8" fill="#0d1030"/><rect x="104" y="149" width="216" height="42" fill="#f4f6fb"/><rect x="202" y="156" width="26" height="35" rx="2" fill="#3d2a1a"/><rect x="84" y="198" width="250" height="12" rx="3" fill="#3fb6e6"/></g>
+<rect class="a-lit d2" x="130" y="106" width="52" height="28" rx="2" fill="url(#w)"/><rect class="a-lit d3" x="190" y="106" width="40" height="28" rx="2" fill="url(#w)"/><rect class="a-lit d4" x="114" y="156" width="80" height="28" rx="2" fill="url(#w)"/><rect class="a-lit d5" x="236" y="156" width="74" height="28" rx="2" fill="url(#w)"/>
+<g class="a-swing d4"><rect x="348" y="130" width="5" height="70" fill="#b98a5a"/><rect x="326" y="118" width="50" height="34" rx="5" fill="#ff5a5f"/><path d="M341 138l10-9 10 9v8h-20z" fill="#fff"/></g><path d="M40 196q-7-30 2-56q9 26 2 56z" fill="#0b2a2a"/>`,
+// 6 Offre acceptée
+BG("#3b2a12","#8a5a14")+dots+`<g class="a-swing"><g transform="rotate(-12 190 120)"><path d="M110 80h130l40 40-40 40H110a12 12 0 0 1-12-12V92a12 12 0 0 1 12-12z" fill="#fff"/><circle cx="252" cy="120" r="8" fill="#8a5a14"/><text x="170" y="132" font-family="Manrope,Arial" font-weight="800" font-size="34" fill="#0b1220" text-anchor="middle">€</text><rect x="128" y="142" width="84" height="6" rx="3" fill="#c7cede"/></g></g>`+CHK(285,70,30,"#3ddc97","d3")+`
+<g fill="#ffd166"><rect class="a-fall d2" x="70" y="40" width="8" height="8" rx="2"/><rect class="a-fall d4" x="330" y="150" width="8" height="8" rx="2"/><circle class="a-fall d3" cx="320" cy="120" r="4"/><circle class="a-fall d5" cx="80" cy="170" r="4"/></g><g fill="#ff8fa3"><rect class="a-fall d3" x="350" y="70" width="7" height="7" rx="2"/><rect class="a-fall d6" x="50" y="110" width="7" height="7" rx="2"/></g>`,
+// 7 Compromis signé
+BG("#1c2a5e","#3a2f7a")+dots+`<g class="a-slidel"><g transform="rotate(-8 170 122)"><rect x="110" y="44" width="120" height="156" rx="10" fill="#c9d4ff"/></g></g><g class="a-up d1"><rect x="168" y="34" width="120" height="156" rx="10" fill="#fff"/><rect x="184" y="54" width="60" height="8" rx="4" fill="#0b1220"/><rect x="184" y="74" width="88" height="5" rx="2.5" fill="#c7cede"/><rect x="184" y="86" width="88" height="5" rx="2.5" fill="#c7cede"/><rect x="184" y="98" width="70" height="5" rx="2.5" fill="#c7cede"/><rect x="184" y="110" width="88" height="5" rx="2.5" fill="#c7cede"/></g>
+<path class="a-draw d3" pathLength="1" d="M184 166c8-10 12 6 18-2s8-8 12 2" stroke="#2155ff" stroke-width="3" fill="none" stroke-linecap="round"/><path class="a-draw d4" pathLength="1" d="M226 166c8-10 12 6 18-2s8-8 12 2" stroke="#2155ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g class="a-stamp d6"><g transform="rotate(-14 286 150)"><circle cx="286" cy="150" r="30" fill="none" stroke="#3ddc97" stroke-width="5"/><circle cx="286" cy="150" r="22" fill="rgba(61,220,151,.15)"/><path d="M274 150l8 8 15-15" stroke="#3ddc97" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>`,
+// 8 Acte signé
+BG("#0f4a3c","#137a5c")+dots+`<circle class="a-glow" cx="200" cy="118" r="70" fill="rgba(255,255,255,.08)"/>
+<g class="a-turn"><g transform="rotate(-30 200 118)"><circle cx="150" cy="118" r="32" fill="none" stroke="#ffd166" stroke-width="14"/><rect x="178" y="111" width="110" height="14" rx="5" fill="#ffd166"/><rect x="252" y="125" width="12" height="20" rx="3" fill="#ffd166"/><rect x="272" y="125" width="12" height="28" rx="3" fill="#ffd166"/></g></g>
+<g class="a-drop d3"><path d="M250 80V58l22-16 22 16v22z" fill="#fff"/><rect x="266" y="64" width="12" height="16" rx="2" fill="#137a5c"/></g>
+<g fill="#fff"><path class="a-tw" d="M90 50l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="a-tw d3" d="M320 160l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>`,
+// 9 Rémunération versée
+BG("#0d5c40","#1f9d6c")+dots+`<g class="a-up"><g transform="rotate(-8 195 110)"><rect x="120" y="70" width="150" height="80" rx="10" fill="#c8f5dc"/></g></g><g class="a-up d1"><rect x="130" y="80" width="150" height="80" rx="10" fill="#e9fbf1"/><circle cx="205" cy="120" r="22" fill="#3ddc97"/><text x="205" y="129" font-family="Manrope,Arial" font-weight="800" font-size="24" fill="#fff" text-anchor="middle">€</text><circle cx="148" cy="96" r="5" fill="#3ddc97"/><circle cx="262" cy="144" r="5" fill="#3ddc97"/></g>
+<g class="a-coin d3"><ellipse cx="110" cy="190" rx="34" ry="10" fill="#b8860b"/><rect x="76" y="166" width="68" height="24" fill="#f5b748"/><ellipse cx="110" cy="166" rx="34" ry="10" fill="#ffd166"/><ellipse cx="110" cy="166" rx="22" ry="5" fill="none" stroke="#e0a526" stroke-width="2"/></g>
+<g class="a-coin d4"><ellipse cx="300" cy="196" rx="28" ry="8" fill="#b8860b"/><rect x="272" y="178" width="56" height="18" fill="#f5b748"/><ellipse cx="300" cy="178" rx="28" ry="8" fill="#ffd166"/></g>`+`<g class="a-pop d6"><circle cx="300" cy="62" r="28" fill="#fff"/><path d="M287 62l9 9 17-17" stroke="#1f9d6c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`
 ];
 
 /* Démo d'une vente sur l'accueil */
@@ -960,6 +1002,7 @@ BG("#0d5c40","#1f9d6c")+dots+`<rect x="120" y="70" width="150" height="80" rx="1
     $("dPayLbl").textContent=tr(done?"Rémunération versée":i===7?"À verser":"Votre rémunération estimée");
     $("dPay").textContent=money(r2(r.pay),"FR")+(done?" ✓":"");
     $("dPayCard").classList.toggle("ok",done);
+    [...SL.children].forEach((s,k)=>{ if(k===i){ if(!s.classList.contains("on")){ void s.getBoundingClientRect(); s.classList.add("on"); } } else s.classList.remove("on"); });
     $("dPrev").disabled=i===0; $("dNext").disabled=i===N-1; };
   const go=k=>{ k=Math.max(0,Math.min(N-1,k)); SL.scrollTo({left:k*SL.clientWidth,behavior:"smooth"}); if(k!==i){ i=k; draw(); } };
   let tm; SL.addEventListener("scroll",()=>{ clearTimeout(tm); tm=setTimeout(()=>{ const k=Math.round(SL.scrollLeft/SL.clientWidth); if(k!==i&&k>=0&&k<N){ i=k; draw(); } },60); },{passive:true});
