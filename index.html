@@ -1364,7 +1364,7 @@ function supabaseApi(sb){
     async apporteurs(){ return chk(await sb.from("profiles").select("*").eq("role","apporteur").order("created_at",{ascending:false})); },
     async saveSuivi(id,o){ chk(await sb.from("suivi").upsert({lead_id:id,...o,updated_at:new Date().toISOString()})); },
     async delLead(id){ chk(await sb.from("leads").delete().eq("id",id)); },
-    async addContact(o){ chk(await sb.from("contacts").insert(o)); },
+    async addContact(o){ let r=await sb.from("contacts").insert(o); if(r.error&&/photo/.test(r.error.message||"")){ const {photo,...rest}=o; r=await sb.from("contacts").insert(rest); } chk(r); },
     async contacts(){ return chk(await sb.from("contacts").select("*").order("created_at",{ascending:false})); },
     async markContact(id,o){ chk(await sb.from("contacts").update(o).eq("id",id)); },
     async delContact(id){ chk(await sb.from("contacts").delete().eq("id",id)); }
