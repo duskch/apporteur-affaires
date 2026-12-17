@@ -511,14 +511,14 @@ body.boot footer{visibility:hidden}
 .fc.fi{padding:5px 14px 5px 6px}.fc.fi .gl{width:22px;height:22px;flex:none;padding:3px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#2155ff,#12805a);box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}#splash .sp-c .fc.fi .gl{width:26px;height:26px}
 /* Bouton « liquid glass » */
 .btn.liquid{position:relative;isolation:isolate;overflow:hidden;color:#fff;font-weight:700;letter-spacing:.01em;
- background:linear-gradient(135deg,rgba(130,160,255,.22) 0%,rgba(80,115,255,.10) 50%,rgba(95,240,176,.10) 100%);
+ background:linear-gradient(135deg,rgba(120,150,255,.38) 0%,rgba(70,105,255,.22) 50%,rgba(95,240,176,.16) 100%);
  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
- border:1px solid rgba(255,255,255,.34);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 18px rgba(150,175,255,.18),0 10px 30px rgba(33,85,255,.28),0 2px 6px rgba(0,0,0,.2);
+ border:1px solid rgba(255,255,255,.28);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 22px rgba(150,175,255,.25),0 10px 30px rgba(33,85,255,.35),0 2px 6px rgba(0,0,0,.25);
  text-shadow:0 1px 2px rgba(10,20,60,.35);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s}
 .btn.liquid::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 50% -30%,rgba(255,255,255,.32),rgba(255,255,255,0) 60%),radial-gradient(60% 80% at 50% 130%,rgba(140,170,255,.35),transparent 70%);z-index:-1;pointer-events:none}
 .btn.liquid::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 62%);transform:translateX(-120%);animation:liqShine 5s ease-in-out 1s infinite;pointer-events:none}
-.btn.liquid:hover{background:linear-gradient(135deg,rgba(140,170,255,.32) 0%,rgba(90,125,255,.18) 50%,rgba(95,240,176,.16) 100%);transform:translateY(-1px)}
+.btn.liquid:hover{background:linear-gradient(180deg,rgba(150,175,255,.5) 0%,rgba(90,120,255,.34) 48%,rgba(70,100,245,.4) 100%);transform:translateY(-1px)}
 .btn.liquid:active{transform:scale(.97);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 26px rgba(150,175,255,.35),0 4px 14px rgba(33,85,255,.3)}
 .btn.liquid:disabled{opacity:.6}
 @keyframes liqShine{0%{transform:translateX(-120%)}30%,100%{transform:translateX(120%)}}
@@ -650,7 +650,7 @@ window.CONFIG = {
       <div class="eyebrow ctrys"><span class="fc fi"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span data-i>Développement international</span></span></div>
       <h1 data-ih="hero.h">Un propriétaire veut vendre&nbsp;? <em>Recommandez-le, touchez 10&nbsp;%.</em></h1>
       <p class="lead" data-ih="hero.p">Vous me donnez un contact, vous recevez <b style="color:#fff">10&nbsp;% de mes honoraires nets</b> à la vente.</p>
-      <div class="row"><a class="btn liquid lg" href="#inscription"><span data-i>Recommander un vendeur</span> <svg class="i arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn glass lg" href="#calculateur"><span data-i>Calculer mes gains</span></a></div>
+      <div class="row"><a class="btn white lg" href="#inscription"><span data-i>Recommander un vendeur</span> <svg class="i arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn glass lg" href="#calculateur"><span data-i>Calculer mes gains</span></a></div>
       <div class="herosoc"><span><span data-i>Suivez-moi</span></span><div id="heroSoc" class="row" style="gap:8px"></div></div>
     </div>
     <div class="visual">
@@ -700,14 +700,14 @@ window.CONFIG = {
       </div>
       <div class="calcout">
         <div class="k"><span data-i>Vous gagnez</span></div><div class="v" id="cPay">–</div><div class="t" id="cWords"></div>
-        <a class="btn liquid" href="#inscription" style="margin-top:16px;width:100%"><span data-i>Je recommande un vendeur</span></a>
+        <a class="btn white" href="#inscription" style="margin-top:16px;width:100%"><span data-i>Je recommande un vendeur</span></a>
       </div>
     </div>
   </div></section>
 
   <section class="ctasec"><div class="w"><div class="ctaband2">
     <div><h2><span data-i>Vous connaissez un vendeur&nbsp;?</span></h2><p><span data-i>Envoyez-moi son contact en deux minutes et suivez la vente depuis votre espace.</span></p></div>
-    <a class="btn liquid lg sp" href="#inscription"><span data-i>Recommander un vendeur</span> <svg class="i arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn white lg sp" href="#inscription"><span data-i>Recommander un vendeur</span> <svg class="i arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div></div></section>
 
   <section class="entsec" id="entrepreneur"><div class="w"><div class="ent">
