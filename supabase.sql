@@ -146,3 +146,23 @@ grant insert, update on public.reglages to authenticated;
 grant select on public.profiles to authenticated;
 grant select, insert, update, delete on public.leads to authenticated;
 grant select, insert, update, delete on public.suivi to authenticated;
+
+-- =========================================================
+-- 6. Contacts laissés depuis la carte de visite digitale
+-- =========================================================
+create table if not exists public.contacts (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz not null default now(),
+  nom         text not null check (length(nom) between 1 and 200),
+  societe     text, poste text, tel text, email text, site text, adresse text, message text,
+  recto       text check (length(recto) < 450000),
+  verso       text check (length(verso) < 450000),
+  lu          boolean not null default false
+);
+alter table public.contacts enable row level security;
+create policy "contacts_envoi"         on public.contacts for insert with check (true);
+create policy "contacts_lecture_admin" on public.contacts for select using (public.is_admin());
+create policy "contacts_maj_admin"     on public.contacts for update using (public.is_admin());
+create policy "contacts_suppr_admin"   on public.contacts for delete using (public.is_admin());
+grant insert on public.contacts to anon, authenticated;
+grant select, update, delete on public.contacts to authenticated;
