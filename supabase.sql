@@ -42,7 +42,7 @@ create table if not exists public.suivi (
   taux_ttc     numeric,
   tva          numeric,
   split        numeric default 70,
-  partage      numeric default 30,
+  partage      numeric default 50,
   taux_apport  numeric default 10,
   note         text,
   historique   jsonb not null default '[]'::jsonb,

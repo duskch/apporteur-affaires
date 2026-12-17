@@ -994,7 +994,7 @@ const toast = t => { $("toastT").textContent=t; $("toast").classList.add("on"); 
 /* ================= Calcul ================= */
 function calc(o){
   const prix=o.prix||0, ttc=prix*(o.taux||0)/100, ht=ttc/(1+(o.tva||0)/100);
-  const base = o.scen==="B" ? ht*(o.partage??30)/100 : ht;
+  const base = o.scen==="B" ? ht*(o.partage??50)/100 : ht;
   const net = base*(o.split??70)/100;
   return {prix, ttc, tvaM:ttc-ht, ht, base, net, pay: net*(o.apport??10)/100};
 }
@@ -1023,7 +1023,7 @@ function enLettres(v,p){
 }
 function resRows(r,o,p){
   const rows=[[tr("Honoraires TTC"),money(r.ttc,p)],[tr("TVA")+" "+(o.tva||0)+" %","− "+money(r.tvaM,p)],[tr("Honoraires HT"),money(r.ht,p)]];
-  if(o.scen==="B") rows.push([tr("Ma part du partage")+" ("+(o.partage??30)+" %)",money(r.base,p)]);
+  if(o.scen==="B") rows.push([tr("Ma part du partage")+" ("+(o.partage??50)+" %)",money(r.base,p)]);
   rows.push([tr("Ma part réseau")+" ("+(o.split??70)+" %)",money(r.net,p)]);
   return rows.map(([a,b])=>`<span>${esc(a)}</span><span>${esc(b)}</span>`).join("")+
     `<span class="tot">${esc(tr("Mes honoraires nets"))}</span><span class="tot">${esc(money(r.net,p))}</span>`;
@@ -1047,12 +1047,12 @@ $("cPrix").addEventListener("input",()=>{ $("cRange").value=$("cPrix").value; dr
 $("cRange").addEventListener("input",()=>{ $("cPrix").value=$("cRange").value; drawCalc(); });
 $("cTaux").addEventListener("input",drawCalc);
 function drawCalc(){
-  const P=PAYS[cs.pays], o={prix:num($("cPrix").value),taux:num($("cTaux").value),tva:P.tva,split:SETTINGS.split_defaut??70,scen:cs.scen,partage:30,apport:10};
+  const P=PAYS[cs.pays], o={prix:num($("cPrix").value),taux:num($("cTaux").value),tva:P.tva,split:SETTINGS.split_defaut??70,scen:cs.scen,partage:50,apport:10};
   const r=calc(o);
   $("cRes").innerHTML=resRows(r,o,cs.pays);
   $("cPay").textContent=money(r2(r.pay),cs.pays);
   $("cWords").textContent=LANG==="fr"?enLettres(r2(r.pay),cs.pays):"";
-  $("cParams").textContent=`${tr("TVA")} ${P.tva} %, ${tr("Ma part réseau")} ${o.split} %`+(cs.scen==="B"?`, ${tr("Ma part du partage")} 30 %`:"")+`, ${tr("apporteur")} 10 %`;
+  $("cParams").textContent=`${tr("TVA")} ${P.tva} %, ${tr("Ma part réseau")} ${o.split} %`+(cs.scen==="B"?`, ${tr("Ma part du partage")} 50 %`:"")+`, ${tr("apporteur")} 10 %`;
 }
 drawCalc();
 const BG=(a,b)=>`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="gl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="230" fill="url(#g)"/><circle class="a-glow" cx="200" cy="125" r="120" fill="url(#gl)"/>`;
@@ -1185,9 +1185,9 @@ function demoApi(){
       leads:[{id:"l1",apporteur_id:"a1",created_at:new Date(now-35*day).toISOString(),vendeur_nom:"M. et Mme Girard",vendeur_tel:"+33 6 98 76 54 32",pays:"FR",ville:"Annecy 74000",type_bien:"Maison / villa",prix_estime:620000,infos:"Mutation prévue au printemps."},
         {id:"l2",apporteur_id:"a2",created_at:new Date(now-12*day).toISOString(),vendeur_nom:"Mme Rossi",vendeur_tel:"+41 78 555 44 33",pays:"CH",ville:"Lausanne 1003",type_bien:"Appartement",prix_estime:1150000,infos:""},
         {id:"l3",apporteur_id:"a1",created_at:new Date(now-3*day).toISOString(),vendeur_nom:"M. Ortega",vendeur_tel:"+34 600 11 22 33",pays:"ES",ville:"Marbella",type_bien:"Appartement",prix_estime:480000,infos:"Résidence secondaire."}],
-      suivi:{l1:{etape:"en_vente",scenario:"A",annonce_url:"https://example.com/annonce-annecy",prix_affiche:640000,taux_ttc:5,tva:20,split:70,partage:30,taux_apport:10,note:"Annonce en ligne, premières visites samedi.",historique:[{d:new Date(now-30*day).toISOString(),etape:"mandat",note:"Mandat exclusif signé."},{d:new Date(now-20*day).toISOString(),etape:"en_vente",note:"Annonce en ligne, premières visites samedi."}]},
-        l2:{etape:"contact",scenario:"A",taux_ttc:3,tva:8.1,split:70,partage:30,taux_apport:10,note:"Rendez-vous d'estimation fixé.",historique:[{d:new Date(now-10*day).toISOString(),etape:"contact",note:"Rendez-vous d'estimation fixé."}]},
-        l3:{etape:"recue",scenario:"B",taux_ttc:4,tva:21,split:70,partage:30,taux_apport:10,historique:[]}}}; };
+      suivi:{l1:{etape:"en_vente",scenario:"A",annonce_url:"https://example.com/annonce-annecy",prix_affiche:640000,taux_ttc:5,tva:20,split:70,partage:50,taux_apport:10,note:"Annonce en ligne, premières visites samedi.",historique:[{d:new Date(now-30*day).toISOString(),etape:"mandat",note:"Mandat exclusif signé."},{d:new Date(now-20*day).toISOString(),etape:"en_vente",note:"Annonce en ligne, premières visites samedi."}]},
+        l2:{etape:"contact",scenario:"A",taux_ttc:3,tva:8.1,split:70,partage:50,taux_apport:10,note:"Rendez-vous d'estimation fixé.",historique:[{d:new Date(now-10*day).toISOString(),etape:"contact",note:"Rendez-vous d'estimation fixé."}]},
+        l3:{etape:"recue",scenario:"B",taux_ttc:4,tva:21,split:70,partage:50,taux_apport:10,historique:[]}}}; };
   let S; try{ S=JSON.parse(localStorage.getItem(K))||seed(); }catch{ S=seed(); }
   const save=()=>{ try{ localStorage.setItem(K,JSON.stringify(S)); }catch{} };
   const join=l=>({...l,suivi:S.suivi[l.id]||null,profiles:S.profiles.find(p=>p.id===l.apporteur_id)||null});
@@ -1293,7 +1293,7 @@ $("openProfil").addEventListener("click",()=>{ ["nom","tel","pays","statut"].for
 function leadCalc(l){
   const s=one(l.suivi)||{}, p=l.pays||"FR", P=PAYS[p]||PAYS.FR;
   const prix = s.prix_vente ?? s.prix_affiche ?? l.prix_estime;
-  const o={prix,taux:s.taux_ttc??P.taux,tva:s.tva??P.tva,split:s.split??SETTINGS.split_defaut??70,scen:s.scenario||"A",partage:s.partage??30,apport:s.taux_apport??10};
+  const o={prix,taux:s.taux_ttc??P.taux,tva:s.tva??P.tva,split:s.split??SETTINGS.split_defaut??70,scen:s.scenario||"A",partage:s.partage??50,apport:s.taux_apport??10};
   return {s,o,r:calc(o),prixKnown:prix!=null,final:s.prix_vente!=null};
 }
 function pill(et){ const c=et==="abandon"?"bad":IDX[et]>=7?"ok":IDX[et]>=5?"wa":""; return `<span class="pill ${c}">${esc(tr(ETAPE[et]||ETAPE.recue))}</span>`; }
@@ -1408,7 +1408,7 @@ function openLead(id){
   $("dEtape").value=s.etape||"recue"; $("dScen").value=s.scenario||"A"; $("dUrl").value=s.annonce_url||"";
   $("dPrixAff").value=s.prix_affiche??""; $("dPrixVente").value=s.prix_vente??"";
   $("dTaux").value=s.taux_ttc??P.taux; $("dTva").value=s.tva??P.tva; $("dSplit").value=s.split??SETTINGS.split_defaut??70;
-  $("dPartage").value=s.partage??30; $("dApport").value=s.taux_apport??10; $("dNote").value="";
+  $("dPartage").value=s.partage??50; $("dApport").value=s.taux_apport??10; $("dNote").value="";
   $("dMsg").className="msg"; $("dDel").textContent="Supprimer";
   $("dHist").innerHTML=(s.historique||[]).slice().reverse().map(h=>`<li><b>${esc(tr(ETAPE[h.etape]||""))}</b>${esc(date(h.d))}${h.note?" – "+esc(h.note):""}</li>`).join("")||`<li>Aucun événement pour l'instant.</li>`;
   drawDrawerCalc();
