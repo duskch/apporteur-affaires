@@ -138,3 +138,11 @@ create policy "reglages_maj"     on public.reglages for update using (public.is_
 -- exécutez cette ligne avec VOTRE e-mail pour obtenir l'accès au CRM :
 --
 --   update public.profiles set role = 'admin' where email = 'votre.email@exemple.com';
+
+-- 5. Droits d'accès de l'API (nécessaires sur les projets Supabase récents)
+grant usage on schema public to anon, authenticated;
+grant select on public.reglages to anon, authenticated;
+grant insert, update on public.reglages to authenticated;
+grant select on public.profiles to authenticated;
+grant select, insert, update, delete on public.leads to authenticated;
+grant select, insert, update, delete on public.suivi to authenticated;
