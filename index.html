@@ -10,13 +10,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<script>
-(()=>{ try{ const q=new URLSearchParams(location.search).get("theme");
-  if(q==="lux"||q==="bleu"){ localStorage.setItem("theme",q); localStorage.setItem("themeTest","1"); }
-  if(localStorage.getItem("theme")==="lux"){ document.documentElement.classList.add("lux");
-    document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap">'); const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content="#070708"; }
-}catch{} })();
-</script>
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.99.3/dist/umd/supabase.js">
 <link rel="preconnect" href="https://gasbcltaaownmuaicvzx.supabase.co" crossorigin>
 <style>
@@ -515,64 +508,6 @@ html.mo .rv.in{opacity:1;transform:none}
 @keyframes floatY{50%{transform:translateY(-4px)}}
 @keyframes bump{40%{transform:scale(1.06);text-shadow:0 0 24px rgba(95,240,176,.6)}}
 body.boot footer{visibility:hidden}
-
-/* ===== Thème test « Noir & or » (html.lux) ===== */
-html.lux{--bg:#070708;--bg2:#0d0d10;--card:#131316;--ink:#f4efe4;--mut:#a59e8f;--line:#2b271f;
- --ac:#d4af6a;--ac-d:#e6c788;--ac2:rgba(212,175,106,.12);--on-ac:#0b0b0c;--mint:#e2c27e;--mint2:rgba(212,175,106,.12);--navy:#060608;
- --blue:#2a4fd6;--gold-g:linear-gradient(135deg,#f3dfa2 0%,#d4af6a 40%,#a87d33 75%,#e9cf8c 100%)}
-html.lux h1,html.lux h2,html.lux #splash h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.01em}
-html.lux .hero{background:radial-gradient(120% 70% at 85% 0%,#0c1a4a 0%,#070708 55%)}
-html.lux .hero::before{background:radial-gradient(closest-side,rgba(42,79,214,.38),transparent)}
-html.lux .hero::after{background:radial-gradient(closest-side,rgba(212,175,106,.16),transparent)}
-html.lux .hero h1 em,html.lux #splash h2 em{background:linear-gradient(90deg,#a87d33 0%,#f3dfa2 25%,#d4af6a 50%,#f3dfa2 75%,#a87d33 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-html.lux .hero .lead,html.lux .res,html.lux .payout .t,html.lux .calcout .t,html.lux .authside li{color:#cfc7b6}
-html.lux .vc .k,html.lux .stats span,html.lux .payout .k,html.lux .calcout .k,html.lux .kstrip span,html.lux .herosoc,html.lux .kpi.hl span,html.lux footer{color:#a59e8f}
-html.lux .btn{background:var(--gold-g);color:#141008;box-shadow:0 8px 24px rgba(212,175,106,.18)}
-html.lux .btn:hover{filter:brightness(1.07);background:var(--gold-g)}
-html.lux .btn.white{background:var(--gold-g);color:#141008}
-html.lux .btn.ghost,html.lux .btn.glass{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(212,175,106,.45)}
-html.lux .btn.soft{background:var(--ac2);color:var(--ac);box-shadow:none}
-html.lux .hero .btn.white::after,html.lux .ctaband2 .btn.white::after{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%)}
-html.lux .fc,html.lux .eyebrow.ctrys{background:rgba(212,175,106,.07);box-shadow:inset 0 0 0 1px rgba(212,175,106,.22)}
-html.lux .fc svg{box-shadow:0 0 0 1.5px rgba(212,175,106,.6)}
-html.lux .top{background:rgba(7,7,8,.82)!important;border-bottom:1px solid rgba(212,175,106,.18)!important}
-html.lux .vc{background:linear-gradient(160deg,#16161a,#0e0e11)!important;border:1px solid rgba(212,175,106,.22)!important}
-html.lux .vc.b,html.lux #dPayCard{background:linear-gradient(135deg,#0d1a48 0%,#0a0f26 60%,#16120a 100%)!important;border:1px solid rgba(212,175,106,.4)!important}
-html.lux .vc.c{background:#f4efe4!important}
-html.lux .payout .v,html.lux .calcout .v,html.lux .calcbox .payrow b,html.lux #dPay{background:var(--gold-g);-webkit-background-clip:text;background-clip:text;color:transparent!important}
-html.lux .steps-mini i.d{background:var(--ac)}
-html.lux #dBars i.d{background:#d4af6a}html.lux #dBars i.ok{background:#f3dfa2}
-html.lux #dStage{background:rgba(212,175,106,.12);color:#e2c27e}
-html.lux #dStage.ok{background:rgba(212,175,106,.2);color:#f3dfa2}
-html.lux #dPayCard.ok{box-shadow:0 0 0 1.5px #d4af6a,var(--sh2)}
-html.lux .kstrip{background:linear-gradient(180deg,#060608,#070708);border-bottom:1px solid rgba(212,175,106,.15)}
-html.lux .kstrip b{background:var(--gold-g);-webkit-background-clip:text;background-clip:text;color:transparent}
-html.lux .kstrip .w>div:hover,html.lux .entr li:hover{border-color:rgba(212,175,106,.5);box-shadow:0 14px 30px rgba(212,175,106,.12)}
-html.lux .ctaband2{background:radial-gradient(120% 140% at 100% 0%,#1b3aa8 0%,#0b1640 45%,#0a0a0c 100%);border:1px solid rgba(212,175,106,.35);box-shadow:0 24px 60px rgba(0,0,0,.5)}
-html.lux .ctaband2::after{background:radial-gradient(circle,rgba(212,175,106,.22),transparent 70%)}
-html.lux .ent{background:linear-gradient(135deg,#121214 0%,#0b0b0e 60%,#0d1636 100%);border-color:rgba(212,175,106,.45)}
-html.lux .calcwrap{box-shadow:0 30px 80px rgba(0,0,0,.55)}
-html.lux .app{background:radial-gradient(900px 420px at 85% -120px,rgba(42,79,214,.18),transparent 70%),var(--bg2)}
-html.lux .apphead{background:linear-gradient(135deg,#0d1a48 0%,#0b0b0e 60%,#141109 100%);border-color:rgba(212,175,106,.3)}
-html.lux .apphead::after{background:radial-gradient(circle,rgba(212,175,106,.25),transparent 70%)}
-html.lux .apphead .hav{background:var(--gold-g);color:#141008}
-html.lux .apphead .eyebrow::before{background:#d4af6a;box-shadow:0 0 0 4px rgba(212,175,106,.2)}
-html.lux .kpi.hl{background:linear-gradient(120deg,#1a1408 0%,#2a200d 45%,#0d1a48 130%);border:1px solid rgba(212,175,106,.45);box-shadow:0 18px 40px rgba(0,0,0,.45)}
-html.lux .kpi.hl .ic{background:rgba(212,175,106,.15);color:#e2c27e}
-html.lux .side button.on{background:linear-gradient(135deg,#1b2f80,#0d1a48);color:#f3dfa2;box-shadow:0 6px 16px rgba(42,79,214,.3)}
-html.lux .lc .thumb{background:linear-gradient(135deg,#1b2f80,#0d1a48);color:#f3dfa2}
-html.lux .authside::before{background:radial-gradient(closest-side,rgba(42,79,214,.45),transparent)}
-html.lux .authside li svg{color:#d4af6a}
-html.lux #splash{background:radial-gradient(120% 80% at 50% 38%,#0e1d55 0%,#08080b 55%,#050506 100%)}
-html.lux #splash .sp-orb.o1{background:#2a4fd6}
-html.lux #splash .sp-orb.o2{background:#d4af6a;opacity:.22}
-html.lux #splash .sp-by{color:#cbb27a}
-html.lux #splash .sp-line,html.lux #splash .sp-bar i{background:linear-gradient(90deg,transparent,#d4af6a,#f3dfa2,#d4af6a,transparent)}
-html.lux #splash .sp-c .fc{background:rgba(212,175,106,.08);box-shadow:inset 0 0 0 1px rgba(212,175,106,.3)}
-#thSw{position:fixed;left:12px;bottom:12px;z-index:9000;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(10,10,12,.85);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.12);font:600 12px Inter,sans-serif}
-#thSw button{border:0;background:transparent;color:#bbb;padding:7px 11px;border-radius:99px;cursor:pointer;font:inherit}
-#thSw button.on{background:#2155ff;color:#fff}
-html.lux #thSw button.on{background:var(--gold-g);color:#141008}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -1556,12 +1491,5 @@ start();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<script>
-(()=>{ try{ if(localStorage.getItem("themeTest")!=="1") return; }catch{ return; }
-  const d=document.createElement("div"); d.id="thSw"; const cur=document.documentElement.classList.contains("lux")?"lux":"bleu";
-  d.innerHTML='<button data-t="bleu">Bleu</button><button data-t="lux">Noir &amp; or</button>';
-  d.querySelectorAll("button").forEach(b=>{ b.classList.toggle("on",b.dataset.t===cur); b.onclick=()=>{ localStorage.setItem("theme",b.dataset.t); const u=new URL(location.href); u.searchParams.delete("theme"); location.replace(u.href); }; });
-  document.body.appendChild(d); })();
-</script>
 </body>
 </html>
