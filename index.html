@@ -509,6 +509,20 @@ html.mo .rv.in{opacity:1;transform:none}
 @keyframes bump{40%{transform:scale(1.06);text-shadow:0 0 24px rgba(95,240,176,.6)}}
 body.boot footer{visibility:hidden}
 .fc.fi{padding:5px 14px 5px 6px}.fc.fi .gl{width:22px;height:22px;flex:none;padding:3px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#2155ff,#12805a);box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}#splash .sp-c .fc.fi .gl{width:26px;height:26px}
+/* Bouton « liquid glass » */
+.btn.liquid{position:relative;isolation:isolate;overflow:hidden;color:#fff;font-weight:700;letter-spacing:.01em;
+ background:linear-gradient(135deg,rgba(120,150,255,.38) 0%,rgba(70,105,255,.22) 50%,rgba(95,240,176,.16) 100%);
+ -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+ border:1px solid rgba(255,255,255,.28);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 22px rgba(150,175,255,.25),0 10px 30px rgba(33,85,255,.35),0 2px 6px rgba(0,0,0,.25);
+ text-shadow:0 1px 2px rgba(10,20,60,.35);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s}
+.btn.liquid::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 50% -30%,rgba(255,255,255,.32),rgba(255,255,255,0) 60%),radial-gradient(60% 80% at 50% 130%,rgba(140,170,255,.35),transparent 70%);z-index:-1;pointer-events:none}
+.btn.liquid::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 62%);transform:translateX(-120%);animation:liqShine 5s ease-in-out 1s infinite;pointer-events:none}
+.btn.liquid:hover{background:linear-gradient(180deg,rgba(150,175,255,.5) 0%,rgba(90,120,255,.34) 48%,rgba(70,100,245,.4) 100%);transform:translateY(-1px)}
+.btn.liquid:active{transform:scale(.97);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 26px rgba(150,175,255,.35),0 4px 14px rgba(33,85,255,.3)}
+.btn.liquid:disabled{opacity:.6}
+@keyframes liqShine{0%{transform:translateX(-120%)}30%,100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.btn.liquid::after{animation:none}}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -748,7 +762,7 @@ window.CONFIG = {
       <p class="mut"><span data-i>Connectez-vous pour suivre vos recommandations.</span></p>
       <div class="f"><label for="lEmail"><span data-i>E-mail</span></label><input id="lEmail" type="email" autocomplete="email" required></div>
       <div class="f"><label for="lPass"><span data-i>Mot de passe</span></label><input id="lPass" type="password" autocomplete="current-password" required></div>
-      <button class="btn lg" type="submit" style="width:100%"><span data-i>Se connecter</span></button>
+      <button class="btn lg liquid" type="submit" style="width:100%"><span data-i>Se connecter</span></button>
       <button type="button" class="btn ghost" id="lForgot" style="width:100%;margin-top:10px"><span data-i>Mot de passe oublié&nbsp;?</span></button>
       <div class="msg" id="lMsg"></div>
     </form>
@@ -766,7 +780,7 @@ window.CONFIG = {
       <div class="f"><label for="sEmail"><span data-i>E-mail</span></label><input id="sEmail" type="email" required autocomplete="email"></div>
       <div class="f"><label for="sPass"><span data-i>Mot de passe</span> <span class="mut"><span data-i>(8 caractères minimum)</span></span></label><input id="sPass" type="password" minlength="8" required autocomplete="new-password"></div>
       <div class="f"><label class="chk"><input type="checkbox" id="sCgu" required> <span data-i>J'accepte les conditions du programme : 10&nbsp;% des honoraires nets, versés après l'acte et l'encaissement, sous réserve d'une convention signée.</span></label></div>
-      <button class="btn lg" type="submit" style="width:100%"><span data-i>Créer mon espace</span></button>
+      <button class="btn lg liquid" type="submit" style="width:100%"><span data-i>Créer mon espace</span></button>
       <div class="msg" id="sMsg"></div>
     </form>
     <form id="fNewPass" hidden>
