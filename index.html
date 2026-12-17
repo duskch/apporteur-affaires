@@ -396,7 +396,7 @@ footer .soc a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}f
 .visual .vc.c{display:flex;align-items:center}
 @media(max-width:480px){.visual{grid-template-columns:minmax(0,1fr)}.hero{padding-bottom:48px}}
 #heroSoc{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1 1 300px;max-width:440px}
-#heroSoc .sbtn{justify-content:center;padding:9px 6px;gap:6px;min-width:0}
+#heroSoc .sbtn{justify-content:center;padding:9px 6px;gap:6px;min-width:0}#heroSoc .sbtn{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .2s,transform .2s}#heroSoc .sbtn:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}#heroSoc .sbtn svg{width:19px;height:19px}#heroSoc .sbtn.ig svg{stroke:url(#igGrad)}#heroSoc .sbtn.li svg{stroke:#3b8fe8}#heroSoc .sbtn.wa svg{stroke:#25d366}
 @media(max-width:380px){#heroSoc .sbtn{font-size:13px;gap:5px}#heroSoc .sbtn svg{width:16px;height:16px}}
 .entsec{padding:30px 0 10px}
 .ent{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;padding:40px 44px;border-radius:28px;background:linear-gradient(135deg,#1b1a3a 0%,#141b3d 60%,#1d2547 100%);border:1px solid rgba(245,183,72,.35);position:relative;overflow:hidden}
@@ -596,6 +596,7 @@ window.CONFIG = {
 </script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f58529"/><stop offset=".5" stop-color="#dd2a7b"/><stop offset="1" stop-color="#8134af"/></linearGradient>
   <symbol id="f-FR" viewBox="0 0 30 30"><rect width="10" height="30" fill="#0055a4"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#ef4135"/></symbol>
   <symbol id="f-CH" viewBox="0 0 30 30"><rect width="30" height="30" fill="#da291c"/><rect x="12.5" y="6" width="5" height="18" fill="#fff"/><rect x="6" y="12.5" width="18" height="5" fill="#fff"/></symbol>
   <symbol id="f-ES" viewBox="0 0 30 30"><rect width="30" height="30" fill="#aa151b"/><rect y="7.5" width="30" height="15" fill="#f1bf00"/></symbol>
