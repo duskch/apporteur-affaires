@@ -363,6 +363,10 @@ footer .soc a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}f
   .apphead .btn{flex:1 1 100%}
   .apphead .btn.ghost{order:2}
 }
+.eyebrow.ctrys{gap:4px;padding:5px;flex-wrap:wrap}
+.ctrys .fc{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:99px;background:rgba(255,255,255,.07);font-weight:600;white-space:nowrap}
+.ctrys .fc svg{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+@media(max-width:380px){.ctrys .fc{padding:4px 9px 4px 5px;font-size:13px;gap:5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -415,7 +419,7 @@ window.CONFIG = {
 <main class="view" id="v-accueil">
   <div class="hero"><div class="w">
     <div>
-      <div class="eyebrow"><span class="flags"><svg><use href="#f-FR"/></svg><svg><use href="#f-CH"/></svg><svg><use href="#f-ES"/></svg></span><span data-i>France · Suisse · Espagne</span></div>
+      <div class="eyebrow ctrys"><span class="fc"><svg viewBox="0 0 30 30"><use href="#f-FR"/></svg><span data-i>France</span></span><span class="fc"><svg viewBox="0 0 30 30"><use href="#f-CH"/></svg><span data-i>Suisse</span></span><span class="fc"><svg viewBox="0 0 30 30"><use href="#f-ES"/></svg><span data-i>Espagne</span></span></div>
       <h1 data-ih="hero.h">Un propriétaire veut vendre&nbsp;? <em>Recommandez-le, touchez 10&nbsp;%.</em></h1>
       <p class="lead" data-ih="hero.p">Vous me donnez le contact, la propriété est vendue, vous recevez <b style="color:#fff"><span data-i>10&nbsp;% de mes honoraires nets</span></b> à la signature.</p>
       <div class="row"><a class="btn white lg" href="#inscription"><span data-i>Recommander un vendeur</span> <svg class="i arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn glass lg" href="#calculateur"><span data-i>Calculer mes gains</span></a></div>
