@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.99.3/dist/umd/supabase.js">
+<link rel="preconnect" href="https://gasbcltaaownmuaicvzx.supabase.co" crossorigin>
 <style>
 :root{color-scheme:dark;
   --bg:light-dark(#ffffff,#0a0f1e);--bg2:light-dark(#f4f6fb,#10172b);--card:light-dark(#ffffff,#131b31);
@@ -505,6 +507,7 @@ html.mo .rv.in{opacity:1;transform:none}
 @keyframes nudge{0%,60%,100%{transform:translateX(0)}30%{transform:translateX(5px)}}
 @keyframes floatY{50%{transform:translateY(-4px)}}
 @keyframes bump{40%{transform:scale(1.06);text-shadow:0 0 24px rgba(95,240,176,.6)}}
+body.boot footer{visibility:hidden}
 @media(prefers-reduced-motion:reduce){html.mo .rv{opacity:1;transform:none}.hero h1 em{animation:none}}
 @media(prefers-reduced-motion:reduce){.slider *{animation:none!important;stroke-dashoffset:0!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -1370,6 +1373,9 @@ applyLang();
 
 /* ================= Démarrage ================= */
 async function start(){
+  { const h=(location.hash||"#accueil").slice(1);
+    if(!["espace","crm","connexion","inscription"].includes(h)){ document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-accueil")); if(h!=="accueil"&&$(h)) requestAnimationFrame(()=>$(h).scrollIntoView()); }
+    else document.body.classList.add("boot"); }
   if(DEMO){ api=demoApi();
     $("demoBar").hidden=false;
     const fill=()=>{ $("demoAs").innerHTML=`<option value="">Visiteur</option>`+api.S.profiles.map(p=>`<option value="${esc(p.id)}">${esc(p.role==="admin"?"Vous (conseiller)":"Apporteur : "+p.nom)}</option>`).join(""); $("demoAs").value=api.S.as||""; };
@@ -1379,13 +1385,13 @@ async function start(){
   } else {
     try{ await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.99.3/dist/umd/supabase.js");
       api=supabaseApi(window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY)); }
-    catch{ document.body.insertAdjacentHTML("afterbegin",`<div class="msg err on" style="margin:0;border-radius:0">Connexion à la base impossible. Vérifiez votre connexion internet.</div>`); route(); return; }
+    catch{ document.body.insertAdjacentHTML("afterbegin",`<div class="msg err on" style="margin:0;border-radius:0">Connexion à la base impossible. Vérifiez votre connexion internet.</div>`); document.body.classList.remove("boot"); route(); return; }
     api.onRecovery(()=>{ $("fLogin").hidden=$("fSignup").hidden=true; $("fNewPass").hidden=false; location.hash="#connexion"; route(); });
   }
   try{ SETTINGS={...SETTINGS,...(await api.settings())}; }catch{}
   applySettings();
   try{ ME=await api.session(); }catch{ ME=null; }
-  route();
+  document.body.classList.remove("boot"); route();
 }
 document.getElementById("entWaIc").innerHTML=SOC.wa;
 document.getElementById("entWa").addEventListener("click",e=>{ const wa=(SETTINGS.whatsapp||SETTINGS.tel||"").replace(/\D/g,""); if(!wa){e.preventDefault();return;} e.currentTarget.href="https://wa.me/"+wa+"?text="+encodeURIComponent(tr("Bonjour Axel, je souhaite en savoir plus pour devenir entrepreneur en immobilier.")); });
