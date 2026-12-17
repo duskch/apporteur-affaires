@@ -468,6 +468,44 @@ footer .soc a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}f
 @keyframes aStamp{from{opacity:0;transform:scale(2.4)}}
 @keyframes aTurn{from{opacity:0;transform:rotate(-120deg) scale(.5)}}
 @keyframes aCoin{from{opacity:0;transform:translateY(-70px)}}
+/* ===== Motion design ===== */
+html.mo .rv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .9s cubic-bezier(.16,.84,.24,1),transform .9s cubic-bezier(.16,.84,.24,1)}
+html.mo .rv.in{opacity:1;transform:none}
+.hero .w>div:first-child>*{animation:heroIn .9s cubic-bezier(.16,.84,.24,1) both}
+.hero .w>div:first-child>*:nth-child(2){animation-delay:.08s}.hero .w>div:first-child>*:nth-child(3){animation-delay:.18s}.hero .w>div:first-child>*:nth-child(4){animation-delay:.28s}.hero .w>div:first-child>*:nth-child(5){animation-delay:.38s}
+.hero .visual{animation:heroIn 1.1s cubic-bezier(.16,.84,.24,1) .3s both}
+.hero h1 em{background:linear-gradient(90deg,#7ea0ff 0%,#c3d0ff 25%,#5ff0b0 50%,#c3d0ff 75%,#7ea0ff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 7s linear infinite}
+.hero::before{animation:orb1 16s ease-in-out infinite alternate}.hero::after{animation:orb2 19s ease-in-out infinite alternate}
+.hero .btn.white,.ctaband2 .btn.white{position:relative;overflow:hidden;isolation:isolate}
+.hero .btn.white::after,.ctaband2 .btn.white::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(120,150,255,.35) 50%,transparent 65%);transform:translateX(-130%);animation:shine 4s ease-in-out 1.8s infinite}
+.btn .arr{animation:nudge 1.8s ease-in-out infinite}
+.btn{transition:transform .2s cubic-bezier(.2,.8,.2,1),background .15s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.white:hover{box-shadow:0 10px 30px rgba(126,160,255,.35)}
+.sbtn{transition:transform .2s,filter .2s}.sbtn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.top{transition:box-shadow .3s,background .3s}.top.sc{box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.view.on{animation:viewIn .5s cubic-bezier(.16,.84,.24,1)}
+.kstrip .w>div,.entr li,.faq details,.kpi,.lc,.kc{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.kstrip .w>div:hover,.entr li:hover{transform:translateY(-4px);border-color:rgba(126,160,255,.45);box-shadow:0 14px 30px rgba(33,85,255,.18)}
+.faq details:hover{border-color:color-mix(in srgb,var(--ac) 40%,var(--line))}
+.faq details[open] p{animation:viewIn .4s both}
+.kpi{animation:cardIn .6s cubic-bezier(.16,.84,.24,1) both}.kpi:nth-child(2){animation-delay:.06s}.kpi:nth-child(3){animation-delay:.12s}.kpi:nth-child(4){animation-delay:.18s}.kpi:nth-child(5){animation-delay:.24s}
+.lc,.kc{animation:cardIn .55s cubic-bezier(.16,.84,.24,1) both}.lc:nth-child(2),.kc:nth-child(3){animation-delay:.07s}.lc:nth-child(3),.kc:nth-child(4){animation-delay:.14s}.lc:nth-child(4){animation-delay:.21s}
+.kpi.hl .ic,.calcout .v{animation:floatY 4s ease-in-out infinite}
+#cPay.bump{animation:bump .45s cubic-bezier(.2,1.4,.4,1)}
+.ctaband2::after,.ent::before{animation:orb1 12s ease-in-out infinite alternate}
+.steps3 li{transition:transform .25s}.steps3 li:hover{transform:translateX(6px)}
+@keyframes heroIn{from{opacity:0;transform:translateY(30px);filter:blur(6px)}}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@keyframes shim{to{background-position:-200% 0}}
+@keyframes orb1{to{transform:translate(-60px,40px) scale(1.12)}}
+@keyframes orb2{to{transform:translate(80px,-50px) scale(1.15)}}
+@keyframes shine{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
+@keyframes nudge{0%,60%,100%{transform:translateX(0)}30%{transform:translateX(5px)}}
+@keyframes floatY{50%{transform:translateY(-4px)}}
+@keyframes bump{40%{transform:scale(1.06);text-shadow:0 0 24px rgba(95,240,176,.6)}}
+@media(prefers-reduced-motion:reduce){html.mo .rv{opacity:1;transform:none}.hero h1 em{animation:none}}
 @media(prefers-reduced-motion:reduce){.slider *{animation:none!important;stroke-dashoffset:0!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -1352,6 +1390,21 @@ async function start(){
 document.getElementById("entWaIc").innerHTML=SOC.wa;
 document.getElementById("entWa").addEventListener("click",e=>{ const wa=(SETTINGS.whatsapp||SETTINGS.tel||"").replace(/\D/g,""); if(!wa){e.preventDefault();return;} e.currentTarget.href="https://wa.me/"+wa+"?text="+encodeURIComponent(tr("Bonjour Axel, je souhaite en savoir plus pour devenir entrepreneur en immobilier.")); });
 document.getElementById("entMail").addEventListener("click",e=>{ const m=SETTINGS.email||""; if(!m){e.preventDefault();return;} e.currentTarget.href="mailto:"+m+"?subject="+encodeURIComponent(tr("Devenir entrepreneur en immobilier")); });
+/* Motion design : apparitions au défilement, compteurs, en-tête */
+(()=>{ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches; if(RM) return;
+  document.documentElement.classList.add("mo");
+  const sel="#fonctionnement .tagline,#fonctionnement h2,.steps3 li,.calcwrap,.kstrip .w>div,.ctaband2,.ent,.entr li,#faq .tagline,#faq h2,.faq details,#faq .note,footer .w>*";
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target; el.classList.add("in"); io.unobserve(el);
+    const b=el.matches(".kstrip .w>div")&&el.querySelector("b"); if(b) countUp(b); }),{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(sel).forEach(el=>{ const sib=[...el.parentElement.children].filter(x=>x.matches(sel)); el.style.transitionDelay=Math.min(sib.indexOf(el),6)*90+"ms"; el.classList.add("rv"); io.observe(el); });
+  function countUp(b){ const m=b.textContent.match(/^(\d+)(.*)$/s); if(!m||+m[1]<2||/\//.test(b.textContent)) return; const to=+m[1], rest=m[2], t0=performance.now(), D=1100;
+    const f=now=>{ const k=Math.min(1,(now-t0)/D), e=1-Math.pow(1-k,3); b.textContent=Math.round(to*e)+rest; if(k<1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  window.countUp=countUp;
+  const top=document.querySelector(".top"); const onS=()=>top.classList.toggle("sc",scrollY>10); addEventListener("scroll",onS,{passive:true}); onS();
+  const kObs=new MutationObserver(ms=>ms.forEach(m=>m.target.querySelectorAll(".kpi b").forEach(b=>{ if(/^\d+$/.test(b.textContent)) countUp(b); })));
+  ["eKpis","kKpis"].forEach(id=>$(id)&&kObs.observe($(id),{childList:true}));
+  let last=""; const cp=$("cPay"); new MutationObserver(()=>{ if(cp.textContent!==last){ last=cp.textContent; cp.classList.remove("bump"); void cp.offsetWidth; cp.classList.add("bump"); } }).observe(cp,{childList:true,characterData:true,subtree:true});
+})();
 start();
 }
 </script>
