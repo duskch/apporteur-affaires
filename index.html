@@ -2672,7 +2672,7 @@ $("fCons").addEventListener("change",()=>loadCrm());
 { const _al=applyLang; applyLang=function(){ _al(); try{ consUI(); }catch(e){} }; }
 
 /* ---- Cartes Sandra & Lorenzo (glisser à droite) ---- */
-const KNAME={sandra:"Sandra Dubois",lorenzo:"Lorenzo Dubois"};
+const KNAME={sandra:"Sandra Dubois",lorenzo:"Lorenzo Binder Dubois"};
 const kInfo=k=>((SETTINGS.cartes||{})[k])||{};
 function drawCons(){
   ["sandra","lorenzo"].forEach(k=>{ const el=$(k==="sandra"?"vcSandra":"vcLorenzo"); if(!el) return; const n=KNAME[k], i=kInfo(k), tel=(i.tel||"").replace(/[^+\d]/g,""), wa=(i.tel||"").replace(/\D/g,"");
