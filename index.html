@@ -810,7 +810,7 @@ window.CONFIG = {
         <div class="bigin"><input id="cPrix" type="text" inputmode="numeric" autocomplete="off" value="450'000" aria-label="Prix de vente"><span id="cCur">EUR</span></div>
         <input type="range" id="cRange" min="0" max="1000" step="1" value="318" aria-label="Prix de vente (curseur)">
         <details class="adv"><summary><span data-i>Détail du calcul</span></summary>
-          <div class="f" style="margin-top:12px;max-width:220px"><label for="cTaux"><span data-i>Honoraires TTC</span> <span class="mut">(%)</span></label><input id="cTaux" type="number" inputmode="decimal" value="5" step="0.1" min="0"></div>
+          <div class="f" style="margin-top:12px;max-width:220px"><label for="cTaux"><span data-i>Honoraires TTC</span> <span class="mut">(%)</span></label><input id="cTaux" type="number" inputmode="decimal" value="6" step="0.1" min="0"></div>
           <div class="res light" id="cRes"></div>
           <p class="xs mut" style="margin:10px 0 0"><span data-i>Estimation indicative :</span> <span id="cParams"></span>.</p>
         </details>
@@ -1134,7 +1134,7 @@ window.CONFIG = {
 {
 /* ================= Constantes ================= */
 const PAYS = {
-  FR:{nom:"France",cur:"EUR",tva:20,taux:5,loc:"fr-FR",fl:"linear-gradient(90deg,#0055a4 33%,#fff 33% 66%,#ef4135 66%)",pts:["Honoraires TTC, TVA 20 %","Convention écrite avant tout versement","Loi Hoguet : l'apporteur transmet un contact, sans visite ni négociation"]},
+  FR:{nom:"France",cur:"EUR",tva:20,taux:6,loc:"fr-FR",fl:"linear-gradient(90deg,#0055a4 33%,#fff 33% 66%,#ef4135 66%)",pts:["Honoraires TTC, TVA 20 %","Convention écrite avant tout versement","Loi Hoguet : l'apporteur transmet un contact, sans visite ni négociation"]},
   CH:{nom:"Suisse",cur:"CHF",tva:8.1,taux:3,loc:"fr-CH",fl:"#da291c",pts:["Honoraires en CHF, TVA 8,1 %","Commission de courtage convenue par écrit","Rémunération à déclarer selon votre canton"]},
   ES:{nom:"Espagne",cur:"EUR",tva:21,taux:4,loc:"fr-FR",fl:"linear-gradient(90deg,#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)",pts:["Honoraires en EUR, IVA 21 %","Agent inscrit au registre régional là où il est exigé (Catalogne…)","Rémunération à déclarer (factura si activité régulière)"]}
 };
