@@ -209,3 +209,13 @@ end $$;
 notify pgrst, 'reload schema';
 -- Puis, une fois que Mathias a créé son compte sur le site :
 --   update public.profiles set role = 'admin', conseiller = 'mathias' where lower(email) = lower('email.de.mathias@exemple.com');
+
+-- =====================================================================
+-- 18 · Photo et adresse des recommandations
+-- =====================================================================
+alter table public.leads add column if not exists adresse text;
+alter table public.leads add column if not exists photo text;
+do $$ begin
+  alter table public.leads add constraint leads_photo_taille check (photo is null or length(photo) < 400000);
+exception when duplicate_object then null; end $$;
+notify pgrst, 'reload schema';
