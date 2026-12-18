@@ -1261,7 +1261,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
  .bothd{padding-top:20px}
  .botform{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
  .bot.open .botfab{opacity:0;pointer-events:none;transform:scale(.6)}
- .botpanel.kb{border-radius:20px;transition:none;border-bottom:1px solid rgba(255,255,255,.12)}
+ .botpanel.kb{box-shadow:0 0 0 220vh #050a1c;border-radius:20px;transition:none;border-bottom:1px solid rgba(255,255,255,.12)}
  .botpanel.kb .bgrab{display:none}.botpanel.kb .bothd{padding:10px 14px 8px}.botpanel.kb .bothd .bav{width:34px;height:34px}
  .botpanel.kb .botform{padding-bottom:10px}
  html.botlock,html.botlock body{overflow:hidden}
@@ -3485,11 +3485,11 @@ function botInit(){ const L=botL(); $("botT").textContent=L.t; $("botS").textCon
 function botOpen(on){ const p=$("botPanel"); if(on&&$("botLog").dataset.lang!==LANG) botInit(); p.classList.toggle("on",on); $("bot").classList.toggle("open",on); if(matchMedia("(max-width:560px)").matches) document.documentElement.classList.toggle("botlock",on); botVV(); $("botFab").classList.toggle("on",on); $("botFab").setAttribute("aria-expanded",on); if(on) setTimeout(()=>{ if(matchMedia("(pointer:fine)").matches) $("botIn").focus(); },250); }
 function botVV(){ const p=$("botPanel"), vv=window.visualViewport, mob=matchMedia("(max-width:560px)").matches, on=p.classList.contains("on");
   if(!vv||!mob||!on){ p.style.top=p.style.height=p.style.bottom=""; p.classList.remove("kb"); $("bot").classList.remove("kbon"); return; }
-  const kb=vv.height<innerHeight*.78; $("bot").classList.toggle("kbon",kb);
+  const fo=document.activeElement===$("botIn"), kb=vv.height<innerHeight*.85||(fo&&vv.height<screen.height*.72); $("bot").classList.toggle("kbon",kb);
   if(kb){ p.classList.add("kb"); p.style.top=(vv.offsetTop+6)+"px"; p.style.height=(vv.height-6)+"px"; p.style.bottom="auto"; }
   else { p.classList.remove("kb"); p.style.top=p.style.height=p.style.bottom=""; } }
 if(window.visualViewport){ visualViewport.addEventListener("resize",botVV); visualViewport.addEventListener("scroll",botVV); }
-$("botIn").addEventListener("focus",()=>setTimeout(botVV,60)); $("botIn").addEventListener("blur",()=>setTimeout(botVV,250));
+$("botIn").addEventListener("focus",()=>[60,250,500,900].forEach(t=>setTimeout(botVV,t))); $("botIn").addEventListener("blur",()=>setTimeout(botVV,250));
 function botVis(v){ const hide=v==="crm"||v==="carte"; $("bot").hidden=hide; if(hide) botOpen(false); }
 $("botFab").addEventListener("click",()=>botOpen(!$("botPanel").classList.contains("on")));
 $("botX").addEventListener("click",()=>botOpen(false));
