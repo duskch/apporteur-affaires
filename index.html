@@ -1142,6 +1142,10 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .brand .logo.ilogo{display:block;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 4px 14px rgba(0,0,0,.35)}
 .brand{gap:8px;min-width:0}
 .brand b{white-space:nowrap}
+#brandName{font:600 13px Inter,sans-serif!important;letter-spacing:.13em!important;text-transform:uppercase;color:rgba(255,255,255,.9)}
+@media (max-width:430px){#brandName{font-size:11px!important;letter-spacing:.09em!important}.lang select{font-size:13px;padding:0 2px}}
+@media (max-width:389px){#brandName{font-size:10px!important;letter-spacing:.05em!important}}
+@media (max-width:340px){#brandName{font-size:8.5px!important;letter-spacing:.02em!important}.brand .logo.ilogo{width:24px;height:24px}.lang{padding:0 0 0 4px}.lang select{font-size:12px;padding:0}.brand{gap:5px}}
 @media (max-width:430px){.lang>svg{display:none}.lang{padding-left:8px}.brand .logo.ilogo{width:30px;height:30px}.brand b{font-size:14px!important;letter-spacing:-.01em}}
 @media (max-width:374px){.brand b{font-size:12.5px!important}.lang{padding-left:8px}}
 .hgrp{display:flex;align-items:center;justify-content:center;gap:7px;width:fit-content;margin:-26px auto 16px;font:600 11px Inter,sans-serif;color:rgba(255,255,255,.72);letter-spacing:.14em;text-transform:uppercase;animation:hgIn .8s cubic-bezier(.16,.84,.24,1) both}
@@ -1319,7 +1323,7 @@ window.CONFIG = {
   <label class="lang" title="Langue / Language"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="langSel" aria-label="Langue / Language"></select></label>
   <a class="brand" href="#accueil">
     <span class="logo ilogo" aria-hidden="true"></span>
-    <span><b id="brandName">Axel Binder Dubois</b><small><span data-i>Immobilier · Développement international</span></small></span>
+    <span><b id="brandName">Groupe Invest'IMMO</b><small><span data-i>Immobilier · Développement international</span></small></span>
   </a>
   <div class="hsoc" id="hSoc"></div>
   <button class="btn ghost icon" id="burger" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -2179,7 +2183,7 @@ const SOC = {ig:'<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12
 function applySettings(){
   for(const k in DEF_SETTINGS) if(SETTINGS[k]==null || SETTINGS[k]==="") SETTINGS[k]=DEF_SETTINGS[k];
   const s=SETTINGS, n=s.nom||"Axel Binder Dubois";
-  $("brandName").textContent=n; $("fName").textContent=n; 
+  $("fName").textContent=n; 
   $("fContact").textContent=[s.tel,s.email].filter(Boolean).join(" · ");
   $("fMent").textContent=s.mentions||""; { const t=tr(s.titre||""), k=t.indexOf(" · "); $("fRole").innerHTML=k>0?esc(t.slice(0,k))+"<br>"+esc(t.slice(k+3)):esc(t); }
   const tel=(s.tel||"").replace(/[^+\d]/g,""), wa=(s.whatsapp||s.tel||"").replace(/\D/g,"");
