@@ -237,3 +237,56 @@ $$;
 revoke execute on function public.reseau_public() from public;
 grant execute on function public.reseau_public() to anon, authenticated;
 notify pgrst, 'reload schema';
+
+-- 10. Messagerie privée conseiller ↔ apporteur + documents ------------
+create table if not exists public.messages (
+  id            uuid primary key default gen_random_uuid(),
+  apporteur_id  uuid not null references public.profiles(id) on delete cascade,
+  de_admin      boolean not null default false,
+  texte         text check (length(texte) < 4000),
+  fichier       text,
+  nom_fichier   text,
+  type_fichier  text,
+  taille        int,
+  lu            boolean not null default false,
+  created_at    timestamptz not null default now()
+);
+create index if not exists messages_apporteur on public.messages (apporteur_id, created_at);
+alter table public.messages enable row level security;
+drop policy if exists "msg_lecture" on public.messages;
+drop policy if exists "msg_envoi"   on public.messages;
+-- Chaque apporteur ne voit QUE sa conversation ; le conseiller voit tout.
+create policy "msg_lecture" on public.messages for select
+  using (apporteur_id = auth.uid() or public.is_admin());
+create policy "msg_envoi" on public.messages for insert
+  with check ((apporteur_id = auth.uid() and not de_admin) or (public.is_admin() and de_admin));
+grant select, insert on public.messages to authenticated;
+
+create or replace function public.messages_lus(p uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if public.is_admin() then
+    update public.messages set lu = true where apporteur_id = p and not de_admin and not lu;
+  elsif p = auth.uid() then
+    update public.messages set lu = true where apporteur_id = p and de_admin and not lu;
+  end if;
+end $$;
+revoke execute on function public.messages_lus(uuid) from public, anon;
+grant execute on function public.messages_lus(uuid) to authenticated;
+
+-- Temps réel (nouveaux messages instantanés)
+do $$ begin
+  alter publication supabase_realtime add table public.messages;
+exception when others then null; end $$;
+
+-- Stockage privé des documents (DPE, diagnostics, photos…) : 20 Mo max
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('documents', 'documents', false, 20971520)
+on conflict (id) do nothing;
+drop policy if exists "docs_lecture" on storage.objects;
+drop policy if exists "docs_envoi"   on storage.objects;
+create policy "docs_lecture" on storage.objects for select to authenticated
+  using (bucket_id = 'documents' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin()));
+create policy "docs_envoi" on storage.objects for insert to authenticated
+  with check (bucket_id = 'documents' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin()));
+notify pgrst, 'reload schema';
