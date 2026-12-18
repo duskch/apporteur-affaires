@@ -1196,36 +1196,70 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .botfab.on .bo{opacity:0;transform:rotate(90deg) scale(.6)}.botfab.on .bx{opacity:1;transform:none}
 .botfab:not(.on):after{content:"";position:absolute;top:2px;inset-inline-end:2px;width:11px;height:11px;border-radius:50%;background:#5ff0b0;box-shadow:0 0 0 2.5px #0e1638;animation:botPing 2.4s ease-in-out infinite}
 @keyframes botPing{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
-.botpanel{position:absolute;bottom:72px;inset-inline-end:0;width:min(370px,calc(100vw - 32px));height:min(560px,calc(100dvh - 120px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#141d3d,#0c1230);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.55);color:#fff;opacity:0;visibility:hidden;transform:translateY(14px) scale(.96);transform-origin:bottom right;transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
+.botpanel{position:absolute;bottom:72px;inset-inline-end:0;width:min(380px,calc(100vw - 32px));height:min(600px,calc(100dvh - 120px));display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:radial-gradient(120% 60% at 50% -10%,rgba(51,85,255,.35),transparent 60%),linear-gradient(180deg,#121a3a,#0a1029);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.6);color:#fff;opacity:0;visibility:hidden;transform:translateY(16px) scale(.97);transform-origin:bottom right;transition:opacity .22s,transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
 [dir=rtl] .botpanel{transform-origin:bottom left}
 .botpanel.on{opacity:1;visibility:visible;transform:none}
-.bothd{display:flex;align-items:center;gap:11px;padding:14px 14px 12px;background:linear-gradient(135deg,rgba(51,85,255,.35),rgba(18,128,90,.25));border-bottom:1px solid rgba(255,255,255,.08)}
-.bothd .bav{width:38px;height:38px;border-radius:50%;flex:none;background:#fff url(icons/logo.jpg?v=1) center/cover;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
-.bothd b{display:block;font:700 14.5px Manrope,Inter,sans-serif}.bothd small{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#aab8ee}
-.bothd small:before{content:"";width:7px;height:7px;border-radius:50%;background:#5ff0b0}
-.bothd button{all:unset;cursor:pointer;margin-inline-start:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.botshade{display:none}
+.bothd{position:relative;display:flex;align-items:center;gap:12px;padding:16px 16px 14px}
+.bgrab{display:none}
+.bothd .bav{position:relative;width:42px;height:42px;border-radius:50%;flex:none;background:#fff url(icons/logo.jpg?v=1) center/cover;box-shadow:0 0 0 2px rgba(255,255,255,.3),0 6px 18px rgba(51,85,255,.45)}
+.bothd .bav:after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#5ff0b0;box-shadow:0 0 0 2.5px #121a3a}
+.bothd b{display:block;font:800 15.5px Manrope,Inter,sans-serif}.bothd small{display:block;font-size:11.5px;color:#9fb0ea;margin-top:1px}
+.bothd button{all:unset;cursor:pointer;margin-inline-start:auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .2s}
+.bothd button:hover{background:rgba(255,255,255,.16)}
 .bothd button svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round}
-.botlog{flex:1;overflow-y:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:9px;overscroll-behavior:contain}
-.bmsg{max-width:88%;padding:10px 13px;border-radius:16px;border-end-start-radius:5px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.45;animation:bmIn .3s cubic-bezier(.2,.8,.2,1)}
-.bmsg.me{align-self:flex-end;border-radius:16px;border-end-end-radius:5px;background:linear-gradient(135deg,#3355ff,#4a6bff)}
-.bmsg small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8ea2e0;margin-bottom:2px}
+.botlog{flex:1;overflow-y:auto;padding:4px 14px 10px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;scrollbar-width:none}.botlog::-webkit-scrollbar{display:none}
+.bwel{display:flex;flex-direction:column;gap:14px;padding-top:4px}
+.bwh b{display:block;font:800 24px/1.15 Manrope,Inter,sans-serif;letter-spacing:-.01em}
+.bwh span{display:block;font-size:15px;color:#aab8ee;margin-top:3px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bgrid>*{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:9px;padding:12px;border-radius:16px;font-size:13px;font-weight:600;line-height:1.25;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:transform .2s,background .2s;animation:bmIn .4s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.bgrid>*:hover{background:rgba(126,160,255,.16)}.bgrid>*:active{transform:scale(.97)}
+.bgrid i,.bmore i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,rgba(51,85,255,.55),rgba(18,128,90,.45))}
+.bgrid svg,.bmore i svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bgrid .bwa{background:linear-gradient(135deg,rgba(31,170,89,.35),rgba(31,170,89,.15));box-shadow:inset 0 0 0 1px rgba(95,240,176,.35)}
+.bgrid .bwa i{background:#1faa59}.bgrid .bwa svg{fill:#fff;stroke:none}
+.bmore{display:flex;flex-direction:column;border-radius:16px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+.bmore small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8ea2e0;padding:11px 14px 4px}
+.bmore button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:9px 14px;font-size:13.5px;transition:background .2s}
+.bmore button+button{border-top:1px solid rgba(255,255,255,.06)}
+.bmore button:hover{background:rgba(255,255,255,.05)}
+.bmore i{width:28px;height:28px;border-radius:9px;flex:none;background:rgba(126,160,255,.16)}.bmore i svg{width:15px;height:15px}
+.bmore span{flex:1}.bmore .chev{width:16px;height:16px;fill:none;stroke:#6f7fb8;stroke-width:2;stroke-linecap:round}
+[dir=rtl] .bmore .chev{transform:scaleX(-1)}
+.brow{display:flex;align-items:flex-end;gap:8px;animation:bmIn .3s cubic-bezier(.2,.8,.2,1)}
+.brow.me{justify-content:flex-end}
+.bmav{width:26px;height:26px;border-radius:50%;flex:none;background:#fff url(icons/logo.jpg?v=1) center/cover;box-shadow:0 0 0 1.5px rgba(255,255,255,.25)}
+.bmsg{max-width:84%;padding:11px 14px;border-radius:18px;border-end-start-radius:6px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.5}
+.bmsg.me{border-radius:18px;border-end-end-radius:6px;background:linear-gradient(135deg,#3355ff,#4f6dff);box-shadow:0 6px 18px rgba(51,85,255,.35)}
+.bmsg small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8ea2e0;margin-bottom:2px}
 @keyframes bmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .bchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.bchips button{all:unset;cursor:pointer;font-size:12.5px;line-height:1.25;padding:7px 11px;border-radius:99px;background:rgba(126,160,255,.14);box-shadow:inset 0 0 0 1px rgba(126,160,255,.35);color:#dfe6ff;transition:background .2s}
-.bchips.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-13px;padding-inline:13px;mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 18px),transparent)}.bchips.row::-webkit-scrollbar{display:none}.bchips.row button{white-space:nowrap;flex:none}
+.bchips button{all:unset;cursor:pointer;font-size:12.5px;line-height:1.25;padding:7px 12px;border-radius:99px;background:rgba(126,160,255,.14);box-shadow:inset 0 0 0 1px rgba(126,160,255,.3);color:#dfe6ff;transition:background .2s}
+.bchips.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px;mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 18px),transparent)}.bchips.row::-webkit-scrollbar{display:none}.bchips.row button{white-space:nowrap;flex:none}
 .bchips button:hover{background:rgba(126,160,255,.28)}
-.bacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
-.bact{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:8px 13px;border-radius:99px;background:#fff;color:#0b1230;text-decoration:none}
+.bchips .bmenu{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0b1230;box-shadow:none;font-weight:600}.bchips .bmenu svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.bacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bact{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:9px 14px;border-radius:99px;background:#fff;color:#0b1230;text-decoration:none}
 .bact.wa{background:#1faa59;color:#fff}.bact svg{width:16px;height:16px}
 .btyping{display:inline-flex;gap:4px;padding:3px 0}.btyping i{width:7px;height:7px;border-radius:50%;background:#aab8ee;animation:bty 1s infinite}.btyping i:nth-child(2){animation-delay:.15s}.btyping i:nth-child(3){animation-delay:.3s}
 @keyframes bty{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-.botform{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom)*0);border-top:1px solid rgba(255,255,255,.08)}
-.botform input{flex:1;min-width:0;font:16px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:10px 15px;outline:none}
-.botform input:focus{border-color:rgba(126,160,255,.7)}
-.botform button{all:unset;cursor:pointer;width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3355ff,#12805a)}
+.botform{display:flex;gap:8px;padding:10px 12px 12px;background:rgba(5,9,25,.35)}
+.botform input{flex:1;min-width:0;font:16px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:11px 16px;outline:none;transition:border-color .2s,background .2s}
+.botform input:focus{border-color:rgba(126,160,255,.7);background:rgba(255,255,255,.1)}
+.botform button{all:unset;cursor:pointer;width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3355ff,#12805a);box-shadow:0 6px 16px rgba(51,85,255,.4)}
 .botform button svg{width:19px;height:19px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 [dir=rtl] .botform button svg{transform:scaleX(-1)}
-@media(max-width:480px){.botpanel{position:fixed;inset-inline:10px;width:auto;bottom:calc(env(safe-area-inset-bottom) + 84px);height:min(560px,calc(100dvh - 150px))}}
+@media(max-width:560px){
+ .botshade{display:block;position:fixed;inset:0;background:rgba(3,6,18,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+ .bot.open .botshade{opacity:1;visibility:visible}
+ .botpanel{position:fixed;left:0;right:0;bottom:0;width:auto;height:min(88dvh,720px);border-radius:26px 26px 0 0;border-bottom:0;transform:translateY(100%);transform-origin:bottom center}
+ .botpanel.on{transform:none}
+ .bgrab{display:block;position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(255,255,255,.25)}
+ .bothd{padding-top:20px}
+ .botform{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+ .bot.open .botfab{opacity:0;pointer-events:none;transform:scale(.6)}
+}
 body.carte .bot{display:none}
 /* Recos : photo, adresse, prix, étapes */
 .lth{display:grid;place-items:center;width:100%;aspect-ratio:16/9;border-radius:10px;margin:-4px 0 10px;background:linear-gradient(135deg,rgba(51,85,255,.25),rgba(18,128,90,.2)) center/cover no-repeat;color:rgba(255,255,255,.55)}
@@ -1904,8 +1938,9 @@ window.CONFIG = {
 </div></footer>
 
 <div class="bot" id="bot">
+  <div class="botshade" id="botShade"></div>
   <div class="botpanel" id="botPanel" role="dialog" aria-label="Assistant">
-    <div class="bothd"><span class="bav"></span><div><b id="botT">Assistant</b><small id="botS"></small></div><button type="button" id="botX" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="bothd"><span class="bgrab"></span><span class="bav"></span><div><b id="botT">Assistant</b><small id="botS"></small></div><button type="button" id="botX" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="botlog" id="botLog" aria-live="polite"></div>
     <form class="botform" id="botForm" autocomplete="off"><input id="botIn" maxlength="200" enterkeyhint="send"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button></form>
   </div>
@@ -3339,8 +3374,23 @@ function botMatch(q){ const n=" "+botNorm(q)+" "; let best=null,bs=0;
   for(const k in BOT_KW){ let sc=0; BOT_KW[k].split(" ").forEach(w=>{ if(w&&n.includes(w)) sc+=w.length>3?2:1; }); if(sc>bs){ bs=sc; best=k; } }
   return bs>=2?best:null; }
 function botWa(){ const k=ME&&!isAdmin()?monCons():"axel"; const t=k!=="axel"&&typeof kInfo==="function"?kInfo(k).tel:(SETTINGS.whatsapp||SETTINGS.tel); return (t||"").replace(/\D/g,""); }
-function botMsg(html,me,noScroll){ const b=$("botLog"), d=document.createElement("div"); d.className="bmsg"+(me?" me":""); d.innerHTML=html; b.appendChild(d); if(!noScroll) requestAnimationFrame(()=>b.scrollTo({top:b.scrollHeight,behavior:"smooth"})); return d; }
-function botChips(skip){ const L=botL(); return `<div class="bchips${skip!==undefined?" row":""}">${BOT_ORDER.filter(k=>k!==skip).map(k=>`<button type="button" data-bq="${k}">${esc(L.q[k])}</button>`).join("")}</div>`; }
+const BOT_X={fr:["Bonjour 👋","Comment puis-je vous aider ?","Autres sujets","Menu","En ligne · répond instantanément","Un conseiller vous répond sur WhatsApp"],
+ en:["Hello 👋","How can I help you?","Other topics","Menu","Online · instant replies","An advisor replies on WhatsApp"],
+ es:["Hola 👋","¿Cómo puedo ayudarle?","Otros temas","Menú","En línea · respuesta inmediata","Un asesor le responde por WhatsApp"],
+ pt:["Olá 👋","Como posso ajudar?","Outros temas","Menu","Online · resposta imediata","Um consultor responde no WhatsApp"],
+ de:["Hallo 👋","Wie kann ich helfen?","Weitere Themen","Menü","Online · sofortige Antwort","Ein Berater antwortet auf WhatsApp"],
+ zh:["您好 👋","有什么可以帮您？","其他主题","菜单","在线 · 即时回复","顾问将通过 WhatsApp 回复您"],
+ ar:["مرحبًا 👋","كيف يمكنني مساعدتك؟","مواضيع أخرى","القائمة","متصل · رد فوري","يرد عليك مستشار عبر واتساب"]};
+const botX=i=>(BOT_X[LANG]||BOT_X.fr)[i];
+const BOT_IC={gain:'<path d="M18.5 6.5A7 7 0 1 0 18.5 17.5M3.5 10h10M3.5 14h10"/>',paid:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>',todo:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',join:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',track:'<path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/>',net:'<path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 1 .7V2l-1 .7L16 1l-3 2-3-2-3 2-3-1z"/><path d="M8 8h8M8 12h8M8 16h5"/>',tax:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/>',intl:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>',data:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',who:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'};
+const bIc=k=>`<svg viewBox="0 0 24 24">${BOT_IC[k]}</svg>`;
+function botMsg(html,me,noScroll){ const b=$("botLog"), d=document.createElement("div"); d.className="brow"+(me?" me":""); d.innerHTML=(me?"":'<span class="bmav"></span>')+`<div class="bmsg${me?" me":""}">${html}</div>`; b.appendChild(d); if(!noScroll) requestAnimationFrame(()=>b.scrollTo({top:b.scrollHeight,behavior:"smooth"})); return d; }
+function botWelcome(){ const L=botL(), w=botWa(), d=document.createElement("div"); d.className="bwel";
+  d.innerHTML=`<div class="bwh"><b>${esc(botX(0))}</b><span>${esc(botX(1))}</span></div>
+  <div class="bgrid">${["gain","paid","todo","join","track"].map((k,i)=>`<button type="button" data-bq="${k}" style="--d:${i*.05}s"><i>${bIc(k)}</i><span>${esc(L.q[k])}</span></button>`).join("")}${w?`<a class="bwa" href="https://wa.me/${w}" target="_blank" rel="noopener" style="--d:.25s"><i><svg viewBox="0 0 24 24">${SOC.wa}</svg></i><span>${esc(L.wa)}</span></a>`:""}</div>
+  <div class="bmore"><small>${esc(botX(2))}</small>${["net","tax","intl","data","who"].map(k=>`<button type="button" data-bq="${k}"><i>${bIc(k)}</i><span>${esc(L.q[k])}</span><svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>`).join("")}</div>`;
+  $("botLog").appendChild(d); }
+function botChips(skip){ const L=botL(); return `<div class="bchips${skip!==undefined?" row":""}"><button type="button" class="bmenu" data-bmenu><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>${esc(botX(3))}</button>${BOT_ORDER.filter(k=>k!==skip).map(k=>`<button type="button" data-bq="${k}">${esc(L.q[k])}</button>`).join("")}</div>`; }
 function botWaBtn(){ const w=botWa(); return w?`<a class="bact wa" href="https://wa.me/${w}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24">${SOC.wa}</svg>${esc(botL().wa)}</a>`:""; }
 function botAnswer(k,typed){ const L=botL();
   if(!typed) botMsg(esc(L.q[k]),1);
@@ -3349,12 +3399,13 @@ function botAnswer(k,typed){ const L=botL();
     const act=BOT_ACT[k], hide=act&&((act[1]==="#inscription"&&ME)||(act[1]==="#espace"&&(!ME||isAdmin())));
     const am=botMsg(esc(L.a[k])+(act&&!hide?`<div class="bacts"><a class="bact" href="${act[1]}">${esc(L.b[act[0]])}</a></div>`:""),0,1);
     botMsg(`<small>${esc(L.more)}</small>`+botChips(k)+`<div class="bacts">${botWaBtn()}</div>`,0,1); const lg=$("botLog"); requestAnimationFrame(()=>lg.scrollTo({top:Math.max(0,am.offsetTop-(typed?70:56)),behavior:"smooth"})); },520); }
-function botInit(){ const L=botL(); $("botT").textContent=L.t; $("botS").textContent=L.s; $("botIn").placeholder=L.ph; $("botLog").innerHTML=""; botMsg(esc(L.hi)+botChips()); $("botLog").dataset.lang=LANG; }
-function botOpen(on){ const p=$("botPanel"); if(on&&$("botLog").dataset.lang!==LANG) botInit(); p.classList.toggle("on",on); $("botFab").classList.toggle("on",on); $("botFab").setAttribute("aria-expanded",on); if(on) setTimeout(()=>{ if(matchMedia("(pointer:fine)").matches) $("botIn").focus(); },250); }
+function botInit(){ const L=botL(); $("botT").textContent=L.t; $("botS").textContent=botX(4); $("botIn").placeholder=L.ph; $("botLog").innerHTML=""; botWelcome(); $("botLog").scrollTop=0; $("botLog").dataset.lang=LANG; }
+function botOpen(on){ const p=$("botPanel"); if(on&&$("botLog").dataset.lang!==LANG) botInit(); p.classList.toggle("on",on); $("bot").classList.toggle("open",on); $("botFab").classList.toggle("on",on); $("botFab").setAttribute("aria-expanded",on); if(on) setTimeout(()=>{ if(matchMedia("(pointer:fine)").matches) $("botIn").focus(); },250); }
 function botVis(v){ const hide=v==="crm"||v==="carte"; $("bot").hidden=hide; if(hide) botOpen(false); }
 $("botFab").addEventListener("click",()=>botOpen(!$("botPanel").classList.contains("on")));
 $("botX").addEventListener("click",()=>botOpen(false));
-$("botLog").addEventListener("click",e=>{ const q=e.target.closest("[data-bq]"); if(q){ botAnswer(q.dataset.bq); return; } const a=e.target.closest("a.bact:not(.wa)"); if(a) botOpen(false); });
+$("botShade").addEventListener("click",()=>botOpen(false));
+$("botLog").addEventListener("click",e=>{ if(e.target.closest("[data-bmenu]")){ botInit(); return; } const q=e.target.closest("[data-bq]"); if(q){ botAnswer(q.dataset.bq); return; } const a=e.target.closest("a.bact:not(.wa)"); if(a) botOpen(false); });
 $("botForm").addEventListener("submit",e=>{ e.preventDefault(); const v=$("botIn").value.trim(); if(!v) return; $("botIn").value=""; botMsg(esc(v),1); botAnswer(botMatch(v),1); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("botPanel").classList.contains("on")) botOpen(false); });
 botVis((location.hash||"#accueil").slice(1));
