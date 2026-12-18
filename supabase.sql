@@ -340,3 +340,8 @@ $$;
 revoke execute on function public.reseau_public() from public;
 grant execute on function public.reseau_public() to anon, authenticated;
 notify pgrst, 'reload schema';
+
+-- =====================================================================
+-- 13 · Événements à venir (affichés sur l'accueil, gérés dans Réglages)
+-- =====================================================================
+alter table public.reglages add column if not exists evenements jsonb not null default '[]'::jsonb;
