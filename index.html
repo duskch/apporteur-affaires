@@ -1839,7 +1839,7 @@ function demoApi(){
     async nonLus(){ return (S.messages||[]).filter(m=>!m.lu); },
     live(){ return ()=>{}; },
     async relance(){ const ap=S.profiles.filter(p=>p.role==="apporteur"&&!p.archive); ap.forEach(p=>(S.messages=S.messages||[]).push({id:"m"+Date.now()+Math.random(),apporteur_id:p.id,de_admin:true,texte:relText(p.nom),lu:false,created_at:new Date().toISOString()})); save(); return ap.length; },
-    async reseauPublic(){ return (await this.reseau()).map(({prenom,pays,depuis})=>({prenom:prenom.split(" ")[0],pays,depuis})); },
+    async reseauPublic(){ return (await this.reseau()).map(({prenom,photo,pays,depuis})=>({prenom:prenom.split(" ")[0],photo,pays,depuis})); },
     async reseau(){ return S.profiles.filter(p=>p.role==="apporteur"&&!p.archive).map(p=>{ const w=(p.nom||"").trim().split(/\s+/); return {prenom:w[0]+(w[1]?" "+w[1][0]+".":""),photo:p.photo||null,pays:p.pays||null,depuis:p.created_at,moi:p.id===S.as}; }); },
     async delApp(id){ S.profiles=S.profiles.filter(p=>p.id!==id); const ids=S.leads.filter(l=>l.apporteur_id===id).map(l=>l.id); S.leads=S.leads.filter(l=>l.apporteur_id!==id); ids.forEach(k=>delete S.suivi[k]); save(); },
     async myLeads(id){ return sort(S.leads.filter(l=>l.apporteur_id===id).map(join)); },

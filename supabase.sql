@@ -326,3 +326,17 @@ do $$ begin
 exception when others then null; end $$;
 select cron.schedule('relance-trimestrielle', '0 9 1 1,4,7,10 *', 'select public.relance_trimestrielle()');
 notify pgrst, 'reload schema';
+
+-- 12. Réseau public : afficher aussi la photo de profil ---------------
+drop function if exists public.reseau_public();
+create function public.reseau_public()
+returns table (prenom text, photo text, pays text, depuis timestamptz)
+language sql stable security definer set search_path = public as $$
+  select split_part(trim(coalesce(p.nom,'')), ' ', 1), p.photo, p.pays, date_trunc('month', p.created_at)
+  from public.profiles p
+  where p.role = 'apporteur' and not coalesce(p.archive, false)
+  order by p.created_at;
+$$;
+revoke execute on function public.reseau_public() from public;
+grant execute on function public.reseau_public() to anon, authenticated;
+notify pgrst, 'reload schema';
