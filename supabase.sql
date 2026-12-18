@@ -290,3 +290,39 @@ create policy "docs_lecture" on storage.objects for select to authenticated
 create policy "docs_envoi" on storage.objects for insert to authenticated
   with check (bucket_id = 'documents' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_admin()));
 notify pgrst, 'reload schema';
+
+-- 11. Relance trimestrielle automatique (1er janv., avril, juillet, oct.) --
+create extension if not exists pg_cron;
+create or replace function public.relance_trimestrielle() returns int
+language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  insert into public.messages (apporteur_id, de_admin, texte)
+  select p.id, true,
+    'Bonjour ' || split_part(trim(coalesce(p.nom,'')), ' ', 1) || ' ! Petit point trimestriel 😊' || chr(10) ||
+    'Avez-vous dans votre entourage quelqu''un qui souhaite vendre un bien immobilier ?' || chr(10) ||
+    'Une recommandation = 10 % de mes honoraires nets à la vente.' || chr(10) ||
+    'Répondez-moi ici ou ajoutez-la directement dans votre espace. Merci !' || chr(10) || 'Axel'
+  from public.profiles p
+  where p.role = 'apporteur' and not coalesce(p.archive, false);
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke execute on function public.relance_trimestrielle() from public, anon, authenticated;
+
+-- Bouton « Envoyer la relance maintenant » (conseiller uniquement)
+create or replace function public.relance_maintenant() returns int
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Réservé au conseiller'; end if;
+  return public.relance_trimestrielle();
+end $$;
+revoke execute on function public.relance_maintenant() from public, anon;
+grant execute on function public.relance_maintenant() to authenticated;
+
+-- Planification : le 1er de janvier, avril, juillet et octobre à 9 h (UTC)
+do $$ begin
+  perform cron.unschedule('relance-trimestrielle');
+exception when others then null; end $$;
+select cron.schedule('relance-trimestrielle', '0 9 1 1,4,7,10 *', 'select public.relance_trimestrielle()');
+notify pgrst, 'reload schema';
