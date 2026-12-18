@@ -514,3 +514,16 @@ notify pgrst, 'reload schema';
 --   update public.profiles set role = 'admin', conseiller = 'sandra'  where email = 'email.de.sandra@exemple.com';
 --   update public.profiles set role = 'admin', conseiller = 'lorenzo' where email = 'email.de.lorenzo@exemple.com';
 -- (Votre compte admin garde conseiller = 'axel' et voit tout.)
+
+-- =====================================================================
+-- 15 · Cartes de Sandra et Lorenzo + contacts reçus par chacun
+-- =====================================================================
+alter table public.reglages add column if not exists cartes jsonb not null default '{}'::jsonb;
+alter table public.contacts add column if not exists pour text not null default 'axel';
+drop policy if exists "contacts_lecture_admin" on public.contacts;
+drop policy if exists "contacts_maj_admin" on public.contacts;
+drop policy if exists "contacts_suppr_admin" on public.contacts;
+create policy "contacts_lecture_admin" on public.contacts for select using (public.is_super() or pour = public.mon_code());
+create policy "contacts_maj_admin"     on public.contacts for update using (public.is_super() or pour = public.mon_code());
+create policy "contacts_suppr_admin"   on public.contacts for delete using (public.is_super() or pour = public.mon_code());
+notify pgrst, 'reload schema';
