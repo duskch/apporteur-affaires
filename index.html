@@ -1128,6 +1128,9 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .nxn.sub>small{top:30px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c3d0ff}
 .nxn.hub>i.apa{font:800 22px Manrope}
 .nx svg line.s{stroke:rgba(195,208,255,.75);stroke-width:2}
+.ph.lz,.lzph{background:url(team/lorenzo.jpg) center/cover no-repeat!important}
+.ph.sd,.sdph{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232155ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236b4dff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2250%22%20y%3D%2262%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2234%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ESD%3C/text%3E%3C/svg%3E") center/cover no-repeat!important}
+.vcav .apabadge{position:absolute;right:-4px;bottom:2px;z-index:2;padding:3px 7px;border-radius:99px;background:linear-gradient(135deg,#2155ff,#6b4dff);color:#fff;font:800 10px/1 Manrope;letter-spacing:.05em;box-shadow:0 0 0 2px #101a45}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -2127,6 +2130,8 @@ const isAdmin = () => ME?.role==="admin";
 const CONSN={axel:"Axel Binder Dubois",sandra:"Sandra",lorenzo:"Lorenzo"};
 const monCons = () => (ME&&ME.conseiller)||"axel";
 const isSuper = () => isAdmin() && monCons()==="axel";
+const phK = k => k==="lorenzo"?" lz":k==="sandra"?" sd":"";
+const myCons = () => ME&&!isAdmin()?monCons():(isAdmin()?monCons():"axel");
 const SECTIONS = ["calculateur","fonctionnement","faq","contact"];
 
 function route(){
@@ -2242,7 +2247,7 @@ async function loadEspace(){
         ${url?`<a href="${esc(url)}" target="_blank" rel="noopener" class="btn soft" style="min-height:36px;padding:6px 12px">${ic("link")} ${esc(tr("Voir l'annonce"))}</a>`:""}
         ${et==="abandon"?"":prixKnown?`<span class="earn">${esc(tr(final?"Votre rémunération":"Estimation"))}${LANG==="fr"?" :":":"} ${esc(money(r2(r.pay),l.pays))}</span>`:`<span class="earn pend">${esc(tr("Rémunération calculée après l'estimation"))}</span>`}
       </div>
-      ${s.note?`<div class="bubble"><span class="av ph" role="img" aria-label="Axel Binder Dubois"></span><div><b class="sm">${esc(SETTINGS.nom||"Axel Binder Dubois")}</b><br>${esc(s.note)}</div></div>`:""}
+      ${s.note?`<div class="bubble"><span class="av ph${phK(monCons())}" role="img" aria-label="${esc(KNAME[monCons()]||"Axel Binder Dubois")}"></span><div><b class="sm">${esc(KNAME[monCons()]||SETTINGS.nom||"Axel Binder Dubois")}</b><br>${esc(s.note)}</div></div>`:""}
       ${hist.length?`<details><summary>${esc(tr("Voir l'historique"))} (${hist.length})</summary><ul class="hist">${hist.map(h=>`<li><b>${esc(tr(ETAPE[h.etape]||""))}</b>${esc(date(h.d))}${h.note?" – "+esc(h.note):""}</li>`).join("")}</ul></details>`:""}
     </article>`; }).join("") : `<div class="empty"><div class="ic">${ic("send")}</div><h3>${esc(tr("Votre première recommandation"))}</h3><p>${esc(tr("Vous connaissez quelqu'un qui veut vendre ? Transmettez son contact en deux minutes."))}</p><button class="btn" onclick="document.getElementById('openLead').click()">${ic("plus")} ${esc(tr("Recommander un vendeur"))}</button></div>`;
 }
@@ -2357,7 +2362,7 @@ function gxBuild(){ const act=APPS.filter(a=>!a.archive), W=innerWidth, H=innerH
   const caps=[6,10,14,20], radii=[.6,.88,1.14,1.38], rings=[]; let k=0;
   for(let i=0;k<act.length;i++){ const cap=caps[Math.min(i,caps.length-1)]; rings.push(act.slice(k,k+cap)); k+=cap; }
   const COLS=["126,160,255","95,240,176","245,183,72","255,107,139","167,224,90"];
-  let html=`<div class="gxsun ph" role="img" aria-label="Axel Binder Dubois"><i></i><b>Vous</b></div>`, n=0;
+  let html=`<div class="gxsun ph${phK(monCons())}" role="img" aria-label="Axel Binder Dubois"><i></i><b>Vous</b></div>`, n=0;
   rings.forEach((list,i)=>{ const r=Math.round(R*(radii[i]||1.08)), d=(55+i*25)+"s", dir=i%2?"reverse":"normal", rdir=i%2?"normal":"reverse";
     html+=`<div class="gxring" style="left:${-r}px;top:${-r}px;width:${2*r}px;height:${2*r}px;--d:${d};--dir:${dir}">`+list.map((a,j)=>{ const ang=(j/list.length)*Math.PI*2+i*.5, px=Math.round(r+Math.cos(ang)*r), py=Math.round(r+Math.sin(ang)*r);
       return `<div class="gxp" data-app="${esc(a.id)}" style="left:${px}px;top:${py}px"><span style="--d:${d};--rdir:${rdir}"><button type="button" aria-label="${esc(a.nom||"")}" style="--dl:${(.35+(n++)*.09).toFixed(2)}s;--g:rgba(${COLS[n%COLS.length]},.5);${a.photo?`background:url(${a.photo}) center/cover`:`background:${hue(a.nom||a.email)}`}">${a.photo?"":esc(initials(a.nom||a.email))}</button><small>${esc((a.nom||a.email||"").split(" ")[0])}</small></span></div>`; }).join("")+`</div>`; });
@@ -2387,8 +2392,8 @@ function netBuild(){ const list=NX.list, box=$("gxSys"), W=innerWidth, H=innerHe
   nodes.forEach((n,i)=>{ if(!n.a) return; const j=subs.indexOf(n.a.conseiller); edges.push([j>=0?j+1:0,i,0]); });
   nodes.forEach((n,i)=>{ if(!n.a||!n.a.pays) return; if(last[n.a.pays]!=null) edges.push([last[n.a.pays],i,1]); last[n.a.pays]=i; });
   box.innerHTML=`<div class="nx" id="nx"><svg>${edges.map(e=>`<line class="${e[2]===1?"c":e[2]===2?"s":""}"/>`).join("")}</svg>`+
-    (NX.mode==="admin"&&!isSuper()?`<div class="nxn hub" data-n="0"><i class="apa">${esc(initials(CONSN[monCons()]+" Dubois"))}</i><small>${esc(CONSN[monCons()]||"")}</small></div>`:`<div class="nxn hub" data-n="0"><i class="ph"></i><small>Axel</small></div>`)+
-    subN.map((n,j)=>`<div class="nxn sub" data-n="${j+1}" style="--dl:.15s"><i class="apa">${n.sub==="sandra"?"SD":"LB"}</i><small>${esc(CONSN[n.sub])}</small></div>`).join("")+
+    (NX.mode==="admin"&&!isSuper()?`<div class="nxn hub" data-n="0"><i class="ph${phK(monCons())}"></i><small>${esc(CONSN[monCons()]||"")}</small></div>`:`<div class="nxn hub" data-n="0"><i class="ph"></i><small>Axel</small></div>`)+
+    subN.map((n,j)=>`<div class="nxn sub" data-n="${j+1}" style="--dl:.15s"><i class="ph${phK(n.sub)}"></i><small>${esc(CONSN[n.sub])}</small></div>`).join("")+
     nodes.slice(1+subN.length).map((n,i0)=>{ const i=i0+subN.length, a=n.a, st=a.photo?`background-image:url(${esc(a.photo)})`:`background-color:${hue(netName(a))}`;
       return `<div class="nxn${a.moi?" me":""}" data-n="${i+1}" style="--dl:${(.2+i*.06).toFixed(2)}s"><i style="${st}">${a.photo?"":esc(initials(netName(a)))}</i><small>${a.moi?esc(tr("Vous")):esc(netName(a).split(" ")[0])}</small></div>`; }).join("")+`</div>`;
   const els=[...box.querySelectorAll(".nxn")], lines=[...box.querySelectorAll("line")];
@@ -2417,9 +2422,9 @@ function netFocus(i){ const nx=$("nx"); if(!nx) return; nx.classList.toggle("foc
   NX.nodes[i].el.classList.add("hl","on"); NX.edges.forEach(([a,b],k)=>{ if(a===i||b===i){ NX.lines[k].classList.add("hl"); NX.nodes[a].el.classList.add("hl"); NX.nodes[b].el.classList.add("hl"); } }); }
 function netSheet(i){ netFocus(i); const n=NX.nodes[i]; if(!n) return;
   if(n.sub){ const nb=NX.list?NX.list.filter(a=>a.conseiller===n.sub).length:0;
-    $("gxSheet").innerHTML=`<div class="gxsh"><span class="aav apa">${n.sub==="sandra"?"SD":"LB"}</span><div style="min-width:0"><b>${esc(KNAME[n.sub])}</b><span>${esc(tr("Apporteur d'affaires"))} · ${nb} ${esc(tr(nb>1?"membres actifs":"membre actif"))}</span></div></div><div class="gxbt"><button type="button" class="pri" data-gxcarte="${n.sub}">${esc(tr("Voir sa carte"))}</button></div>`;
+    $("gxSheet").innerHTML=`<div class="gxsh"><span class="aav ph${phK(n.sub)}"></span><div style="min-width:0"><b>${esc(KNAME[n.sub])}</b><span>${esc(tr("Apporteur d'affaires"))} · ${nb} ${esc(tr(nb>1?"membres actifs":"membre actif"))}</span></div></div><div class="gxbt"><button type="button" class="pri" data-gxcarte="${n.sub}">${esc(tr("Voir sa carte"))}</button></div>`;
     $("gxSheet").classList.add("on"); return; }
-  if(i===0&&NX.mode==="admin"&&!isSuper()){ $("gxSheet").innerHTML=`<div class="gxsh"><span class="aav apa">${esc(initials(CONSN[monCons()]+" Dubois"))}</span><div style="min-width:0"><b>${esc(KNAME[monCons()]||"")}</b><span>${NX.list?NX.list.length:0} apporteurs</span></div></div>`; $("gxSheet").classList.add("on"); return; }
+  if(i===0&&NX.mode==="admin"&&!isSuper()){ $("gxSheet").innerHTML=`<div class="gxsh"><span class="aav ph${phK(monCons())}"></span><div style="min-width:0"><b>${esc(KNAME[monCons()]||"")}</b><span>${NX.list?NX.list.length:0} apporteurs</span></div></div>`; $("gxSheet").classList.add("on"); return; }
   if(i===0){ const ap=ME&&!isAdmin();
     $("gxSheet").innerHTML=`<div class="gxsh"><span class="aav ph"></span><div style="min-width:0"><b>Axel Binder Dubois</b><span>${esc(tr("Développement international"))}</span></div></div>`+
       (isAdmin()?"":`<div class="gxbt"><button type="button" data-gxgo="carte">${esc(tr("Ma carte"))}</button><button type="button" class="pri" data-gxgo="${ap?"msg":"login"}">${esc(tr(ap?"Envoyer un message":"Se connecter pour m'écrire"))}</button></div>`);
@@ -2496,7 +2501,7 @@ async function chatLoad(scroll=true){ if(!CH.app) return; let l; try{ l=await ap
   const adm=isAdmin(), box=$("chList"), atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<80; let day="";
   const sig=CH.app+"|"+l.map(m=>(m.id||m.created_at)+(m.lu?1:0)).join(",")+"|"+LANG; if(sig===CH.sig&&box.children.length){ if(scroll) box.scrollTop=box.scrollHeight; return; } CH.sig=sig;
   const first=CH.seenApp!==CH.app, seen=CH.seen||new Set(), N=l.length; CH.seenApp=CH.app;
-  CH.list=l; const other=adm?(APPS.find(x=>x.id===CH.app)||{}):null, oav=adm?avApp(other):`<span class="aav ph" style="width:28px;height:28px"></span>`;
+  CH.list=l; const other=adm?(APPS.find(x=>x.id===CH.app)||{}):null, oav=adm?avApp(other):`<span class="aav ph${phK(monCons())}" style="width:28px;height:28px"></span>`;
   const same=(a,b)=>a&&b&&!!a.de_admin===!!b.de_admin&&Math.abs(new Date(b.created_at)-new Date(a.created_at))<5*60e3&&chDay(a.created_at)===chDay(b.created_at);
   let lastMe=-1; l.forEach((m,k)=>{ if(!!m.de_admin===adm) lastMe=k; });
   box.innerHTML=l.length?l.map((m,k)=>{ const me=!!m.de_admin===adm, d=chDay(m.created_at), t=new Date(m.created_at).toLocaleTimeString(LOCS[LANG],{hour:"2-digit",minute:"2-digit"});
@@ -2519,7 +2524,7 @@ async function chatLoad(scroll=true){ if(!CH.app) return; let l; try{ l=await ap
 function chatOpen(id){ const adm=isAdmin(); CH.app=id; CH.doc=null;
   if(adm){ const a=APPS.find(x=>x.id===id)||{}; $("chAv").className="chav"; $("chAv").innerHTML=avApp(a); $("chName").textContent=a.nom||a.email||""; $("chSub").textContent="Conversation privée";
     $("chChips").innerHTML=`<button type="button" class="gal" data-gal="1">📁 ${esc(tr("Dossiers"))}</button>`+["DPE","Diagnostics","Titre de propriété","Taxe foncière","Pièce d'identité","Photos du bien","Plans","Règlement de copropriété"].map(d=>`<button type="button" data-ask="${esc(d)}">Demander : ${esc(d)}</button>`).join(""); }
-  else { $("chAv").className="chav ph"; $("chAv").innerHTML=""; $("chName").textContent=CONSN[monCons()]||"Axel Binder Dubois"; $("chSub").textContent=tr("Conversation privée");
+  else { $("chAv").className="chav ph"+phK(monCons()); $("chAv").innerHTML=""; $("chName").textContent=CONSN[monCons()]||"Axel Binder Dubois"; $("chSub").textContent=tr("Conversation privée");
     $("chChips").innerHTML=`<button type="button" class="gal" data-gal="1">📁 ${esc(tr("Dossiers"))}</button>`+DOCS.map(d=>`<button type="button" data-doc="${esc(d)}">📎 ${esc(tr(d))}</button>`).join(""); }
   { const tel=adm?((APPS.find(x=>x.id===id)||{}).tel||""):(monCons()==="axel"?(SETTINGS.tel||"+33 6 10 50 12 85"):""); $("chCall").hidden=!tel; $("chCall").href="tel:"+tel.replace(/[^+\d]/g,""); }
   $("chGal").hidden=true; $("chGal").classList.remove("in"); CH.fold=null; $("chView").hidden=true;
@@ -2683,7 +2688,8 @@ function consUI(){
   ["reg"].forEach(t=>{ const b=document.querySelector('#crmTabs [data-t="'+t+'"]'); if(b) b.hidden=!sup; });
   if(!sup&&["t-reg"].some(i=>$(i)&&!$(i).hidden)){ const b=document.querySelector('#crmTabs [data-t="pipe"]'); b&&b.click(); }
   $("fCons").hidden=!isSuper();
-  const hv=document.querySelector("#v-crm .hav"); if(hv) hv.hidden=!sup;
+  const hv=document.querySelector("#v-crm .hav"); if(hv){ hv.hidden=false; hv.classList.remove("lz","sd"); const kk=phK(myCons()).trim(); if(kk) hv.classList.add(kk); }
+  document.querySelectorAll("#eNotif .ph").forEach(e=>{ e.classList.remove("lz","sd"); const kk=phK(myCons()).trim(); if(kk) e.classList.add(kk); });
   const ey=document.querySelector("#v-crm .apphead .eyebrow"); if(ey) ey.textContent="CRM privé"+(sup?"":" · "+(CONSN[monCons()]||""));
   const c=ME&&!isAdmin()?monCons():"axel", n=(CONSN[c]||"").split(" ")[0];
   [["eChatB","Messages avec Axel",tr("Messages")+" · "+n],["eNotifB","Nouveau message d'Axel",tr("Nouveau message")+" · "+n]].forEach(([i,fr,t])=>{ const e=$(i); if(!e) return;
@@ -2703,7 +2709,7 @@ function drawCons(){
     const row=(cls,ic,href,val,lbl,tgt)=>val?`<a class="${cls}" href="${esc(href)}"${tgt?' target="_blank" rel="noopener"':""}><i><svg class="i" viewBox="0 0 24 24">${ic}</svg></i><span><b dir="ltr">${esc(val)}</b><small>${esc(lbl)}</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>`:"";
     const keep=el.querySelector(".vcform")&&el.dataset.sig===JSON.stringify(i)+LANG; if(keep) return; el.dataset.sig=JSON.stringify(i)+LANG;
     el.innerHTML=`<div class="vcov" aria-hidden="true"><span class="vcby">APA · ${esc(tr("Apporteur d'affaires"))}</span></div>
-    <div class="vcav"><i class="vcring"></i><div class="apalogo" role="img" aria-label="APA"><b>APA</b><small>📲</small></div></div>
+    <div class="vcav"><i class="vcring"></i>${k==="lorenzo"?`<div class="vcph lzph" role="img" aria-label="${esc(n)}"></div><span class="apabadge">APA 📲</span>`:`<div class="apalogo" role="img" aria-label="APA"><b>APA</b><small>📲</small></div>`}</div>
     <div class="vcbody"><h1>${esc(n)}</h1><p class="vcsub">${esc(tr("Apporteur d'affaires"))}</p>
       <span class="fc fi vcint"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>${esc(tr("Développement international"))}</span></span>
       <div class="vcact"><button type="button" class="btn white lg" data-ksave="${k}"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>${esc(tr("Enregistrer le contact"))}</span></button><button type="button" class="btn glass lg" data-kshare="${k}" aria-label="${esc(tr("Partager"))}"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>
