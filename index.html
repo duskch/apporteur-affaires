@@ -1416,6 +1416,8 @@ button.vidsoon .vsmsg b{font-size:12px}button.vidsoon .vsmsg span{font-size:10px
 @keyframes hbgK{0%{transform:scale(1.02) translate(0,0)}40%{transform:scale(1.12) translate(-2%,-1%)}100%{transform:scale(1.12) translate(-2%,-1%)}}
 @media(max-width:900px){.hbg::after{background:linear-gradient(180deg,rgba(10,15,30,.55) 0%,rgba(10,15,30,.78) 30%,rgba(10,15,30,.9) 48%,var(--navy) 62%)}.hbg i{inset:0 0 auto 0;height:58%}}
 .hmq{position:relative;z-index:1;margin-top:56px}
+.hmqm{display:none}
+@media(max-width:900px){.hmqd{display:none}.hmqm{display:block;margin:6px -20px 26px}.hmqm .hmqh{padding:0 20px}.hmqm .hmqh b{font-size:14px}.hmqm .hmqh button{padding:6px 12px;font-size:12px}}
 .hero .hmqh,.hmqh{display:flex;grid-template-columns:none;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .hmqh b{font:800 15px Manrope,sans-serif;color:#fff;display:flex;align-items:center;gap:8px}
 .hmqh b::before{content:"";width:8px;height:8px;border-radius:50%;background:#5ff0b0;box-shadow:0 0 0 4px rgba(95,240,176,.18);animation:hmqP 2s ease-in-out infinite}
@@ -1622,12 +1624,13 @@ window.CONFIG = {
 
 <!-- ===================== SITE PUBLIC ===================== -->
 <main class="view" id="v-accueil">
-  <div class="hero"><div class="hbg" aria-hidden="true"><i style="background-image:url(team/biens/27503.jpg)"></i><i style="background-image:url(team/biens/30646.jpg)"></i><i style="background-image:url(team/biens/27328.jpg)"></i></div><div class="w">
+  <div class="hero"><div class="w">
     <div>
       <div class="eyebrow ctrys"><span class="fc fi"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span data-i>Développement international</span></span></div>
       <h1 data-ih="hero.h">Un propriétaire veut vendre&nbsp;? <em>Recommandez-le, touchez 10&nbsp;%.</em></h1>
       <p class="lead" data-ih="hero.p">Vous me donnez un contact, vous recevez <b style="color:#fff">10&nbsp;% de mes honoraires nets</b> à la vente.</p>
       <div class="row"><a class="btn white lg" href="#inscription"><span data-i>Recommander un vendeur</span> <svg class="i arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn glass lg" href="#calculateur"><span data-i>Calculer mes gains</span></a></div>
+      <div class="hmq hmqm"><div class="hmqh"><b><span data-i>Biens en vente en ce moment</span></b><button type="button" onclick="bienOpen(true)"><span data-i>Tout voir</span> →</button></div><div class="hmqv"><div class="hmqt" id="hMq2"></div></div></div>
       <button type="button" class="netcta hnet" id="hNet"><span class="hnav" id="hNetAv" aria-hidden="true"><i class="ph"></i></span><span class="nct"><b id="hNetT" data-i>Découvrir le réseau des apporteurs</b><span><span data-i>Voir l'univers</span> →</span></span><span class="hnorb" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <div class="herosoc" hidden style="display:none"><div id="heroSoc"></div></div>
     </div>
@@ -1643,7 +1646,7 @@ window.CONFIG = {
       <a href="#carte" class="vc c float vclink" aria-label="Axel Binder Dubois"><div class="row" style="gap:10px"><span class="av2 ph" role="img" aria-label="Axel Binder Dubois"></span><div class="xs" style="flex:1;min-width:0"><b>Axel Binder Dubois</b><br><span class="vmut"><span data-i>Premières visites samedi.</span></span></div><svg class="vcgo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></a>
     </div>
   </div>
-  <div class="hmq"><div class="w hmqh"><b><span data-i>Biens en vente en ce moment</span></b><button type="button" onclick="bienOpen(true)"><span data-i>Tout voir</span> →</button></div><div class="hmqv"><div class="hmqt" id="hMq"></div></div></div>
+  <div class="hmq hmqd"><div class="w hmqh"><b><span data-i>Biens en vente en ce moment</span></b><button type="button" onclick="bienOpen(true)"><span data-i>Tout voir</span> →</button></div><div class="hmqv"><div class="hmqt" id="hMq"></div></div></div>
   </div>
 
   <div class="kstrip"><div class="w">
@@ -3103,10 +3106,10 @@ const eur=n=>n.toLocaleString("fr-FR").replace(/\u202f|\s/g,"\u00a0")+"\u00a0€
 const m2=n=>n.toLocaleString("fr-FR").replace(/\u202f|\s/g,"\u00a0")+"\u00a0m²";
 function lbcUrl(o){ const rt=o.t==="Maison"?1:o.t==="Appartement"?2:o.t.startsWith("Terrain")?3:5;
   return "https://www.leboncoin.fr/recherche?category=9&real_estate_type="+rt+"&locations="+encodeURIComponent(o.v+"_"+o.cp)+"&price="+o.p+"-"+o.p; }
-function heroMq(){ const t=$("hMq"); if(!t||typeof BIENS==="undefined") return; const L=BIENS.filter(o=>!o.cm&&o.p);
+function heroMq(){ if(typeof BIENS==="undefined") return; ["hMq","hMq2"].forEach(id=>{ const t=$(id); if(!t) return; const L=BIENS.filter(o=>!o.cm&&o.p);
   const one=L.map(o=>`<button type="button" style="background-image:url(team/biens/${o.id}.jpg)" aria-label="${tr(o.t)} ${o.v}"><em>${tr(o.t)}</em><span><b dir="ltr">${o.p.toLocaleString("fr-FR").replace(/\u202f|\u00a0/g," ")} €</b>${o.v}${o.s?" · "+o.s+" m²":""}</span></button>`).join("");
   t.innerHTML=one+one.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ');
-  t.onclick=e=>{ if(e.target.closest("button")) bienOpen(true); }; }
+  t.onclick=e=>{ if(e.target.closest("button")) bienOpen(true); }; }); }
 function bienBtn(){ const n=BIENS.filter(o=>!o.cm).length, th=BIENS.slice(0,3).map(o=>`<i style="background-image:url(team/biens/${o.id}.jpg)"></i>`).join("");
   return `<button type="button" class="vcbiens" data-biens="sandra"><span class="vbth">${th}</span><span class="vbtx"><b>${esc(tr("Ses biens en vente"))}</b><small>${n} ${esc(tr("biens disponibles"))} · ${esc(tr("Drôme & Ardèche"))}</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>`; }
 let BF="";
