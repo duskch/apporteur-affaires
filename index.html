@@ -1210,7 +1210,7 @@ window.CONFIG = {
 <main class="view" id="v-accueil">
   <div class="hero"><div class="w">
     <div>
-      <div class="astop hstop"><div class="eyebrow ctrys"><span class="fc fi"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span data-i>Développement international</span></span></div><button type="button" class="gdmini hjoin" id="hJoin"><span data-i>Créer mon espace</span><svg viewBox="0 0 24 24"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg></button></div>
+      <div class="eyebrow ctrys"><span class="fc fi"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span data-i>Développement international</span></span></div>
       <h1 data-ih="hero.h">Un propriétaire veut vendre&nbsp;? <em>Recommandez-le, touchez 10&nbsp;%.</em></h1>
       <p class="lead" data-ih="hero.p">Vous me donnez un contact, vous recevez <b style="color:#fff">10&nbsp;% de mes honoraires nets</b> à la vente.</p>
       <div class="row"><a class="btn white lg" href="#inscription"><span data-i>Recommander un vendeur</span> <svg class="i arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn glass lg" href="#calculateur"><span data-i>Calculer mes gains</span></a></div>
@@ -1983,7 +1983,7 @@ function route(){
   if(v==="connexion" && ME && $("fNewPass").hidden) v = isAdmin() ? "crm" : "espace";
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
   document.querySelectorAll("#nav a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v===(["calculateur","contact"].includes(anchor)?anchor:v)));
-  $("navCrm").hidden=!isAdmin(); $("navEspace").hidden=!ME||isAdmin(); $("navLogin").hidden=!!ME; $("navJoin").hidden=!!ME; $("hJoin").hidden=!!ME; $("navLogout").hidden=!ME;
+  $("navCrm").hidden=!isAdmin(); $("navEspace").hidden=!ME||isAdmin(); $("navLogin").hidden=!!ME; $("navJoin").hidden=!!ME; $("navLogout").hidden=!ME;
   $("nav").classList.remove("open");
   document.body.classList.toggle("carte",v==="carte"); if(v==="carte") drawCarte();
   if(v==="espace") loadEspace();
@@ -2017,7 +2017,6 @@ function authTab(t){
   $("fLogin").hidden=t!=="login"; $("fSignup").hidden=t!=="signup"; $("fNewPass").hidden=true;
 }
 $("goSignup2").addEventListener("click",()=>$("goSignup").click());
-$("hJoin").addEventListener("click",()=>{ try{ navigator.vibrate&&navigator.vibrate(8); }catch(e){} location.hash="#inscription"; setTimeout(()=>{ authTab("signup"); const f=document.querySelector("#v-connexion .authform"); if(f&&innerWidth<=1000) scrollTo({top:f.getBoundingClientRect().top+scrollY-80,behavior:"smooth"}); },120); });
 $("goSignup").addEventListener("click",()=>{ authTab("signup"); try{ navigator.vibrate&&navigator.vibrate(8); }catch(e){} const f=document.querySelector("#v-connexion .authform"); scrollTo({top:f.getBoundingClientRect().top+scrollY-80,behavior:"smooth"}); });
 $("authTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) authTab(b.dataset.t); });
 $("fLogin").addEventListener("submit",async e=>{ e.preventDefault();
