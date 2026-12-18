@@ -706,7 +706,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 #splash .sp-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
 #splash .sp-orb.o1{width:340px;height:340px;background:#3355ff;left:-120px;top:-160px;animation:spOrb 3s ease-in-out both}
 #splash .sp-orb.o2{width:300px;height:300px;background:#18c08a;right:-120px;bottom:-150px;opacity:.35;animation:spOrb 3s ease-in-out .2s both reverse}
-#splash .sp-wip{margin:0 0 22px;font:500 13px/1.3 Inter,system-ui,sans-serif;color:#fff;opacity:0;animation:spFade .7s ease .05s forwards}
+#splash .sp-wip{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 28px);text-align:center;margin:0;font:500 13px/1.3 Inter,system-ui,sans-serif;color:#fff;opacity:0;animation:spFade .7s ease .05s forwards}
 #splash .sp-by{font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#8ea2e0;opacity:0;animation:spFade .7s ease .15s forwards}
 #splash .sp-line{height:2px;width:0;margin:18px auto 22px;background:linear-gradient(90deg,transparent,#7ea0ff,#5ff0b0,transparent);animation:spLine .9s cubic-bezier(.65,0,.35,1) .3s forwards}
 #splash h2{margin:0;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:clamp(34px,9vw,64px);line-height:1.05;letter-spacing:-.02em}
@@ -748,8 +748,7 @@ html.spl .hero .w>div:first-child>*,html.spl .hero .visual{animation-play-state:
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="sp-orb o1"></div><div class="sp-orb o2"></div><div class="sp-in">
-  <div class="sp-wip"><span data-i>Site en cours de création</span></div>
+<div id="splash" aria-hidden="true"><div class="sp-wip"><span data-i>Site en cours de création</span></div><div class="sp-orb o1"></div><div class="sp-orb o2"></div><div class="sp-in">
   <div class="sp-by">by Axel Binder Dubois</div><div class="sp-line"></div>
   <h2><span class="w2" id="spA">Apporteur d'affaires</span><em class="w2" id="spB">immobilier</em></h2>
   <div class="sp-c"><span class="fc fi"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span id="spINT">Développement international</span></span></div>
