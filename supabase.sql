@@ -204,3 +204,22 @@ revoke execute on function public.admin_delete(uuid) from public, anon;
 grant execute on function public.admin_archive(uuid, boolean) to authenticated;
 grant execute on function public.admin_delete(uuid) to authenticated;
 notify pgrst, 'reload schema';
+
+-- 8. Le réseau des apporteurs (vue partagée, données minimales) -------
+-- Chaque apporteur connecté voit les autres : prénom + initiale, photo,
+-- pays et mois d'arrivée. Ni e-mail, ni téléphone, ni recommandations.
+create or replace function public.reseau()
+returns table (prenom text, photo text, pays text, depuis timestamptz, moi boolean)
+language sql stable security definer set search_path = public as $$
+  select split_part(trim(coalesce(p.nom,'')), ' ', 1)
+         || case when split_part(trim(coalesce(p.nom,'')), ' ', 2) <> ''
+                 then ' ' || left(split_part(trim(p.nom), ' ', 2), 1) || '.' else '' end,
+         p.photo, p.pays, date_trunc('month', p.created_at), p.id = auth.uid()
+  from public.profiles p
+  where p.role = 'apporteur' and not coalesce(p.archive, false)
+    and auth.uid() is not null
+  order by p.created_at;
+$$;
+revoke execute on function public.reseau() from public, anon;
+grant execute on function public.reseau() to authenticated;
+notify pgrst, 'reload schema';
