@@ -69,7 +69,7 @@ alter table public.reglages add column if not exists whatsapp text;
 alter table public.reglages add column if not exists instagram text;
 alter table public.reglages add column if not exists linkedin text;
 insert into public.reglages (id, nom, tel, email, whatsapp, instagram, linkedin, titre, zone)
-values (1, 'Axel Binder Dubois', '+33 6 10 50 12 85', 'axel.immopro@gmail.com', '+33 6 24 82 41 99',
+values (1, 'Axel Binder Dubois', '+33 6 10 50 12 85', 'axel.immopro@gmail.com', '+33 7 53 00 37 25',
         'https://www.instagram.com/axel.realty41', 'https://www.linkedin.com/in/axel-binder-dubois-04573536a',
         'Études supérieures en immobilier · Marchand de biens · Transaction', 'Drôme, France · Suisse · Espagne')
 on conflict do nothing;
@@ -592,3 +592,6 @@ do $$ begin
   alter table public.leads add constraint leads_photo_taille check (photo is null or length(photo) < 400000);
 exception when duplicate_object then null; end $$;
 notify pgrst, 'reload schema';
+
+-- 19 · Nouveau WhatsApp d'Axel
+update public.reglages set whatsapp = '+33 7 53 00 37 25' where id = 1;
