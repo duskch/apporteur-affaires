@@ -1489,6 +1489,15 @@ button.vidsoon .vsmsg b{font-size:12px}button.vidsoon .vsmsg span{font-size:10px
 .gxteam{display:inline-flex!important;align-items:center;gap:6px;width:max-content;margin-bottom:4px;padding:3px 9px;border-radius:999px;background:rgba(95,240,176,.14);color:#5ff0b0!important;font:700 11.5px Inter,sans-serif}
 .gxteam svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2}
 .gxteam.f{background:rgba(126,160,255,.14);color:#9fb4ff!important}
+/* Badge manager d'apporteurs (étoile jaune) */
+.mgrb{position:absolute;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#f5b82e);box-shadow:0 0 0 2px #0b1030,0 0 12px 2px rgba(245,190,50,.7);z-index:2;pointer-events:none}
+.mgrb svg{width:10px;height:10px;fill:#6b4300}
+.nxn>.mgrb{left:6px;top:-21px}
+.nxn.mgr:not(.me)>i{box-shadow:0 0 0 2px #f5c542,0 0 16px 4px rgba(245,197,66,.45)}
+.nxn.mgr>small::after{content:" ★";color:#f5c542}
+.gxp>span{position:relative}.gxp>span>.mgrb{right:-4px;top:-4px;left:auto}
+.mgrtag{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin-left:6px;padding:2px 8px 2px 3px;border-radius:999px;background:rgba(245,197,66,.15);color:#f5c542;font:700 11px Inter,sans-serif}
+.mgrtag .mgrb{position:static;width:14px;height:14px;box-shadow:none}.mgrtag .mgrb svg{width:9px;height:9px}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -2798,7 +2807,7 @@ function drawApps(){
     mine.forEach(l=>{ const {s,r}=leadCalc(l), et=s.etape||"recue"; if(et==="acte"||et==="paye") sig++; if(et==="acte") addT(du,l.pays,r.pay); if(et==="paye") addT(ve,l.pays,r.pay); });
     const par=parrainDe(a.id), nf=APPS_ALL.filter(x=>x.parrain===a.id&&!x.archive).length;
     const sub=[PAYS[a.pays]?.nom,a.secteur,isSuper()&&(a.conseiller||"axel")!=="axel"?"via "+(CONSN[a.conseiller]||a.conseiller):"",par?"filleul de "+(par.nom||par.email||"").split(" ")[0]:"",nf?nf+" filleul"+(nf>1?"s":""):""].filter(Boolean).join(" · ");
-    return `<div class="arow" data-app="${esc(a.id)}">${avApp(a)}<div class="ainfo"><b>${esc(a.nom||a.email||"")}</b><span>${a.pays?flag(a.pays):""}${esc(sub||a.email||"")}</span><small>${mine.length} reco${mine.length>1?"s":""} · ${sig} signée${sig>1?"s":""}${a.tel?` · <a href="tel:${esc(a.tel.replace(/[^+\d]/g,""))}">${esc(a.tel)}</a>`:""}</small></div>
+    return `<div class="arow" data-app="${esc(a.id)}">${avApp(a)}<div class="ainfo"><b>${esc(a.nom||a.email||"")}${nf?` <span class="mgrtag">${MGRB}Manager</span>`:""}</b><span>${a.pays?flag(a.pays):""}${esc(sub||a.email||"")}</span><small>${mine.length} reco${mine.length>1?"s":""} · ${sig} signée${sig>1?"s":""}${a.tel?` · <a href="tel:${esc(a.tel.replace(/[^+\d]/g,""))}">${esc(a.tel)}</a>`:""}</small></div>
       <div class="amon"><span class="due"><small>À verser</small><b>${esc(fmtT(du))}</b></span><span class="paid"><small>Versé</small><b>${esc(fmtT(ve))}</b></span></div>
       <div class="aact">${A_ARCH?`<button type="button" class="aib" data-restore="${esc(a.id)}" title="Restaurer">${RESTORE}</button><button type="button" class="aib del" data-kill="${esc(a.id)}" title="Supprimer définitivement">${TRASH}</button>`:`<button type="button" class="aib" data-arch="${esc(a.id)}" title="Archiver">${ARCHI}</button><button type="button" class="aib del" data-kill="${esc(a.id)}" title="Supprimer définitivement">${TRASH}</button>`}</div></div>`; }).join("");
 }
@@ -2833,6 +2842,7 @@ function gxSky(){ const c=$("gxSky"), x=c.getContext("2d"), dpr=Math.min(2,devic
       g.addColorStop(0,"rgba(255,255,255,.9)"); g.addColorStop(1,"rgba(255,255,255,0)"); x.globalAlpha=1-sh.l/45; x.strokeStyle=g; x.lineWidth=1.6*dpr; x.beginPath(); x.moveTo(sh.x+k,sh.y+k*.45); x.lineTo(sh.x+k-90*dpr,sh.y+k*.45-40*dpr); x.stroke(); if(sh.l>45) GX.shoot=null; }
     x.globalAlpha=1; GX.raf=requestAnimationFrame(draw); };
   cancelAnimationFrame(GX.raf); draw(); }
+const MGRB=`<b class="mgrb" title="Manager d'apporteurs" aria-label="Manager"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></b>`;
 function gxBuild(){ const act=APPS.filter(a=>!a.archive), W=innerWidth, H=innerHeight, R=Math.max(110,Math.min(W-64,H-300)/2);
   $("gxN").textContent=act.length;
   const caps=[6,10,14,20], radii=[.6,.88,1.14,1.38], rings=[]; let k=0;
@@ -2841,7 +2851,8 @@ function gxBuild(){ const act=APPS.filter(a=>!a.archive), W=innerWidth, H=innerH
   let html=`<div class="gxsun ph${phK(monCons())}" role="img" aria-label="Axel Binder Dubois"><i></i><b>Vous</b></div>`, n=0;
   rings.forEach((list,i)=>{ const r=Math.round(R*(radii[i]||1.08)), d=(55+i*25)+"s", dir=i%2?"reverse":"normal", rdir=i%2?"normal":"reverse";
     html+=`<div class="gxring" style="left:${-r}px;top:${-r}px;width:${2*r}px;height:${2*r}px;--d:${d};--dir:${dir}">`+list.map((a,j)=>{ const ang=(j/list.length)*Math.PI*2+i*.5, px=Math.round(r+Math.cos(ang)*r), py=Math.round(r+Math.sin(ang)*r);
-      return `<div class="gxp" data-app="${esc(a.id)}" style="left:${px}px;top:${py}px"><span style="--d:${d};--rdir:${rdir}"><button type="button" aria-label="${esc(a.nom||"")}" style="--dl:${(.35+(n++)*.09).toFixed(2)}s;--g:rgba(${COLS[n%COLS.length]},.5);${a.photo?`background:url(${a.photo}) center/cover`:`background:${hue(a.nom||a.email)}`}">${a.photo?"":esc(initials(a.nom||a.email))}</button><small>${esc((a.nom||a.email||"").split(" ")[0])}</small></span></div>`; }).join("")+`</div>`; });
+      const mg=APPS.some(x=>x.parrain===a.id&&!x.archive);
+      return `<div class="gxp${mg?" mgr":""}" data-app="${esc(a.id)}" style="left:${px}px;top:${py}px"><span style="--d:${d};--rdir:${rdir}">${mg?MGRB:""}<button type="button" aria-label="${esc(a.nom||"")}" style="--dl:${(.35+(n++)*.09).toFixed(2)}s;--g:rgba(${COLS[n%COLS.length]},.5);${a.photo?`background:url(${a.photo}) center/cover`:`background:${hue(a.nom||a.email)}`}">${a.photo?"":esc(initials(a.nom||a.email))}</button><small>${esc((a.nom||a.email||"").split(" ")[0])}</small></span></div>`; }).join("")+`</div>`; });
   if(!act.length) html+=`<div class="gxempty">Votre univers attend ses premiers apporteurs.<br>Partagez le lien du site pour les recruter.</div>`;
   $("gxSys").innerHTML=html; }
 function gxSheet(id){ const a=APPS.find(x=>x.id===id); if(!a) return; const st=gxStats(a);
@@ -2872,14 +2883,15 @@ function netBuild(){ const list=NX.list, box=$("gxSys"), W=innerWidth, H=innerHe
     (NX.mode==="admin"&&!isSuper()?`<div class="nxn hub" data-n="0"><i class="ph${phK(monCons())}"></i><small>${esc(CONSN[monCons()]||"")}</small></div>`:`<div class="nxn hub" data-n="0"><i class="ph"></i><small>Axel</small></div>`)+
     subN.map((n,j)=>`<div class="nxn sub" data-n="${j+1}" style="--dl:.15s"><i class="ph${phK(n.sub)}"></i><small>${esc(CONSN[n.sub])}</small></div>`).join("")+
     nodes.slice(1+subN.length).map((n,i0)=>{ const i=i0+subN.length, a=n.a, st=a.photo?`background-image:url(${esc(a.photo)})`:`background-color:${hue(netName(a))}`;
-      return `<div class="nxn${a.moi?" me":""}" data-n="${i+1}" style="--dl:${(.2+i*.06).toFixed(2)}s"><i style="${st}">${a.photo?"":esc(initials(netName(a)))}</i><small>${a.moi?esc(tr("Vous")):esc(netName(a).split(" ")[0])}</small></div>`; }).join("")+`</div>`;
+      const mg=a.cle&&list.some(x=>x.pcle===a.cle);
+      return `<div class="nxn${a.moi?" me":""}${mg?" mgr":""}" data-n="${i+1}" style="--dl:${(.2+i*.06).toFixed(2)}s"><i style="${st}">${a.photo?"":esc(initials(netName(a)))}</i>${mg?MGRB:""}<small>${a.moi?esc(tr("Vous")):esc(netName(a).split(" ")[0])}</small></div>`; }).join("")+`</div>`;
   const els=[...box.querySelectorAll(".nxn")], lines=[...box.querySelectorAll("line")];
   nodes.forEach((n,i)=>n.el=els[i]); Object.assign(NX,{nodes,edges,lines,L,W,H});
   if(NX.yaw==null){ NX.yaw=.35; NX.pitch=-.18; NX.zoom=1; } NX.vyaw=0; NX.vpitch=0; NX.panY=0; NX.vpan=0;
   let t=0;
   const step=()=>{ t++; const N=nodes.length, D=Math.max(W,H)*1.1, cx=W/2, cy=H*.47;
     for(let i=0;i<N;i++) for(let j=i+1;j<N;j++){ const A=nodes[i],B=nodes[j]; let dx=B.x-A.x, dy=B.y-A.y, dz=B.z-A.z, d2=dx*dx+dy*dy+dz*dz+.01, d=Math.sqrt(d2); if(d>L*3) continue; const f=Math.min(8,2600/d2); dx/=d; dy/=d; dz/=d; A.vx-=dx*f; A.vy-=dy*f; A.vz-=dz*f; B.vx+=dx*f; B.vy+=dy*f; B.vz+=dz*f; }
-    edges.forEach(([a,b,c])=>{ const A=nodes[a],B=nodes[b], len=c===3?L*.42:c===2?L*1.1:c?L*.7:A.sub?L*.8:L*(a===0&&N>9&&b%2?1.35:1); let dx=B.x-A.x, dy=B.y-A.y, dz=B.z-A.z, d=Math.hypot(dx,dy,dz)||1, f=(d-len)*(c===1?.006:c===3?.03:.02); dx/=d; dy/=d; dz/=d; A.vx+=dx*f; A.vy+=dy*f; A.vz+=dz*f; B.vx-=dx*f; B.vy-=dy*f; B.vz-=dz*f; });
+    edges.forEach(([a,b,c])=>{ const A=nodes[a],B=nodes[b], len=c===3?L*.6:c===2?L*1.1:c?L*.7:A.sub?L*.8:L*(a===0&&N>9&&b%2?1.35:1); let dx=B.x-A.x, dy=B.y-A.y, dz=B.z-A.z, d=Math.hypot(dx,dy,dz)||1, f=(d-len)*(c===1?.006:c===3?.03:.02); dx/=d; dy/=d; dz/=d; A.vx+=dx*f; A.vy+=dy*f; A.vz+=dz*f; B.vx-=dx*f; B.vy-=dy*f; B.vz-=dz*f; });
     nodes.forEach((n,i)=>{ const dragged=NX.drag&&NX.drag.n===n;
       if(i===0&&!dragged){ n.vx-=n.x*.05; n.vy-=n.y*.05; n.vz-=n.z*.05; } else { n.vx-=n.x*.0015; n.vy-=n.y*.0015; n.vz-=n.z*.0015; }
       n.vx+=(Math.random()-.5)*.12; n.vy+=(Math.random()-.5)*.12; n.vz+=(Math.random()-.5)*.12;
