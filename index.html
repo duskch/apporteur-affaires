@@ -1259,6 +1259,10 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
  .bothd{padding-top:20px}
  .botform{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
  .bot.open .botfab{opacity:0;pointer-events:none;transform:scale(.6)}
+ .botpanel.kb{border-radius:20px;transition:none;border-bottom:1px solid rgba(255,255,255,.12)}
+ .botpanel.kb .bgrab{display:none}.botpanel.kb .bothd{padding:10px 14px 8px}.botpanel.kb .bothd .bav{width:34px;height:34px}
+ .botpanel.kb .botform{padding-bottom:10px}
+ html.botlock,html.botlock body{overflow:hidden}
 }
 body.carte .bot{display:none}
 /* Recos : photo, adresse, prix, étapes */
@@ -3406,7 +3410,14 @@ function botAnswer(k,typed){ const L=botL();
     const am=botMsg(esc(L.a[k])+(act&&!hide?`<div class="bacts"><a class="bact" href="${act[1]}">${esc(L.b[act[0]])}</a></div>`:""),0,1);
     botMsg(`<small>${esc(L.more)}</small>`+botChips(k)+`<div class="bacts">${botWaBtn()}</div>`,0,1); const lg=$("botLog"); requestAnimationFrame(()=>lg.scrollTo({top:Math.max(0,am.offsetTop-(typed?70:56)),behavior:"smooth"})); },520); }
 function botInit(){ const L=botL(); $("botT").textContent=L.t; $("botS").textContent=botX(4); $("botIn").placeholder=L.ph; $("botLog").innerHTML=""; botWelcome(); $("botLog").scrollTop=0; $("botLog").dataset.lang=LANG; }
-function botOpen(on){ const p=$("botPanel"); if(on&&$("botLog").dataset.lang!==LANG) botInit(); p.classList.toggle("on",on); $("bot").classList.toggle("open",on); $("botFab").classList.toggle("on",on); $("botFab").setAttribute("aria-expanded",on); if(on) setTimeout(()=>{ if(matchMedia("(pointer:fine)").matches) $("botIn").focus(); },250); }
+function botOpen(on){ const p=$("botPanel"); if(on&&$("botLog").dataset.lang!==LANG) botInit(); p.classList.toggle("on",on); $("bot").classList.toggle("open",on); if(matchMedia("(max-width:560px)").matches) document.documentElement.classList.toggle("botlock",on); botVV(); $("botFab").classList.toggle("on",on); $("botFab").setAttribute("aria-expanded",on); if(on) setTimeout(()=>{ if(matchMedia("(pointer:fine)").matches) $("botIn").focus(); },250); }
+function botVV(){ const p=$("botPanel"), vv=window.visualViewport, mob=matchMedia("(max-width:560px)").matches, on=p.classList.contains("on");
+  if(!vv||!mob||!on){ p.style.top=p.style.height=p.style.bottom=""; p.classList.remove("kb"); return; }
+  const kb=vv.height<innerHeight*.78;
+  if(kb){ p.classList.add("kb"); p.style.top=(vv.offsetTop+6)+"px"; p.style.height=(vv.height-6)+"px"; p.style.bottom="auto"; }
+  else { p.classList.remove("kb"); p.style.top=p.style.height=p.style.bottom=""; } }
+if(window.visualViewport){ visualViewport.addEventListener("resize",botVV); visualViewport.addEventListener("scroll",botVV); }
+$("botIn").addEventListener("focus",()=>setTimeout(botVV,60)); $("botIn").addEventListener("blur",()=>setTimeout(botVV,250));
 function botVis(v){ const hide=v==="crm"||v==="carte"; $("bot").hidden=hide; if(hide) botOpen(false); }
 $("botFab").addEventListener("click",()=>botOpen(!$("botPanel").classList.contains("on")));
 $("botX").addEventListener("click",()=>botOpen(false));
