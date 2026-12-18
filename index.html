@@ -1153,6 +1153,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 @keyframes hgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 #splash .sp-logo{width:92px;height:92px;margin:0 auto 22px;border-radius:50%;background:#fff url(icons/logo.jpg?v=1) center/cover no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 18px 50px rgba(51,85,255,.55);opacity:0;transform:scale(.6);animation:spLogo .8s cubic-bezier(.34,1.56,.64,1) .05s forwards}
 @keyframes spLogo{to{opacity:1;transform:none}}
+#splash .sp-by{padding-left:.32em}#splash .sp-in{width:100%;margin:0 auto;transform:translateY(-4vh)}#splash .sp-bar{bottom:-56px}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -1205,7 +1206,6 @@ html.spl .hero .w>div:first-child>*,html.spl .hero .visual{animation-play-state:
   <div class="sp-logo"></div>
   <div class="sp-by">Groupe Invest'IMMO</div><div class="sp-line"></div>
   <h2><span class="w2" id="spA">Apporteur d'affaires</span><em class="w2" id="spB">immobilier</em></h2>
-  <div class="sp-c"><span class="fc fi"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span id="spINT">Développement international</span></span></div>
   <div class="sp-bar"><i></i></div>
 </div></div>
 <script>
@@ -1225,7 +1225,7 @@ html.spl .hero .w>div:first-child>*,html.spl .hero .visual{animation-play-state:
     el.innerHTML=[...txt].map((c,k)=>c===" "?" ":'<span class="ch" style="animation-delay:'+(d0+k*.035).toFixed(3)+'s">'+c.replace("<","&lt;")+'</span>').join(""); };
   split(document.getElementById("spA"),t[0],.45); split(document.getElementById("spB"),t[1],.85);
   if(L==="ar") S.dir="rtl";
-  { const e=document.getElementById("spINT"); e.textContent=t[2]; e.parentNode.style.animationDelay="1.35s"; }
+  { const e=document.getElementById("spINT"); if(e){ e.textContent=t[2]; e.parentNode.style.animationDelay="1.35s"; } }
   let done=false; const end=()=>{ if(done) return; done=true; S.classList.add("out"); document.documentElement.classList.remove("spl"); setTimeout(()=>S.remove(),800); };
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   setTimeout(end, reduce?600:2700); S.addEventListener("click",end);
