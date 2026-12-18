@@ -1514,10 +1514,18 @@ function rPaint(){ const el=$("cRange"), v=+el.value, k=rseg(v), pc=x=>(x/10)+"%
   el.style.setProperty("--trk",`linear-gradient(90deg,${st.join(",")})`); el.style.setProperty("--th",RCOL[k]);
   document.querySelectorAll("#cTicks i").forEach((t,i)=>{ t.classList.toggle("on",v>=RSTOPS[i+1][0]); t.classList.toggle("at",v===RSTOPS[i+1][0]); t.style.setProperty("--c",RCOL[i]); }); }
 $("cTicks").innerHTML=RSTOPS.slice(1).map((x,i)=>`<i style="left:calc(11px + (100% - 22px)*${x[0]/1000})"><b>${RLAB[i]}</b></i>`).join("");
-let rLast=-1;
-$("cRange").addEventListener("input",()=>{ const el=$("cRange"); let v=+el.value;
-  for(let k=1;k<RSTOPS.length;k++){ const pv=RSTOPS[k][0]; if(Math.abs(v-pv)<=10){ v=pv; el.value=pv; if(rLast!==pv){ rLast=pv; try{ navigator.vibrate&&navigator.vibrate(8); }catch(e){} } break; } }
-  if(!RSTOPS.some(x=>x[0]===v)) rLast=-1; rPaint(); });
+/* Petit arrêt à chaque palier : impossible de tout sauter d'un coup */
+let rPrev=+$("cRange").value, rHoldAt=null, rHoldEnd=0;
+$("cRange").addEventListener("pointerdown",()=>{ rPrev=+$("cRange").value; rHoldAt=null; });
+$("cRange").addEventListener("input",()=>{ const el=$("cRange"); let v=+el.value; const now=performance.now();
+  if(rHoldAt!=null&&now<rHoldEnd){ v=rHoldAt; el.value=v; }
+  else { rHoldAt=null; const pal=RSTOPS.slice(1,-1).map(x=>x[0]);
+    if(v>rPrev){ const s=pal.find(x=>x>rPrev&&x<=v); if(s!=null){ v=s; rHoldAt=s; } }
+    else if(v<rPrev){ const s=[...pal].reverse().find(x=>x<rPrev&&x>=v); if(s!=null){ v=s; rHoldAt=s; } }
+    if(rHoldAt==null){ const s=pal.find(x=>Math.abs(v-x)<=6); if(s!=null&&s!==rPrev) v=s; }
+    if(v!==+el.value) el.value=v;
+    if(rHoldAt!=null){ rHoldEnd=now+420; try{ navigator.vibrate&&navigator.vibrate(10); }catch(e){} } }
+  rPrev=v; rPaint(); });
 /* Prix affiché avec séparateurs ' (ex. 25'000'000) */
 const fmtP=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"'");
 const parseP=v=>+String(v).replace(/\D/g,"")||0;
