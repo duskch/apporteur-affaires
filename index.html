@@ -634,6 +634,11 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .ctm-in{position:relative;max-width:440px;margin:0 auto}
 .ctm-x{position:absolute;right:10px;top:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(10,15,30,.6);color:#fff;font:400 24px/1 Inter;cursor:pointer;backdrop-filter:blur(6px)}
 .side button:last-child:nth-child(odd){grid-column:1/-1}
+.vclink{display:block;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+.vclink:active{transform:scale(.97)}
+.vclink .row{width:100%}
+[dir=rtl] .vclink .vcgo{transform:scaleX(-1)}
+.vclink .vcgo{margin-left:auto;width:18px;height:18px;flex:none;color:#2155ff;opacity:.75}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -779,7 +784,7 @@ window.CONFIG = {
         <div class="dnav"><div class="xs vmut" id="dLbl"></div></div></div>
       </div>
       <div class="vc b float2" id="dPayCard"><div class="k" id="dPayLbl">–</div><div class="v" style="color:#5ff0b0" dir="ltr" id="dPay">–</div><div class="k"><span data-i>10 % de mes honoraires nets</span></div></div>
-      <div class="vc c float"><div class="row" style="gap:10px"><span class="av2 ph" role="img" aria-label="Axel Binder Dubois"></span><div class="xs"><b>Axel Binder Dubois</b><br><span class="vmut"><span data-i>Premières visites samedi.</span></span></div></div></div>
+      <a href="#carte" class="vc c float vclink" aria-label="Axel Binder Dubois"><div class="row" style="gap:10px"><span class="av2 ph" role="img" aria-label="Axel Binder Dubois"></span><div class="xs" style="flex:1;min-width:0"><b>Axel Binder Dubois</b><br><span class="vmut"><span data-i>Premières visites samedi.</span></span></div><svg class="vcgo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></a>
     </div>
   </div></div>
 
