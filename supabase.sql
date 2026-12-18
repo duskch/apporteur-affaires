@@ -88,6 +88,11 @@ begin
   values (new.id, new.email,
           new.raw_user_meta_data->>'nom', new.raw_user_meta_data->>'tel',
           new.raw_user_meta_data->>'statut', nullif(new.raw_user_meta_data->>'pays',''));
+  -- secteur : colonne ajoutée en section 7
+  begin
+    update public.profiles set secteur = nullif(new.raw_user_meta_data->>'secteur','') where id = new.id;
+  exception when undefined_column then null;
+  end;
   return new;
 end $$;
 
@@ -167,3 +172,35 @@ create policy "contacts_maj_admin"     on public.contacts for update using (publ
 create policy "contacts_suppr_admin"   on public.contacts for delete using (public.is_admin());
 grant insert on public.contacts to anon, authenticated;
 grant select, update, delete on public.contacts to authenticated;
+
+-- 7. Apporteurs : photo, secteur, archives -----------------------------
+alter table public.profiles add column if not exists photo   text check (length(photo) < 120000);
+alter table public.profiles add column if not exists secteur text check (length(secteur) < 200);
+alter table public.profiles add column if not exists archive boolean not null default false;
+grant update (nom, tel, statut, pays, photo, secteur) on public.profiles to authenticated;
+alter table public.contacts add column if not exists photo text check (length(photo) < 120000);
+
+-- Archiver / restaurer un apporteur (conseiller uniquement)
+create or replace function public.admin_archive(p uuid, v boolean) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'Réservé au conseiller'; end if;
+  update public.profiles set archive = v where id = p and role = 'apporteur';
+end $$;
+
+-- Supprimer définitivement un apporteur : compte, profil et recommandations
+create or replace function public.admin_delete(p uuid) returns void
+language plpgsql security definer set search_path = public, auth as $$
+begin
+  if not public.is_admin() then raise exception 'Réservé au conseiller'; end if;
+  if not exists (select 1 from public.profiles where id = p and role = 'apporteur') then
+    raise exception 'Apporteur introuvable';
+  end if;
+  delete from auth.users where id = p;
+end $$;
+
+revoke execute on function public.admin_archive(uuid, boolean) from public, anon;
+revoke execute on function public.admin_delete(uuid) from public, anon;
+grant execute on function public.admin_archive(uuid, boolean) to authenticated;
+grant execute on function public.admin_delete(uuid) to authenticated;
+notify pgrst, 'reload schema';
