@@ -970,7 +970,7 @@ window.CONFIG = {
           <input id="cfE" type="email" autocomplete="email" data-ip placeholder="Votre e-mail">
           <input id="cfS" autocomplete="organization" data-ip placeholder="Société">
           <input id="cfW" type="url" data-ip placeholder="Site web">
-          <input id="cfA" autocomplete="street-address" data-ip placeholder="Adresse">
+          <input id="cfA" autocomplete="off" data-ip placeholder="Secteur">
           <textarea id="cfM" rows="2" data-ip placeholder="Message (facultatif)"></textarea>
         </details>
         <div class="vcfb"><button type="button" class="btn white" id="cfSend"><svg class="i" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg><span data-i>Envoyer</span></button><button type="button" class="btn glass" id="cfWa"><svg class="i" viewBox="0 0 24 24" id="cfWaIc"></svg><span>WhatsApp</span></button></div>
@@ -1896,9 +1896,9 @@ async function onShot(side,file){
   try{ scSt(tr("Préparation de la photo…"),2); const url=await shrink(file); CF[side]=url; box.querySelector("img").src=url; box.classList.add("has");
     const big=await shrink(file,1800,.85); let txt="";
     try{ txt=await ocr(big); }catch(e){ scSt(tr("Lecture automatique indisponible : complétez les champs."),100); return; }
-    const o=parseCard(txt), map={nom:"cfN",tel:"cfT",email:"cfE",societe:"cfS",poste:"cfP",site:"cfW",adresse:"cfA"}; let n=0;
+    const o=parseCard(txt), map={nom:"cfN",tel:"cfT",email:"cfE",societe:"cfS",poste:"cfP",site:"cfW"}; let n=0;
     for(const k in map){ if(o[k]&&!$(map[k]).value.trim()){ $(map[k]).value=o[k]; $(map[k]).classList.add("filled"); n++; } }
-    if(o.societe||o.email||o.site||o.adresse) $("cfMore").open=true;
+    if(o.societe||o.email||o.site) $("cfMore").open=true;
     scSt(n?tr("{n} champs remplis depuis la carte : vérifiez-les.",{n}):tr("Carte enregistrée. Complétez les champs."),100);
   }catch(e){ scSt(tr("Photo illisible, réessayez."),100); }
 }
@@ -1926,7 +1926,7 @@ function contactCard(c,opt={}){
     <div class="vclist">${row("t-tel",I('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>'),tel&&"tel:"+tel,c.tel,tr("Téléphone"),1)}
       ${row("t-mail",I('<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/>'),c.email&&"mailto:"+c.email,c.email,"E-mail",1)}
       ${row("t-wa",I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>'),site,c.site,tr("Site web"),1)}
-      ${row("t-pin",I('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),c.adresse&&"https://maps.google.com/?q="+encodeURIComponent(c.adresse),c.adresse,tr("Adresse"))}</div>
+      ${row("t-pin",I('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),null,c.adresse,tr("Secteur"))}</div>
     ${c.message?`<p class="cmsg">« ${esc(c.message)} »</p>`:""}
     ${(c.recto||c.verso)?`<div class="cimgs">${c.recto?`<a href="${c.recto}" target="_blank"><img src="${c.recto}" alt="Recto"></a>`:""}${c.verso?`<a href="${c.verso}" target="_blank"><img src="${c.verso}" alt="Verso"></a>`:""}</div>`:""}
     ${opt.admin?`<p class="cdate">Reçu le ${esc(date(c.created_at))}</p><button type="button" class="btn ghost" data-del style="width:100%;color:#ff8a80">Supprimer ce contact</button>`:""}
@@ -1934,7 +1934,7 @@ function contactCard(c,opt={}){
 }
 function vcfFor(c){ const e=v=>String(v||"").replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n"), parts=(c.nom||"").split(" "), first=parts.shift(), last=parts.join(" ");
   const L=["BEGIN:VCARD","VERSION:3.0","N:"+e(last)+";"+e(first)+";;;","FN:"+e(c.nom)]; if(c.societe) L.push("ORG:"+e(c.societe)); if(c.poste) L.push("TITLE:"+e(c.poste));
-  if(c.tel) L.push("TEL;TYPE=CELL:"+c.tel.replace(/[^+\d]/g,"")); if(c.email) L.push("EMAIL;TYPE=INTERNET:"+c.email); if(c.site) L.push("URL:"+c.site); if(c.adresse) L.push("ADR;TYPE=WORK:;;"+e(c.adresse)+";;;;");
+  if(c.tel) L.push("TEL;TYPE=CELL:"+c.tel.replace(/[^+\d]/g,"")); if(c.email) L.push("EMAIL;TYPE=INTERNET:"+c.email); if(c.site) L.push("URL:"+c.site); if(c.adresse) L.push("NOTE:"+e(tr("Secteur")+" : "+c.adresse));
   if(c.message) L.push("NOTE:"+e(c.message)); if(c.photo) L.push("PHOTO;ENCODING=b;TYPE=JPEG:"+c.photo.split(",")[1]); L.push("END:VCARD");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([L.join("\r\n")+"\r\n"],{type:"text/vcard;charset=utf-8"})); a.download=(c.nom||"contact").replace(/\s+/g,"-")+".vcf"; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); }
 
