@@ -1615,7 +1615,7 @@ function applySettings(){
   const s=SETTINGS, n=s.nom||"Axel Binder Dubois";
   $("brandName").textContent=n; $("fName").textContent=n; 
   $("fContact").textContent=[s.tel,s.email].filter(Boolean).join(" · ");
-  $("fMent").textContent=s.mentions||""; $("fRole").textContent=tr(s.titre||"");
+  $("fMent").textContent=s.mentions||""; { const t=tr(s.titre||""), k=t.indexOf(" · "); $("fRole").innerHTML=k>0?esc(t.slice(0,k))+"<br>"+esc(t.slice(k+3)):esc(t); }
   const tel=(s.tel||"").replace(/[^+\d]/g,""), wa=(s.whatsapp||s.tel||"").replace(/\D/g,"");
   const waUrl=wa?"https://wa.me/"+wa:"";
   const links=[["ig","Instagram",safeUrl(s.instagram)],["li","LinkedIn",safeUrl(s.linkedin)],["wa","WhatsApp",waUrl]].filter(x=>x[2]);
