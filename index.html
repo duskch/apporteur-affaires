@@ -1137,6 +1137,18 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .gxsh .kbio{color:#c3d0ff!important;font-weight:600}
 .vcapa .t-mail b{font-size:13.5px!important;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .vcapa .t-mail>span{min-width:0}
+/* ===== Logo Groupe Invest'IMMO ===== */
+.ilogo{background:#fff url(icons/logo.jpg?v=1) center/cover no-repeat;border-radius:50%}
+.brand .logo.ilogo{display:block;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.22),0 4px 14px rgba(0,0,0,.35)}
+.brand{gap:8px;min-width:0}
+.brand b{white-space:nowrap}
+@media (max-width:430px){.lang>svg{display:none}.lang{padding-left:8px}.brand .logo.ilogo{width:30px;height:30px}.brand b{font-size:14px!important;letter-spacing:-.01em}}
+@media (max-width:374px){.brand b{font-size:12.5px!important}.lang{padding-left:8px}}
+.hgrp{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;padding:5px 14px 5px 5px;border-radius:99px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font:700 13.5px Inter,sans-serif;color:#fff;letter-spacing:.01em;animation:hgIn .8s cubic-bezier(.16,.84,.24,1) both}
+.hgrp .ilogo{width:30px;height:30px;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.3)}
+@keyframes hgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#splash .sp-logo{width:92px;height:92px;margin:0 auto 22px;border-radius:50%;background:#fff url(icons/logo.jpg?v=1) center/cover no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 18px 50px rgba(51,85,255,.55);opacity:0;transform:scale(.6);animation:spLogo .8s cubic-bezier(.34,1.56,.64,1) .05s forwards}
+@keyframes spLogo{to{opacity:1;transform:none}}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -1186,6 +1198,7 @@ html.spl .hero .w>div:first-child>*,html.spl .hero .visual{animation-play-state:
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-wip"><span data-i>Site en cours de développement</span></div><div class="sp-orb o1"></div><div class="sp-orb o2"></div><div class="sp-in">
+  <div class="sp-logo"></div>
   <div class="sp-by">by Axel Binder Dubois</div><div class="sp-line"></div>
   <h2><span class="w2" id="spA">Apporteur d'affaires</span><em class="w2" id="spB">immobilier</em></h2>
   <div class="sp-c"><span class="fc fi"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span id="spINT">Développement international</span></span></div>
@@ -1305,7 +1318,7 @@ window.CONFIG = {
 <header class="top"><div class="w">
   <label class="lang" title="Langue / Language"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="langSel" aria-label="Langue / Language"></select></label>
   <a class="brand" href="#accueil">
-    <span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+    <span class="logo ilogo" aria-hidden="true"></span>
     <span><b id="brandName">Axel Binder Dubois</b><small><span data-i>Immobilier · Développement international</span></small></span>
   </a>
   <div class="hsoc" id="hSoc"></div>
@@ -1327,6 +1340,7 @@ window.CONFIG = {
 <main class="view" id="v-accueil">
   <div class="hero"><div class="w">
     <div>
+      <div class="hgrp"><i class="ilogo"></i><span>Groupe Invest'IMMO</span></div>
       <div class="eyebrow ctrys"><span class="fc fi"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span data-i>Développement international</span></span></div>
       <h1 data-ih="hero.h">Un propriétaire veut vendre&nbsp;? <em>Recommandez-le, touchez 10&nbsp;%.</em></h1>
       <p class="lead" data-ih="hero.p">Vous me donnez un contact, vous recevez <b style="color:#fff">10&nbsp;% de mes honoraires nets</b> à la vente.</p>
