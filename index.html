@@ -676,7 +676,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .cscan{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;overflow:hidden;touch-action:none}
 .cscan[hidden]{display:none}
 .cscan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scfr{position:absolute;left:50%;top:44%;width:min(86vw,520px);aspect-ratio:1.586;transform:translate(-50%,-50%);border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.scfr{position:absolute;left:50%;top:44%;width:min(86vw,520px);aspect-ratio:1.586;transform:translate(-50%,-50%);border-radius:16px;border:1.5px solid #fff;box-sizing:border-box}
 .scfr i{position:absolute;width:34px;height:34px;border:4px solid #fff;transition:border-color .25s}
 .scfr .c1{left:-2px;top:-2px;border-right:0;border-bottom:0;border-top-left-radius:16px}.scfr .c2{right:-2px;top:-2px;border-left:0;border-bottom:0;border-top-right-radius:16px}
 .scfr .c3{left:-2px;bottom:-2px;border-right:0;border-top:0;border-bottom-left-radius:16px}.scfr .c4{right:-2px;bottom:-2px;border-left:0;border-top:0;border-bottom-right-radius:16px}
@@ -786,7 +786,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <div class="cscan" id="scan" hidden role="dialog" aria-modal="true" aria-label="Scanner la carte">
   <video id="scVid" playsinline muted autoplay></video>
   <div class="scblur" id="scBlur"></div>
-  <div class="scfr" id="scFr"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="scline"></span><svg class="scprog" viewBox="0 0 100 63" preserveAspectRatio="none"><rect x="1" y="1" width="98" height="61" rx="5" pathLength="100"/></svg></div>
+  <div class="scfr" id="scFr"></div>
   <div class="sctop"><button type="button" class="scx" id="scClose" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b id="scTitle">Recto</b><button type="button" class="scx sctorch" id="scTorch" aria-label="Flash" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></button></div>
   <div class="scbot"><p id="scHint" data-i>Placez la carte dans le cadre</p>
     <div class="scrow"><button type="button" class="sclib" id="scLib"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><span data-i>Importer</span></button>
