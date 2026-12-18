@@ -559,3 +559,27 @@ $$;
 revoke execute on function public.reseau_public() from public;
 grant execute on function public.reseau_public() to anon, authenticated;
 notify pgrst, 'reload schema';
+
+-- =====================================================================
+-- 17 · Nouveau conseiller : Mathias (voit uniquement SES apporteurs)
+-- =====================================================================
+alter table public.profiles drop constraint if exists profiles_conseiller_chk;
+alter table public.profiles add constraint profiles_conseiller_chk check (conseiller in ('axel','sandra','lorenzo','mathias'));
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare c text := lower(coalesce(new.raw_user_meta_data->>'conseiller',''));
+begin
+  if c not in ('axel','sandra','lorenzo','mathias') then c := 'axel'; end if;
+  insert into public.profiles (id, email, nom, tel, statut, pays, conseiller)
+  values (new.id, new.email,
+          new.raw_user_meta_data->>'nom', new.raw_user_meta_data->>'tel',
+          new.raw_user_meta_data->>'statut', nullif(new.raw_user_meta_data->>'pays',''), c);
+  begin
+    update public.profiles set secteur = nullif(new.raw_user_meta_data->>'secteur','') where id = new.id;
+  exception when undefined_column then null;
+  end;
+  return new;
+end $$;
+notify pgrst, 'reload schema';
+-- Puis, une fois que Mathias a créé son compte sur le site :
+--   update public.profiles set role = 'admin', conseiller = 'mathias' where lower(email) = lower('email.de.mathias@exemple.com');

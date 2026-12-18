@@ -1154,6 +1154,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 #splash .sp-logo{width:92px;height:92px;margin:0 auto 22px;border-radius:50%;background:#fff url(icons/logo.jpg?v=1) center/cover no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 18px 50px rgba(51,85,255,.55);opacity:0;transform:scale(.6);animation:spLogo .8s cubic-bezier(.34,1.56,.64,1) .05s forwards}
 @keyframes spLogo{to{opacity:1;transform:none}}
 #splash .sp-by{padding-left:.32em}#splash .sp-in{width:100%;margin:0 auto;transform:translateY(-4vh)}#splash .sp-bar{bottom:-56px}
+.ph.mt,.mtph{background:#fff url(icons/logo.jpg?v=1) center/cover no-repeat!important}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -1547,7 +1548,7 @@ window.CONFIG = {
         <div class="f"><label for="sNom"><span data-i>Nom et prénom</span></label><input id="sNom" required autocomplete="name"></div>
         <div class="f"><label for="sTel"><span data-i>Téléphone</span></label><input id="sTel" type="tel" required autocomplete="tel"></div>
       </div>
-      <div class="f"><label for="sCons"><span data-i>De la part de</span></label><select id="sCons" required><option value="axel" selected>Axel</option><option value="sandra">Sandra</option><option value="lorenzo">Lorenzo</option></select></div>
+      <div class="f"><label for="sCons"><span data-i>De la part de</span></label><select id="sCons" required><option value="axel" selected>Axel</option><option value="sandra">Sandra</option><option value="lorenzo">Lorenzo</option><option value="mathias">Mathias</option></select></div>
       <div class="g2">
         <div class="f"><label for="sStatut"><span data-i>Statut</span></label><select id="sStatut"><option value="Particulier" data-i>Particulier</option><option value="Indépendant / auto-entrepreneur" data-i>Indépendant / auto-entrepreneur</option><option value="Société" data-i>Société</option><option value="Professionnel (notaire, artisan, gestionnaire…)" data-i>Professionnel (notaire, artisan, gestionnaire…)</option></select></div>
         <div class="f"><label for="sPays"><span data-i>Pays de résidence</span></label><select id="sPays"><option value="FR" data-i>France</option><option value="CH" data-i>Suisse</option><option value="ES" data-i>Espagne</option></select></div>
@@ -1591,7 +1592,7 @@ window.CONFIG = {
 <main class="view app" id="v-crm"><div class="w">
   <div class="apphead">
     <span class="hav ph" role="img" aria-label="Axel Binder Dubois"></span><div style="flex:1 1 200px"><div class="eyebrow">CRM privé</div><h2>Tableau de bord</h2><p class="mut" style="margin:4px 0 0;color:#aab4d4">Tous vos apporteurs et toutes les ventes, visibles uniquement par vous.</p></div>
-    <select id="fCons" class="fcons" aria-label="Conseiller" hidden><option value="">Tous les conseillers</option><option value="axel">Axel</option><option value="sandra">Sandra</option><option value="lorenzo">Lorenzo</option></select>
+    <select id="fCons" class="fcons" aria-label="Conseiller" hidden><option value="">Tous les conseillers</option><option value="axel">Axel</option><option value="sandra">Sandra</option><option value="lorenzo">Lorenzo</option><option value="mathias">Mathias</option></select>
   </div>
   <div class="kpis" id="kKpis"></div>
   <div class="shell">
@@ -2092,7 +2093,7 @@ function demoApi(){
   const K="apporteur-demo-v1";
   const seed=()=>{ const now=Date.now(), day=864e5;
     return {as:"admin",settings:{mentions:"Carte professionnelle n° … – exemple"},
-      profiles:[{id:"admin",role:"admin",conseiller:"axel",nom:"Vous (conseiller)",email:"vous@exemple.com"},{id:"sandra",role:"admin",conseiller:"sandra",nom:"Sandra",email:"sandra@exemple.com"},{id:"lorenzo",role:"admin",conseiller:"lorenzo",nom:"Lorenzo",email:"lorenzo@exemple.com"},
+      profiles:[{id:"admin",role:"admin",conseiller:"axel",nom:"Vous (conseiller)",email:"vous@exemple.com"},{id:"sandra",role:"admin",conseiller:"sandra",nom:"Sandra",email:"sandra@exemple.com"},{id:"lorenzo",role:"admin",conseiller:"lorenzo",nom:"Lorenzo",email:"lorenzo@exemple.com"},{id:"mathias",role:"admin",conseiller:"mathias",nom:"Mathias",email:"mathias@exemple.com"},
         {id:"a1",role:"apporteur",nom:"Marie Laurent",tel:"+33 6 12 34 56 78",email:"marie@exemple.com",statut:"Particulier",pays:"FR",secteur:"Annecy, Haute-Savoie",created_at:new Date(now-40*day).toISOString()},
         {id:"a2",role:"apporteur",conseiller:"sandra",nom:"Luca Bernasconi",tel:"+41 79 123 45 67",email:"luca@exemple.ch",statut:"Indépendant / auto-entrepreneur",pays:"CH",secteur:"Lausanne, Vaud",created_at:new Date(now-20*day).toISOString()}],
       leads:[{id:"l1",apporteur_id:"a1",created_at:new Date(now-35*day).toISOString(),vendeur_nom:"M. et Mme Girard",vendeur_tel:"+33 6 98 76 54 32",pays:"FR",ville:"Annecy 74000",type_bien:"Maison / villa",prix_estime:620000,infos:"Mutation prévue au printemps."},
@@ -2150,10 +2151,10 @@ function demoApi(){
 let ME=null, LEADS=[], APPS=[];
 const one = s => Array.isArray(s) ? (s[0]||null) : (s||null);
 const isAdmin = () => ME?.role==="admin";
-const CONSN={axel:"Axel Binder Dubois",sandra:"Sandra",lorenzo:"Lorenzo"};
+const CONSN={axel:"Axel Binder Dubois",sandra:"Sandra",lorenzo:"Lorenzo",mathias:"Mathias"};
 const monCons = () => (ME&&ME.conseiller)||"axel";
 const isSuper = () => isAdmin() && monCons()==="axel";
-const phK = k => k==="lorenzo"?" lz":k==="sandra"?" sd":"";
+const phK = k => k==="lorenzo"?" lz":k==="sandra"?" sd":k==="mathias"?" mt":"";
 const myCons = () => ME&&!isAdmin()?monCons():(isAdmin()?monCons():"axel");
 const SECTIONS = ["calculateur","fonctionnement","faq","contact"];
 
@@ -2408,8 +2409,8 @@ function netBuild(){ const list=NX.list, box=$("gxSys"), W=innerWidth, H=innerHe
   if(!list){ box.innerHTML=`<div class="nxempty">${esc(tr("Le réseau s'ouvre très bientôt."))}</div>`; return; }
   const L=Math.max(110,Math.min(W-60,H-260)/2*(list.length>8?1.05:.85));
   const hub={x:0,y:0,z:0,vx:0,vy:0,vz:0,hub:1};
-  const subs=(NX.mode!=="admin"||isSuper())?["sandra","lorenzo"]:[];
-  const subN=subs.map((k,j)=>({sub:k,x:(j?-1:1)*L*.6,y:(j?.3:-.3)*L,z:(Math.random()-.5)*L*.4,vx:0,vy:0,vz:0}));
+  const subs=(NX.mode!=="admin"||isSuper())?["sandra","lorenzo","mathias"]:[];
+  const subN=subs.map((k,j)=>({sub:k,x:Math.cos(j/subs.length*6.283-.5)*L*.6,y:Math.sin(j/subs.length*6.283-.5)*L*.6,z:(Math.random()-.5)*L*.4,vx:0,vy:0,vz:0}));
   const nodes=[hub,...subN].concat(list.map((a,i)=>{ const ang=i/Math.max(1,list.length)*6.283+Math.random()*.4, r=50+Math.random()*40; return {a,x:Math.cos(ang)*r,y:Math.sin(ang)*r,z:(Math.random()-.5)*L*.9,vx:0,vy:0,vz:0}; }));
   const edges=subN.map((n,j)=>[0,j+1,2]), last={};
   nodes.forEach((n,i)=>{ if(!n.a) return; const j=subs.indexOf(n.a.conseiller); edges.push([j>=0?j+1:0,i,0]); });
@@ -2445,7 +2446,7 @@ function netFocus(i){ const nx=$("nx"); if(!nx) return; nx.classList.toggle("foc
   NX.nodes[i].el.classList.add("hl","on"); NX.edges.forEach(([a,b],k)=>{ if(a===i||b===i){ NX.lines[k].classList.add("hl"); NX.nodes[a].el.classList.add("hl"); NX.nodes[b].el.classList.add("hl"); } }); }
 function netSheet(i){ netFocus(i); const n=NX.nodes[i]; if(!n) return;
   if(n.sub){ const nb=NX.list?NX.list.filter(a=>a.conseiller===n.sub).length:0;
-    $("gxSheet").innerHTML=`<div class="gxsh"><span class="aav ph${phK(n.sub)}"></span><div style="min-width:0"><b>${esc(KNAME[n.sub])}</b>${KBIO[n.sub]?`<span class="kbio">${esc(tr(KBIO[n.sub]))}</span>`:""}<span>${esc(tr("Apporteur d'affaires"))} · ${nb} ${esc(tr(nb>1?"membres actifs":"membre actif"))}</span></div></div><div class="gxbt"><button type="button" class="pri" data-gxcarte="${n.sub}">${esc(tr("Voir sa carte"))}</button></div>`;
+    $("gxSheet").innerHTML=`<div class="gxsh"><span class="aav ph${phK(n.sub)}"></span><div style="min-width:0"><b>${esc(KNAME[n.sub])}</b>${KBIO[n.sub]?`<span class="kbio">${esc(tr(KBIO[n.sub]))}</span>`:""}<span>${esc(tr("Apporteur d'affaires"))} · ${nb} ${esc(tr(nb>1?"membres actifs":"membre actif"))}</span></div></div>${KDEF[n.sub]?`<div class="gxbt"><button type="button" class="pri" data-gxcarte="${n.sub}">${esc(tr("Voir sa carte"))}</button></div>`:""}`;
     $("gxSheet").classList.add("on"); return; }
   if(i===0&&NX.mode==="admin"&&!isSuper()){ $("gxSheet").innerHTML=`<div class="gxsh"><span class="aav ph${phK(monCons())}"></span><div style="min-width:0"><b>${esc(KNAME[monCons()]||"")}</b><span>${NX.list?NX.list.length:0} apporteurs</span></div></div>`; $("gxSheet").classList.add("on"); return; }
   if(i===0){ const ap=ME&&!isAdmin();
@@ -2714,8 +2715,8 @@ function consUI(){
   ["reg"].forEach(t=>{ const b=document.querySelector('#crmTabs [data-t="'+t+'"]'); if(b) b.hidden=!sup; });
   if(!sup&&["t-reg"].some(i=>$(i)&&!$(i).hidden)){ const b=document.querySelector('#crmTabs [data-t="pipe"]'); b&&b.click(); }
   $("fCons").hidden=!isSuper();
-  const hv=document.querySelector("#v-crm .hav"); if(hv){ hv.hidden=false; hv.classList.remove("lz","sd"); const kk=phK(myCons()).trim(); if(kk) hv.classList.add(kk); }
-  document.querySelectorAll("#eNotif .ph").forEach(e=>{ e.classList.remove("lz","sd"); const kk=phK(myCons()).trim(); if(kk) e.classList.add(kk); });
+  const hv=document.querySelector("#v-crm .hav"); if(hv){ hv.hidden=false; hv.classList.remove("lz","sd","mt"); const kk=phK(myCons()).trim(); if(kk) hv.classList.add(kk); }
+  document.querySelectorAll("#eNotif .ph").forEach(e=>{ e.classList.remove("lz","sd","mt"); const kk=phK(myCons()).trim(); if(kk) e.classList.add(kk); });
   const ey=document.querySelector("#v-crm .apphead .eyebrow"); if(ey) ey.textContent="CRM privé"+(sup?"":" · "+(CONSN[monCons()]||""));
   const c=ME&&!isAdmin()?monCons():"axel", n=(CONSN[c]||"").split(" ")[0];
   [["eChatB","Messages avec Axel",tr("Messages")+" · "+n],["eNotifB","Nouveau message d'Axel",tr("Nouveau message")+" · "+n]].forEach(([i,fr,t])=>{ const e=$(i); if(!e) return;
@@ -2728,7 +2729,7 @@ $("fCons").addEventListener("change",()=>loadCrm());
 
 /* ---- Cartes Sandra & Lorenzo (glisser à droite) ---- */
 const KBIO={axel:"BTS PI · 2 ans",sandra:"28 ans d'immobilier · Transaction & investissement",lorenzo:"BTS PI · 2 ans"};
-const KNAME={sandra:"Sandra Dubois",lorenzo:"Lorenzo Binder Dubois"};
+const KNAME={sandra:"Sandra Dubois",lorenzo:"Lorenzo Binder Dubois",mathias:"Mathias Dubois"};
 const KDEF={sandra:{tel:"+33 6 45 29 33 64",email:"investimmogroupe@gmail.com",instagram:"https://www.instagram.com/sandra.immopro",linkedin:"https://www.linkedin.com/in/sandraduboisimmo"},lorenzo:{tel:"+33 6 29 87 86 08",email:"lorenzo.immopro@gmail.com",instagram:"https://www.instagram.com/lbd.estate",linkedin:"https://www.linkedin.com/in/lorenzo-binder-dubois-b8a194366"}};
 const kInfo=k=>{ const c=((SETTINGS.cartes||{})[k])||{}; return {...KDEF[k],...Object.fromEntries(Object.entries(c).filter(([,v])=>v))}; };
 function drawCons(){
