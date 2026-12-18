@@ -1450,7 +1450,7 @@ window.CONFIG = {
 
 <!-- ===================== CONNEXION / INSCRIPTION ===================== -->
 <main class="view" id="v-carte"><div class="vcw">
-  <div class="vcswipe" id="vcHint"><span class="on" data-k="axel">Axel</span><span data-k="sandra">Sandra</span><span data-k="lorenzo">Lorenzo</span></div>
+  <div class="vcswipe" id="vcHint"><span class="on" data-k="axel">Axel</span><span data-k="sandra">Sandra</span><span data-k="lorenzo">Lorenzo</span><span data-k="mathias">Mathias</span></div>
   <div class="vctrack" id="vcTrack">
   <article class="vcard" data-k="axel">
     <div class="vcov" aria-hidden="true"><div class="vcimg"></div>
@@ -1504,8 +1504,9 @@ window.CONFIG = {
   </article>
   <article class="vcard vcapa" data-k="sandra" id="vcSandra"></article>
   <article class="vcard vcapa" data-k="lorenzo" id="vcLorenzo"></article>
+  <article class="vcard vcapa" data-k="mathias" id="vcMathias"></article>
   </div>
-  <div class="vcdots" id="vcDots"><i class="on"></i><i></i><i></i></div>
+  <div class="vcdots" id="vcDots"><i class="on"></i><i></i><i></i><i></i></div>
   <p class="vcfoot"><a href="#accueil"><span data-i>Programme apporteur d'affaires</span> →</a></p>
 </div>
 <div class="qrbig" id="qrBig" hidden><div class="qrbox"><span id="qrBigC"></span><b id="qrBigN">Axel Binder Dubois</b><small data-i>Touchez pour fermer</small></div></div>
@@ -1658,6 +1659,10 @@ window.CONFIG = {
           <div class="g2">
             <div class="f"><label for="kLt">Lorenzo · téléphone</label><input id="kLt" type="tel"></div>
             <div class="f"><label for="kLe">Lorenzo · e-mail</label><input id="kLe" type="email"></div>
+          </div>
+          <div class="g2">
+            <div class="f"><label for="kMt">Mathias · téléphone</label><input id="kMt" type="tel"></div>
+            <div class="f"><label for="kMe">Mathias · e-mail</label><input id="kMe" type="email"></div>
           </div>
           <button type="button" class="btn" id="kSave">Enregistrer les cartes</button>
         </div>
@@ -2496,7 +2501,7 @@ $("gxSys").addEventListener("wheel",e=>{ if(!$("nx")) return; e.preventDefault()
 
 $("gxClose").addEventListener("click",gxClose);
 $("gx").addEventListener("click",e=>{ if(NX.bgMoved){ NX.bgMoved=0; return; } const b=e.target.closest(".gxp"); if(b){ gxSheet(b.dataset.app); return; }
-  const gcar=e.target.closest("[data-gxcarte]"); if(gcar){ const j=["axel","sandra","lorenzo"].indexOf(gcar.dataset.gxcarte); gxClose(); location.hash="#carte"; setTimeout(()=>{ const t=$("vcTrack"); if(t&&t.children[j]){ t.scrollLeft=t.children[j].offsetLeft-t.children[0].offsetLeft; vcFit(); } scrollTo(0,0); },250); return; }
+  const gcar=e.target.closest("[data-gxcarte]"); if(gcar){ const j=["axel","sandra","lorenzo","mathias"].indexOf(gcar.dataset.gxcarte); gxClose(); location.hash="#carte"; setTimeout(()=>{ const t=$("vcTrack"); if(t&&t.children[j]){ t.scrollLeft=t.children[j].offsetLeft-t.children[0].offsetLeft; vcFit(); } scrollTo(0,0); },250); return; }
   const go=e.target.closest("[data-gxgo]"); if(go){ const k=go.dataset.gxgo; gxClose(); if(k==="msg"&&ME) chatOpen(ME.id); else { location.hash=k==="carte"?"#carte":"#connexion"; } return; }
   const gc=e.target.closest("[data-gxchat]"); if(gc){ chatOpen(gc.dataset.gxchat); return; } const see=e.target.closest("[data-see]"); if(see){ gxClose(); openApp(see.dataset.see); return; }
   if(e.target.closest(".nxn")) return;
@@ -2730,14 +2735,14 @@ $("fCons").addEventListener("change",()=>loadCrm());
 /* ---- Cartes Sandra & Lorenzo (glisser à droite) ---- */
 const KBIO={axel:"BTS PI · 2 ans",sandra:"28 ans d'immobilier · Transaction & investissement",lorenzo:"BTS PI · 2 ans"};
 const KNAME={sandra:"Sandra Dubois",lorenzo:"Lorenzo Binder Dubois",mathias:"Mathias Dubois"};
-const KDEF={sandra:{tel:"+33 6 45 29 33 64",email:"investimmogroupe@gmail.com",instagram:"https://www.instagram.com/sandra.immopro",linkedin:"https://www.linkedin.com/in/sandraduboisimmo"},lorenzo:{tel:"+33 6 29 87 86 08",email:"lorenzo.immopro@gmail.com",instagram:"https://www.instagram.com/lbd.estate",linkedin:"https://www.linkedin.com/in/lorenzo-binder-dubois-b8a194366"}};
+const KDEF={sandra:{tel:"+33 6 45 29 33 64",email:"investimmogroupe@gmail.com",instagram:"https://www.instagram.com/sandra.immopro",linkedin:"https://www.linkedin.com/in/sandraduboisimmo"},mathias:{email:"Rook.immo@gmail.com"},lorenzo:{tel:"+33 6 29 87 86 08",email:"lorenzo.immopro@gmail.com",instagram:"https://www.instagram.com/lbd.estate",linkedin:"https://www.linkedin.com/in/lorenzo-binder-dubois-b8a194366"}};
 const kInfo=k=>{ const c=((SETTINGS.cartes||{})[k])||{}; return {...KDEF[k],...Object.fromEntries(Object.entries(c).filter(([,v])=>v))}; };
 function drawCons(){
-  ["sandra","lorenzo"].forEach(k=>{ const el=$(k==="sandra"?"vcSandra":"vcLorenzo"); if(!el) return; const n=KNAME[k], i=kInfo(k), tel=(i.tel||"").replace(/[^+\d]/g,""), wa=(i.tel||"").replace(/\D/g,"");
+  ["sandra","lorenzo","mathias"].forEach(k=>{ const el=$({sandra:"vcSandra",lorenzo:"vcLorenzo",mathias:"vcMathias"}[k]); if(!el) return; const n=KNAME[k], i=kInfo(k), tel=(i.tel||"").replace(/[^+\d]/g,""), wa=(i.tel||"").replace(/\D/g,"");
     const row=(cls,ic,href,val,lbl,tgt)=>val?`<a class="${cls}" href="${esc(href)}"${tgt?' target="_blank" rel="noopener"':""}><i><svg class="i" viewBox="0 0 24 24">${ic}</svg></i><span><b dir="ltr">${esc(val)}</b><small>${esc(lbl)}</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>`:"";
     const keep=el.querySelector(".vcform")&&el.dataset.sig===JSON.stringify(i)+LANG; if(keep) return; el.dataset.sig=JSON.stringify(i)+LANG;
     el.innerHTML=`<div class="vcov" aria-hidden="true"><span class="vcby">APA · ${esc(tr("Apporteur d'affaires"))}</span></div>
-    <div class="vcav"><i class="vcring"></i>${k==="lorenzo"||k==="sandra"?`<div class="vcph ${k==="lorenzo"?"lzph":"sdph"}" role="img" aria-label="${esc(n)}"></div><span class="apabadge">APA</span>`:`<div class="apalogo" role="img" aria-label="APA"><b>APA</b></div>`}</div>
+    <div class="vcav"><i class="vcring"></i>${KDEF[k]?`<div class="vcph ${k==="lorenzo"?"lzph":k==="sandra"?"sdph":"mtph"}" role="img" aria-label="${esc(n)}"></div><span class="apabadge">APA</span>`:`<div class="apalogo" role="img" aria-label="APA"><b>APA</b></div>`}</div>
     <div class="vcbody"><h1>${esc(n)}</h1><p class="vcsub">${esc(tr("Apporteur d'affaires"))}</p>
       <span class="fc fi vcint"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>${esc(tr("Développement international"))}</span></span>
       <div class="vcact"><button type="button" class="btn white lg" data-ksave="${k}"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>${esc(tr("Enregistrer le contact"))}</span></button><button type="button" class="btn glass lg" data-kshare="${k}" aria-label="${esc(tr("Partager"))}"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>
@@ -2773,10 +2778,10 @@ function vcGo(k){ const t=$("vcTrack"); const c=t.children[k]; if(c) t.scrollTo(
     try{ await api.addContact({...o,email:o.email||null,poste:o.poste||null,pour:k}); f.outerHTML=`<div class="vcok"><div class="okc"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><h3>${esc(tr("Merci, c'est envoyé !"))}</h3></div>`; vcFit(); }
     catch(err){ b.disabled=false; toast(err.message); } });
 }
-$("kSave").addEventListener("click",async()=>{ const c={sandra:{tel:$("kSt").value.trim(),email:$("kSe").value.trim()},lorenzo:{tel:$("kLt").value.trim(),email:$("kLe").value.trim()}};
+$("kSave").addEventListener("click",async()=>{ const c={sandra:{tel:$("kSt").value.trim(),email:$("kSe").value.trim()},lorenzo:{tel:$("kLt").value.trim(),email:$("kLe").value.trim()},mathias:{tel:$("kMt").value.trim(),email:$("kMe").value.trim()}};
   try{ await api.saveSettings({cartes:c}); SETTINGS.cartes=c; drawCons(); toast("Cartes enregistrées"); }catch(err){ toast(/cartes|column|schema cache/i.test(err.message)?"Exécutez d'abord le SQL « 15 · cartes »":err.message); } });
-{ const _dc=drawCarte; drawCarte=function(){ _dc(); drawCons(); const c=new URLSearchParams(location.search).get("c"), j=["axel","sandra","lorenzo"].indexOf(c); if(j>0&&!drawCarte._d){ drawCarte._d=1; setTimeout(()=>{ const t=$("vcTrack"); t.scrollLeft=t.children[j].offsetLeft-t.children[0].offsetLeft; vcFit(); },60); } }; }
-{ const _lc=loadCrm; loadCrm=async function(){ await _lc(); const c=SETTINGS.cartes||{}; [["kSt","sandra","tel"],["kSe","sandra","email"],["kLt","lorenzo","tel"],["kLe","lorenzo","email"]].forEach(([i,k,f])=>{ if(document.activeElement!==$(i)) $(i).value=kInfo(k)[f]||""; }); }; }
+{ const _dc=drawCarte; drawCarte=function(){ _dc(); drawCons(); const c=new URLSearchParams(location.search).get("c"), j=["axel","sandra","lorenzo","mathias"].indexOf(c); if(j>0&&!drawCarte._d){ drawCarte._d=1; setTimeout(()=>{ const t=$("vcTrack"); t.scrollLeft=t.children[j].offsetLeft-t.children[0].offsetLeft; vcFit(); },60); } }; }
+{ const _lc=loadCrm; loadCrm=async function(){ await _lc(); const c=SETTINGS.cartes||{}; [["kSt","sandra","tel"],["kSe","sandra","email"],["kLt","lorenzo","tel"],["kLe","lorenzo","email"],["kMt","mathias","tel"],["kMe","mathias","email"]].forEach(([i,k,f])=>{ if(document.activeElement!==$(i)) $(i).value=kInfo(k)[f]||""; }); }; }
 
 /* ---- Mot de passe visible + correction d'e-mail ---- */
 document.querySelectorAll('input[type="password"]').forEach(i=>{ const w=document.createElement("span"); w.className="pwbox"; i.parentNode.insertBefore(w,i); w.appendChild(i);
