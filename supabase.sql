@@ -223,3 +223,17 @@ $$;
 revoke execute on function public.reseau() from public, anon;
 grant execute on function public.reseau() to authenticated;
 notify pgrst, 'reload schema';
+
+-- 9. Réseau visible depuis l'accueil (visiteurs non connectés) ---------
+-- Prénom seul, pays et mois d'arrivée. Pas de photo, pas de nom de famille.
+create or replace function public.reseau_public()
+returns table (prenom text, pays text, depuis timestamptz)
+language sql stable security definer set search_path = public as $$
+  select split_part(trim(coalesce(p.nom,'')), ' ', 1), p.pays, date_trunc('month', p.created_at)
+  from public.profiles p
+  where p.role = 'apporteur' and not coalesce(p.archive, false)
+  order by p.created_at;
+$$;
+revoke execute on function public.reseau_public() from public;
+grant execute on function public.reseau_public() to anon, authenticated;
+notify pgrst, 'reload schema';
