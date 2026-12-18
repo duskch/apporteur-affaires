@@ -1922,7 +1922,8 @@ $("cSave").addEventListener("click",()=>{ const s=SETTINGS, n=s.nom||"Axel Binde
   if(s.whatsapp&&s.whatsapp.replace(/\D/g,"")!==(s.tel||"").replace(/\D/g,"")) L.push("TEL;TYPE=CELL:"+s.whatsapp.replace(/[^+\d]/g,""));
   if(s.email) L.push("EMAIL;TYPE=INTERNET:"+s.email);
   L.push("URL:"+cardUrl()); if(safeUrl(s.instagram)) L.push("URL;TYPE=Instagram:"+s.instagram); if(safeUrl(s.linkedin)) L.push("URL;TYPE=LinkedIn:"+s.linkedin);
-  L.push("NOTE:"+e(tr("Développement international")));
+  /* Résumé affiché dans les notes du contact enregistré */
+  L.push("NOTE:"+e("Alternant BTS immobilier | 2e année\nDéveloppement international\n\nActif au sein d'un environnement immobilier expérimenté, j'évolue aux côtés d'une professionnelle forte de plus de 28 ans d'expérience en transaction, management d'agents commerciaux et marchand de biens, qui est également ma mère.\n\nApproche terrain et performance :\n• Prospection et détection d'opportunités immobilières\n• Analyse de biens et pré-qualification acquéreurs / investisseurs\n• Accompagnement d'agents commerciaux dans leur développement\n• Intervention sur des marchés internationaux\n\nModèle indépendant, axé sur la rentabilité, la liberté et l'efficacité commerciale, avec une large diffusion des biens et une vision business assumée."));
   const m=getComputedStyle(document.querySelector(".vcph")).backgroundImage.match(/base64,([^"')]+)/); if(m) L.push("PHOTO;ENCODING=b;TYPE=JPEG:"+m[1]);
   L.push("END:VCARD");
   const blob=new Blob([L.join("\r\n")+"\r\n"],{type:"text/vcard;charset=utf-8"}), a=document.createElement("a");
