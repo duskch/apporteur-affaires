@@ -1562,7 +1562,7 @@ $("cRange").addEventListener("input",()=>{ const el=$("cRange"); let v=+el.value
     else if(v<rPrev){ const s=[...pal].reverse().find(x=>x<rPrev&&x>=v); if(s!=null){ v=s; rHoldAt=s; } }
     if(rHoldAt==null){ const s=pal.find(x=>Math.abs(v-x)<=6); if(s!=null&&s!==rPrev) v=s; }
     if(v!==+el.value) el.value=v;
-    if(rHoldAt!=null){ rHoldEnd=now+420; try{ navigator.vibrate&&navigator.vibrate(10); }catch(e){} } }
+    if(rHoldAt!=null){ rHoldEnd=now+10; try{ navigator.vibrate&&navigator.vibrate(10); }catch(e){} } }
   rPrev=v; rPaint(); });
 /* Prix affiché avec séparateurs ' (ex. 25'000'000) */
 const fmtP=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"'");
