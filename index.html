@@ -1185,6 +1185,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .gxtree .trnone{font-size:11px;color:#6f7bb0;margin-top:12px}
 .gxtree .trlv2{margin-top:26px}
 @media(min-width:600px){.gxtree{padding-inline:40px}.gxtree .trc .ph{width:64px;height:64px}.gxtree .tra i{width:44px;height:44px}}
+.vcapa .vcsub{white-space:pre-line}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -2777,7 +2778,7 @@ $("fCons").addEventListener("change",()=>loadCrm());
 
 /* ---- Cartes Sandra & Lorenzo (glisser à droite) ---- */
 const KBIO={axel:"BTS PI · 2 ans",sandra:"28 ans d'immobilier · Transaction & investissement",lorenzo:"BTS PI · 2 ans"};
-const KSUB={sandra:"Transaction et investissement depuis plus de 28 ans",mathias:"Transaction immobilière · Marketing & IA",lorenzo:"Transaction immobilière · Investissement"};
+const KSUB={sandra:"Transaction et investissement depuis plus de 28 ans\nManageuse de marchands de biens",mathias:"Transaction immobilière · Marketing & IA",lorenzo:"Transaction immobilière · Investissement"};
 const KNAME={sandra:"Sandra Dubois",lorenzo:"Lorenzo Binder Dubois",mathias:"Mathias Binder Dubois"};
 const KDEF={sandra:{tel:"+33 6 45 29 33 64",email:"investimmogroupe@gmail.com",instagram:"https://www.instagram.com/sandra.immopro",linkedin:"https://www.linkedin.com/in/sandraduboisimmo"},mathias:{tel:"+33 6 09 95 73 23",email:"rook.immo@gmail.com",instagram:"https://www.instagram.com/rook.immo",linkedin:"https://www.linkedin.com/in/mathias-binder-dubois-26615b349"},lorenzo:{tel:"+33 6 29 87 86 08",email:"lorenzo.immopro@gmail.com",instagram:"https://www.instagram.com/lbd.estate",linkedin:"https://www.linkedin.com/in/lorenzo-binder-dubois-b8a194366"}};
 const kInfo=k=>{ const c=((SETTINGS.cartes||{})[k])||{}; return {...KDEF[k],...Object.fromEntries(Object.entries(c).filter(([,v])=>v))}; };
@@ -2827,7 +2828,7 @@ function vcGo(k){ const t=$("vcTrack"); if(t.children[k]) t.scrollTo({left:vcPos
   $("vcHint").addEventListener("click",e=>{ const s=e.target.closest("span[data-k]"); if(s) vcGo([...s.parentNode.children].indexOf(s)); });
   $("vcDots").addEventListener("click",e=>{ const d=e.target.closest("i"); if(d) vcGo([...d.parentNode.children].indexOf(d)); });
   t.addEventListener("click",e=>{ const sv=e.target.closest("[data-ksave]"), sh=e.target.closest("[data-kshare]"), w=e.target.closest("[data-kwa]");
-    if(sv){ const k=sv.dataset.ksave, i=kInfo(k), n=KNAME[k], [f,...l]=n.split(" "); const L=["BEGIN:VCARD","VERSION:3.0","N:"+l.join(" ")+";"+f+";;;","FN:"+n,"TITLE:"+tr(KSUB[k]||"Apporteur d'affaires")];
+    if(sv){ const k=sv.dataset.ksave, i=kInfo(k), n=KNAME[k], [f,...l]=n.split(" "); const L=["BEGIN:VCARD","VERSION:3.0","N:"+l.join(" ")+";"+f+";;;","FN:"+n,"TITLE:"+tr(KSUB[k]||"Apporteur d'affaires").replace(/\n/g," · ").replace(/([,;])/g,"\\$1")];
       if(i.tel) L.push("TEL;TYPE=CELL,VOICE:"+i.tel.replace(/[^+\d]/g,"")); if(i.email) L.push("EMAIL;TYPE=INTERNET:"+i.email); if(safeUrl(i.instagram)) L.push("URL;TYPE=Instagram:"+i.instagram); if(safeUrl(i.linkedin)) L.push("URL;TYPE=LinkedIn:"+i.linkedin); if(k==="sandra") L.push("NOTE:"+"Immobilier depuis plus de 28 ans, avec une approche fondée sur l'écoute, le professionnalisme, la transparence et la qualité des relations. Équipes en France, Suisse et Espagne.\n\nAccompagne les propriétaires qui vendent maison, appartement, terrain ou bien d'investissement.\n\nMarchande de biens depuis 10 ans, manager de marchands de biens depuis 2024.\n\nDéveloppe l'équipe UNITEAM et recrute des conseillers immobiliers autonomes et impliqués, sans promesse de réussite facile.\n\nRecherche aussi des partenariats (courtiers, notaires, gestionnaires de patrimoine, experts-comptables, artisans, architectes, investisseurs) pour des complémentarités durables.\n\nContact direct".replace(/\\/g,"\\\\").replace(/([,;])/g,"\\$1").replace(/\n/g,"\\n")); L.push("URL:"+cardUrl().replace("#carte","?c="+k+"#carte"),"END:VCARD");
       const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/vcard"})); a.download=n.replace(/\s+/g,"-")+".vcf"; document.body.appendChild(a); a.click(); a.remove(); }
     if(sh){ const k=sh.dataset.kshare, d={title:KNAME[k],text:KNAME[k]+" · "+tr("Apporteur d'affaires"),url:cardUrl().replace("#carte","?c="+k+"#carte")};
