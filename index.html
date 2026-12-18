@@ -707,9 +707,19 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .abtn{all:unset;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:13px;font-weight:700;color:#c3d0ff;cursor:pointer;white-space:nowrap}
 .abtn:hover{background:rgba(255,255,255,.13)}.abtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .abtn .cnt{margin:0;background:#ff6b8b;color:#fff;padding:1px 7px;border-radius:99px;font-size:11px}
+.vipc{display:inline-grid;vertical-align:-3px;margin-inline-end:7px;color:#f5b748}.vipc svg{width:18px;height:18px;filter:drop-shadow(0 0 6px rgba(245,183,72,.6))}
+.agn.vip{background:linear-gradient(135deg,#f5b748,#e08a1e);color:#1a1205}
+.vipsub{margin:-6px 0 12px;font-size:12.5px;color:#8f9bc4}
+.agav{position:relative;display:block}
+.agav em{position:absolute;right:-4px;bottom:-2px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:99px;display:grid;place-items:center;font:800 11px Inter;font-style:normal;background:#2a3560;color:#fff;box-shadow:0 0 0 2px #0f1830}
+.agav em svg{width:12px;height:12px}
+.agi.r1 .aav{box-shadow:0 0 0 2px #f5b748,0 0 0 4px #0f1830,0 0 18px 4px rgba(245,183,72,.45)}.agi.r1 em{background:linear-gradient(135deg,#ffd572,#e08a1e);color:#2a1a00}
+.agi.r2 .aav{box-shadow:0 0 0 2px #cfd8ea,0 0 0 4px #0f1830}.agi.r2 em{background:#cfd8ea;color:#1a2238}
+.agi.r3 .aav{box-shadow:0 0 0 2px #d08a52,0 0 0 4px #0f1830}.agi.r3 em{background:#d08a52;color:#1f1206}
+.agsc{display:block!important;font-size:10.5px!important;line-height:1.35;color:#7f8bb4!important;white-space:nowrap}
 .agrid{display:flex;gap:14px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}.agrid::-webkit-scrollbar{display:none}
 .agrid.open{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));overflow:visible}
-.agi{all:unset;box-sizing:border-box;flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;cursor:pointer}
+.agi{all:unset;box-sizing:border-box;flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;cursor:pointer}
 .agrid.open .agi{width:auto;padding:12px 8px;border-radius:16px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .agi .aav{width:56px;height:56px;font-size:18px;box-shadow:0 0 0 2px rgba(126,160,255,.5),0 0 0 4px rgba(11,18,32,1)}
 .agi b{font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1809,10 +1819,13 @@ const TRASH='<svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 
 const RESTORE='<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>';
 const avApp=(a,c="aav")=>a.photo?`<span class="${c}" style="background:url(${a.photo}) center/cover"></span>`:`<span class="${c}" style="background:${hue(a.nom||a.email)}">${esc(initials(a.nom||a.email))}</span>`;
 let A_ARCH=false, A_ALL=false;
+const CROWN=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z"/></svg>`;
 function drawApps(){
   const act=APPS.filter(a=>!a.archive), arc=APPS.filter(a=>a.archive);
-  $("aGal").innerHTML=`<div class="aghead"><div><b>Mes apporteurs</b><span class="agn">${act.length}</span></div>${act.length?`<button type="button" class="abtn" id="aAll">${A_ALL?"Réduire":"Voir tout"}</button>`:""}</div>
-    <div class="agrid${A_ALL?" open":""}">${act.map(a=>`<button type="button" class="agi" data-app="${esc(a.id)}">${avApp(a)}<b>${esc((a.nom||a.email||"").split(" ")[0])}</b>${A_ALL?`<span class="agfull">${esc(a.nom||"")}</span>`:""}<small>${a.pays?flag(a.pays):""}${A_ALL?esc(PAYS[a.pays]?.nom||""):""}</small>${A_ALL&&a.secteur?`<small class="agsec">${esc(a.secteur)}</small>`:""}</button>`).join("")||`<p class="mut sm" style="margin:6px 0">Aucun apporteur actif.</p>`}</div>`;
+  const rk=act.map(a=>{ const st=gxStats(a); return {a,st,sc:st.sig*10+st.n}; }).sort((x,y)=>y.sc-x.sc), vip=rk.filter(x=>x.sc>0), show=A_ALL?rk:vip.slice(0,6);
+  $("aGal").innerHTML=`<div class="aghead"><div><b><span class="vipc">${CROWN}</span>Apporteurs VIP</b><span class="agn vip">${vip.length}</span></div>${act.length?`<button type="button" class="abtn" id="aAll">${A_ALL?"Réduire":"Voir tout"}</button>`:""}</div>
+    <p class="vipsub">${A_ALL?"Classement de tous vos apporteurs actifs":"Les plus actifs : recommandations et ventes signées"}</p>
+    <div class="agrid${A_ALL?" open":""}">${show.map(({a,st,sc},k)=>`<button type="button" class="agi${sc>0&&k<3?" r"+(k+1):""}" data-app="${esc(a.id)}"><span class="agav">${avApp(a)}${sc>0?`<em>${k===0?CROWN:k+1}</em>`:""}</span><b>${esc((a.nom||a.email||"").split(" ")[0])}</b>${A_ALL?`<span class="agfull">${esc(a.nom||"")}</span>`:""}<small>${a.pays?flag(a.pays):""}${A_ALL?esc(PAYS[a.pays]?.nom||""):""}</small><small class="agsc">${st.n} reco${st.n>1?"s":""}${A_ALL?" · ":"<br>"}${st.sig} signée${st.sig>1?"s":""}</small>${A_ALL&&a.secteur?`<small class="agsec">${esc(a.secteur)}</small>`:""}</button>`).join("")||`<p class="mut sm" style="margin:6px 0">${act.length?"Vos apporteurs qui recommandent le plus apparaîtront ici dès leur première recommandation.":"Aucun apporteur actif."}</p>`}</div>`;
   $("aArchBtn").innerHTML=A_ARCH?"← Retour":`${TRASH}Archives${arc.length?` <span class="cnt">${arc.length}</span>`:""}`;
   $("aTitle").textContent=A_ARCH?"Apporteurs archivés":"Suivi des apporteurs";
   const list=A_ARCH?arc:act;
