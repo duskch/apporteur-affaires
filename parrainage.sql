@@ -1,6 +1,7 @@
 -- =====================================================================
 -- 20 · Parrainage : un apporteur invite d'autres apporteurs avec son lien
---      et touche 25 % de ce qu'ils gagnent (versé en plus par le conseiller).
+--      et touche un bonus de 20 % de leurs 10 % (soit 2 % des honoraires nets),
+--      versé en plus par le conseiller : le filleul garde ses 10 %.
 --      À coller dans Supabase > SQL Editor > New query, puis "Run".
 -- =====================================================================
 alter table public.profiles add column if not exists parrain uuid references public.profiles(id) on delete set null;
