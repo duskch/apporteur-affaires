@@ -1337,6 +1337,23 @@ body.carte .bot{display:none}
   #v-carte .vcact{grid-template-columns:1fr 46px;gap:8px}#v-carte .vcact .btn{padding:11px 8px;font-size:14px;gap:6px}#v-carte .vcact .btn svg{width:17px;height:17px}
   #v-carte .vclist>*{padding:9px 10px;gap:10px}#v-carte .vclist i{width:36px;height:36px;border-radius:11px}#v-carte .vclist span{min-width:0}#v-carte .vclist b{font-size:14px;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
 }
+/* Sélecteur de compte (Axel uniquement) */
+.csw{position:relative;margin-inline-start:auto;align-self:center;z-index:30}
+.cswb{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:99px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .2s}
+.cswb:hover{background:rgba(255,255,255,.13)}
+.csw .ph,.cswall{width:36px;height:36px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.cswall{display:grid;place-items:center;background:linear-gradient(135deg,#3355ff,#12805a)}.cswall svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
+.cswt{display:flex;flex-direction:column;line-height:1.15}.cswt small{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8ea2e0}.cswt b{font-size:14.5px}
+.cswc{width:16px;height:16px;fill:none;stroke:#aab4d4;stroke-width:2.2;stroke-linecap:round;transition:transform .2s}.csw.open .cswc{transform:rotate(180deg)}
+.cswm{position:absolute;top:calc(100% + 8px);inset-inline-end:0;width:270px;padding:8px;border-radius:18px;background:#121a3a;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .2s,visibility .2s}
+#v-crm .apphead:has(.csw.open){overflow:visible;z-index:40}
+.csw.open .cswm{opacity:1;visibility:visible;transform:none}
+.cswm p{margin:4px 8px 6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8ea2e0}
+.cswm button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:11px;padding:8px;border-radius:12px;transition:background .15s}
+.cswm button:hover{background:rgba(255,255,255,.07)}.cswm button.on{background:rgba(126,160,255,.16)}
+.cswm button>span:not(.ph):not(.cswall){flex:1;display:flex;flex-direction:column}.cswm b{font-size:14px}.cswm small{font-size:12px;color:#9aa5c7}
+.cswm .ok{width:18px;height:18px;fill:none;stroke:#5ff0b0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:820px){.csw{margin-inline-start:0;width:100%}.cswb{width:100%;box-sizing:border-box}.cswm{inset-inline:0;width:auto}}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -1776,6 +1793,7 @@ window.CONFIG = {
 <main class="view app" id="v-crm"><div class="w">
   <div class="apphead">
     <span class="hav ph" role="img" aria-label="Axel Binder Dubois"></span><div style="flex:1 1 200px"><div class="eyebrow">CRM privé</div><h2>Tableau de bord</h2><p class="mut" style="margin:4px 0 0;color:#aab4d4">Tous vos apporteurs et toutes les ventes, visibles uniquement par vous.</p></div>
+    <div class="csw" id="cSw" hidden><button type="button" class="cswb" id="cSwB" aria-haspopup="true" aria-expanded="false"></button><div class="cswm" id="cSwM" role="menu"></div></div>
     <select id="fCons" class="fcons" aria-label="Conseiller" hidden><option value="">Tous les conseillers</option><option value="axel">Axel</option><option value="sandra">Sandra</option><option value="lorenzo">Lorenzo</option><option value="mathias">Mathias</option></select>
   </div>
   <div class="kpis" id="kKpis"></div>
@@ -2567,7 +2585,7 @@ function drawApps(){
 }
 const sqlHint=err=>/admin_archive|admin_delete|function|schema cache/i.test(err.message)?"Exécutez d'abord le SQL « apporteurs » dans Supabase.":err.message;
 $("aArchBtn").addEventListener("click",()=>{ A_ARCH=!A_ARCH; drawApps(); });
-$("aCons").addEventListener("click",e=>{ const b=e.target.closest("[data-fc]"); if(!b) return; $("fCons").value=b.dataset.fc; loadCrm(); });
+$("aCons").addEventListener("click",e=>{ const b=e.target.closest("[data-fc]"); if(!b) return; $("fCons").value=b.dataset.fc; try{ localStorage.setItem("crmAs",b.dataset.fc); }catch(_){} consUI(); loadCrm(); if(typeof loadContacts==="function") loadContacts(); });
 $("aGal").addEventListener("click",e=>{ if(e.target.closest("#aAll")){ A_ALL=!A_ALL; drawApps(); return; } const g=e.target.closest(".agi"); if(g) openApp(g.dataset.app); });
 $("aRows").addEventListener("click",async e=>{
   const ar=e.target.closest("[data-arch]"), rs=e.target.closest("[data-restore]"), kl=e.target.closest("[data-kill]");
@@ -2941,16 +2959,30 @@ function consUI(){
   const sup=!ME||!isAdmin()||isSuper();
   ["reg"].forEach(t=>{ const b=document.querySelector('#crmTabs [data-t="'+t+'"]'); if(b) b.hidden=!sup; });
   if(!sup&&["t-reg"].some(i=>$(i)&&!$(i).hidden)){ const b=document.querySelector('#crmTabs [data-t="pipe"]'); b&&b.click(); }
-  $("fCons").hidden=!isSuper();
-  const hv=document.querySelector("#v-crm .hav"); if(hv){ hv.hidden=false; hv.classList.remove("lz","sd","mt"); const kk=phK(myCons()).trim(); if(kk) hv.classList.add(kk); }
+  $("fCons").hidden=true; const as=isSuper()?$("fCons").value:"";
+  const hv=document.querySelector("#v-crm .hav"); if(hv){ hv.hidden=false; hv.classList.remove("lz","sd","mt"); const kk=phK(as||myCons()).trim(); if(kk) hv.classList.add(kk); }
+  { const h2=document.querySelector("#v-crm .apphead h2"), sb=document.querySelector("#v-crm .apphead p.mut");
+    if(h2) h2.textContent=as&&as!=="axel"?"CRM de "+CONSN[as]:"Tableau de bord";
+    if(sb) sb.textContent=!isSuper()?"Vos apporteurs et leurs ventes, visibles uniquement par vous.":as?(as==="axel"?"Vos apporteurs directs et leurs ventes.":"Vous voyez exactement ce que voit "+CONSN[as]+"."):"Tous vos apporteurs et toutes les ventes, visibles uniquement par vous."; }
+  drawSwitch();
   document.querySelectorAll("#eNotif .ph").forEach(e=>{ e.classList.remove("lz","sd","mt"); const kk=phK(myCons()).trim(); if(kk) e.classList.add(kk); });
-  const ey=document.querySelector("#v-crm .apphead .eyebrow"); if(ey) ey.textContent="CRM privé"+(sup?"":" · "+(CONSN[monCons()]||""));
+  const ey=document.querySelector("#v-crm .apphead .eyebrow"); if(ey) ey.textContent="CRM privé"+(sup?(as?" · "+(as==="axel"?"Axel":CONSN[as]):" · Vue globale"):" · "+(CONSN[monCons()]||""));
   const c=ME&&!isAdmin()?monCons():"axel", n=(CONSN[c]||"").split(" ")[0];
   [["eChatB","Messages avec Axel",tr("Messages")+" · "+n],["eNotifB","Nouveau message d'Axel",tr("Nouveau message")+" · "+n]].forEach(([i,fr,t])=>{ const e=$(i); if(!e) return;
     if(c==="axel"){ if(!e.hasAttribute("data-i")){ e.setAttribute("data-i",""); e.dataset.fr=fr; e.textContent=tr(fr); } }
     else { e.removeAttribute("data-i"); e.textContent=t; } });
 }
 $("fCons").addEventListener("change",()=>loadCrm());
+const CSW=[["","Vue globale","Tous les conseillers"],["axel","Axel","Mon compte"],["sandra","Sandra","Sandra Dubois"],["lorenzo","Lorenzo","Lorenzo Binder Dubois"],["mathias","Mathias","Mathias Binder Dubois"]];
+const cswAv=k=>k?`<span class="ph${phK(k)}"></span>`:`<span class="cswall"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20a6 6 0 0 1 12 0M14.5 20a4.6 4.6 0 0 1 7-4"/></svg></span>`;
+function drawSwitch(){ const w=$("cSw"); if(!w) return; if(!isSuper()){ w.hidden=true; return; } w.hidden=false; const cur=$("fCons").value, it=CSW.find(x=>x[0]===cur)||CSW[0];
+  $("cSwB").innerHTML=`${cswAv(it[0])}<span class="cswt"><small>Compte affiché</small><b>${esc(it[1])}</b></span><svg class="cswc" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>`;
+  $("cSwM").innerHTML=`<p>Changer de compte</p>`+CSW.map(([k,n,d])=>`<button type="button" role="menuitem" data-as="${k}" class="${k===cur?"on":""}">${cswAv(k)}<span><b>${esc(n)}</b><small>${esc(d)}</small></span>${k===cur?'<svg class="ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>':""}</button>`).join(""); }
+$("cSwB").addEventListener("click",e=>{ e.stopPropagation(); const o=!$("cSw").classList.contains("open"); $("cSw").classList.toggle("open",o); $("cSwB").setAttribute("aria-expanded",o); });
+$("cSwM").addEventListener("click",e=>{ const b=e.target.closest("[data-as]"); if(!b) return; $("cSw").classList.remove("open"); if($("fCons").value===b.dataset.as) return;
+  $("fCons").value=b.dataset.as; try{ localStorage.setItem("crmAs",b.dataset.as); }catch(_){} consUI(); loadCrm(); if(typeof loadContacts==="function") loadContacts(); toast(b.dataset.as?"Compte de "+(b.dataset.as==="axel"?"Axel":CONSN[b.dataset.as])+" affiché":"Vue globale"); });
+document.addEventListener("click",e=>{ if(!e.target.closest("#cSw")) $("cSw").classList.remove("open"); });
+try{ const v=localStorage.getItem("crmAs"); if(v!=null&&CSW.some(x=>x[0]===v)) $("fCons").value=v; }catch(_){}
 { const de=new URLSearchParams(location.search).get("de"); if(de&&CONSN[de.toLowerCase()]) $("sCons").value=de.toLowerCase(); }
 { const _al=applyLang; applyLang=function(){ _al(); try{ consUI(); }catch(e){} }; }
 
@@ -3319,7 +3351,7 @@ function vcfFor(c){ const e=v=>String(v||"").replace(/([,;\\])/g,"\\$1").replace
 /* CRM : onglet Contacts */
 let CONTACTS=[], CUR_CT=null;
 async function loadContacts(){
-  try{ CONTACTS=await api.contacts(); }catch(err){ CONTACTS=[]; $("ctList").innerHTML=""; $("ctEmpty").hidden=false; $("ctEmpty").textContent=/contacts/.test(err.message||"")?"La table « contacts » n'existe pas encore dans Supabase : lancez le SQL fourni pour activer cet onglet.":"Chargement impossible : "+(err.message||""); $("cntCt").textContent="0"; return; }
+  try{ CONTACTS=await api.contacts(); const fc=isSuper()?$("fCons").value:""; if(fc) CONTACTS=CONTACTS.filter(c=>(c.pour||"axel")===fc); }catch(err){ CONTACTS=[]; $("ctList").innerHTML=""; $("ctEmpty").hidden=false; $("ctEmpty").textContent=/contacts/.test(err.message||"")?"La table « contacts » n'existe pas encore dans Supabase : lancez le SQL fourni pour activer cet onglet.":"Chargement impossible : "+(err.message||""); $("cntCt").textContent="0"; return; }
   const nv=CONTACTS.filter(c=>!c.lu).length; $("cntCt").textContent=nv?nv+" nouv.":CONTACTS.length;
   $("ctEmpty").hidden=CONTACTS.length>0; $("ctEmpty").textContent="Aucun contact pour l'instant. Partagez votre carte : les coordonnées laissées depuis « Ma carte » arrivent ici.";
   $("ctList").innerHTML=CONTACTS.map(c=>`<button type="button" class="ctit${c.lu?"":" nv"}" data-id="${esc(c.id)}">${c.photo?`<span class="ctav" style="background:url(${c.photo}) center/cover"></span>`:c.recto?`<img src="${c.recto}" alt="">`:`<span class="ctav" style="background:${hue(c.nom)}">${esc(initials(c.nom))}</span>`}<span class="ctt"><b>${esc(c.nom)}</b><small>${esc([c.poste,c.societe].filter(Boolean).join(" · ")||c.email||c.tel||"")}</small><small class="mut">${esc(date(c.created_at))}</small></span>${c.lu?"":`<em>Nouveau</em>`}</button>`).join("");
