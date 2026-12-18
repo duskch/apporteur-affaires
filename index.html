@@ -1395,6 +1395,8 @@ html.bslock,html.bslock body{overflow:hidden}
  .bshd{padding:16px 16px 8px}.bshd h2{font-size:19px}.bsf{padding:4px 16px 12px}.bsgrid{padding:2px 16px 16px;grid-template-columns:1fr;gap:12px}
  .bcard{flex-direction:row}.bimg{aspect-ratio:auto;width:42%;flex:none;min-height:132px}.bbody{padding:11px 12px;gap:4px}.bprix{font-size:18px}.btit{font-size:13px}.bmeta i{font-size:11px;padding:2px 6px}.bimg em{font-size:10px;top:7px;inset-inline-start:7px}.bimg strong{font-size:10px;padding:4px}
  .bsft{padding:12px 16px calc(12px + env(safe-area-inset-bottom));font-size:13px}#bSheet .bswa{padding:10px 14px;flex:none}#bsFt{min-width:0}}
+.fwa{display:flex;align-items:center;gap:8px;width:max-content;margin-top:10px;padding:8px 14px 8px 10px;border-radius:99px;background:rgba(37,211,102,.14);box-shadow:inset 0 0 0 1px rgba(37,211,102,.4);color:#c9f7da!important;text-decoration:none;font-size:14px}
+.fwa .i{width:18px;height:18px;color:#25d366}.fwa b{color:#fff}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -2163,7 +2165,7 @@ function resRows(r,o,p){
 }
 
 /* ================= Calculateur public ================= */
-let SETTINGS = {nom:"Axel Binder Dubois",tel:"+33 6 10 50 12 85",email:"axel.immopro@gmail.com",whatsapp:"+33 6 24 82 41 99",instagram:"https://www.instagram.com/axel.realty41",linkedin:"https://www.linkedin.com/in/axel-binder-dubois-04573536a",titre:"Études supérieures en immobilier · Marchand de biens · Transaction",zone:"Drôme · Développement international",mentions:"",split_defaut:70};
+let SETTINGS = {nom:"Axel Binder Dubois",tel:"+33 6 10 50 12 85",email:"axel.immopro@gmail.com",whatsapp:"+33 7 53 00 37 25",instagram:"https://www.instagram.com/axel.realty41",linkedin:"https://www.linkedin.com/in/axel-binder-dubois-04573536a",titre:"Études supérieures en immobilier · Marchand de biens · Transaction",zone:"Drôme · Développement international",mentions:"",split_defaut:70};
 const DEF_SETTINGS = {...SETTINGS};
 const cs = {pays:"FR",scen:"A"};
 function drawSegs(){
@@ -2455,9 +2457,10 @@ $("navLogout").addEventListener("click",async e=>{ e.preventDefault(); await api
 const SOC = {ig:'<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',li:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',wa:'<path d="M3 21l1.7-4.3A9 9 0 1 1 7.6 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>'};
 function applySettings(){
   for(const k in DEF_SETTINGS) if(SETTINGS[k]==null || SETTINGS[k]==="") SETTINGS[k]=DEF_SETTINGS[k];
+  if(/624824199$/.test((SETTINGS.whatsapp||"").replace(/\D/g,""))) SETTINGS.whatsapp=DEF_SETTINGS.whatsapp;
   const s=SETTINGS, n=s.nom||"Axel Binder Dubois";
   $("fName").textContent=n; 
-  $("fContact").textContent=[s.tel,s.email].filter(Boolean).join(" · ");
+  { const w=(s.whatsapp||"").replace(/\D/g,""); $("fContact").innerHTML=[s.tel,s.email].filter(Boolean).map(esc).join(" · ")+(w?`<a class="fwa" href="https://wa.me/${w}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24">${SOC.wa}</svg><span>WhatsApp <b dir="ltr">${esc(s.whatsapp)}</b></span></a>`:""); }
   $("fMent").textContent=s.mentions||""; { const t=tr(s.titre||""), k=t.indexOf(" · "); $("fRole").innerHTML=k>0?esc(t.slice(0,k))+"<br>"+esc(t.slice(k+3)):esc(t); }
   const tel=(s.tel||"").replace(/[^+\d]/g,""), wa=(s.whatsapp||s.tel||"").replace(/\D/g,"");
   const waUrl=wa?"https://wa.me/"+wa:"";
