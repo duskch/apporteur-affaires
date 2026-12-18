@@ -854,6 +854,10 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .ubadge{top:-2px;right:-2px;z-index:2}.arow .ubadge{top:8px;left:46px;right:auto}
 .chat{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% 0%,#152259 0%,#0a0f2a 50%,#060914 100%);color:#fff;animation:gxFade .3s ease}
 .chat[hidden]{display:none}
+.chat.ig{animation:none;transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.85,.25,1);box-shadow:-24px 0 48px rgba(0,0,0,.45);will-change:transform}
+.chat.ig.in{transform:none}.chat.ig.drag,.chgal.drag{transition:none}
+.chdim{position:fixed;inset:0;z-index:9499;background:#05070d;opacity:0;pointer-events:none;transition:opacity .38s ease}.chdim.on{opacity:.62;pointer-events:auto}.chdim.drag{transition:none}
+@media (prefers-reduced-motion:reduce){.chat.ig,.chdim{transition:none}}
 .chhead{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 14px 12px;background:rgba(10,15,40,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
 .chx{all:unset;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.08)}.chx svg{width:22px;height:22px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .chav{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:800 14px Inter;background-size:cover;background-position:center;box-shadow:0 0 0 2px rgba(126,160,255,.5)}
@@ -1086,6 +1090,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   <div class="gxsheet" id="gxSheet"></div>
   <div class="nxhint" id="nxHint" data-i>Glissez dans tous les sens pour tourner · pincez pour zoomer</div>
 </div>
+<div class="chdim" id="chDim"></div>
 <div class="chat ig" id="chat" hidden role="dialog" aria-modal="true" aria-label="Messagerie">
   <div class="chhead"><button type="button" class="chx" id="chClose" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span class="chav" id="chAv"></span><div class="chwho"><b id="chName"></b><small><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="chSub"></span></small></div>
     <a class="chhb" id="chCall" href="#" aria-label="Appeler"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
@@ -2290,9 +2295,9 @@ function chatOpen(id){ const adm=isAdmin(); CH.app=id; CH.doc=null;
     $("chChips").innerHTML=`<button type="button" class="gal" data-gal="1">📁 ${esc(tr("Dossiers"))}</button>`+DOCS.map(d=>`<button type="button" data-doc="${esc(d)}">📎 ${esc(tr(d))}</button>`).join(""); }
   { const tel=adm?((APPS.find(x=>x.id===id)||{}).tel||""):(SETTINGS.tel||"+33 6 10 50 12 85"); $("chCall").hidden=!tel; $("chCall").href="tel:"+tel.replace(/[^+\d]/g,""); }
   $("chGal").hidden=true; $("chGal").classList.remove("in"); CH.fold=null; $("chView").hidden=true;
-  $("chat").hidden=false; document.documentElement.style.overflow="hidden"; $("chList").innerHTML=""; chatLoad(true);
+  $("chat").hidden=false; void $("chat").offsetWidth; $("chat").classList.add("in"); $("chDim").classList.add("on"); document.documentElement.style.overflow="hidden"; $("chList").innerHTML=""; chatLoad(true);
   clearInterval(CH.poll); CH.poll=setInterval(()=>chatLoad(false),12000); }
-function chatClose(){ $("chat").hidden=true; CH.app=null; clearInterval(CH.poll); document.documentElement.style.overflow=""; chatBadges(); }
+function chatClose(){ const c=$("chat"); c.classList.remove("in","drag"); c.style.transform=""; $("chDim").classList.remove("on","drag"); $("chDim").style.opacity=""; setTimeout(()=>{ if(!c.classList.contains("in")) c.hidden=true; },380); CH.app=null; clearInterval(CH.poll); document.documentElement.style.overflow=""; chatBadges(); }
 async function chatSendFiles(files){ const box=$("chList"), adm=isAdmin();
   for(const f0 of files){ if(f0.size>20e6){ toast(tr("Fichier trop lourd (20 Mo max)")); continue; }
     const up=document.createElement("div"); up.className="chup"; up.textContent=tr("Envoi en cours…")+" "+f0.name; box.appendChild(up); box.scrollTop=box.scrollHeight;
@@ -2368,6 +2373,22 @@ $("cgBody").addEventListener("click",e=>{ const b=e.target.closest("button[data-
 $("cgAll").addEventListener("click",async()=>{ const l=(CH.list||[]).filter(m=>m.fichier&&(!CH.fold||foldOf(m)===CH.fold)); const items=[]; for(const m of l){ try{ items.push({url:CH.urls[m.fichier]||(CH.urls[m.fichier]=await api.docUrl(m.fichier)),name:m.nom_fichier}); }catch(e){} } chSave(items); });
 $("chCamIn").addEventListener("change",e=>{ const f=[...e.target.files]; e.target.value=""; if(f.length) chatSendFiles(f); });
 document.addEventListener("keydown",e=>{ if(e.key!=="Escape"||$("chat").hidden) return; if(!$("chView").hidden) $("chView").hidden=true; else if(!$("chGal").hidden) galClose(); else chatClose(); });
+/* Glisser vers la droite pour fermer (comme iOS) */
+(()=>{ let st=null; const W=()=>innerWidth;
+  $("chDim").addEventListener("click",()=>{ if(!$("chat").hidden) chatClose(); });
+  $("chat").addEventListener("touchstart",e=>{ if(e.touches.length!==1||!$("chView").hidden) return; if(e.target.closest(".chchips,.cgadd,.cgrecent,textarea,input")) return;
+    const t=e.touches[0], gal=!$("chGal").hidden; st={x:t.clientX,y:t.clientY,t:Date.now(),dx:0,on:false,el:gal?$("chGal"):$("chat"),gal,sub:gal&&!!CH.fold}; },{passive:true});
+  $("chat").addEventListener("touchmove",e=>{ if(!st) return; const t=e.touches[0], dx=t.clientX-st.x, dy=t.clientY-st.y;
+    if(!st.on){ if(Math.abs(dx)<10&&Math.abs(dy)<10) return; if(dx<=0||Math.abs(dy)>Math.abs(dx)*.8){ st=null; return; } st.on=true; st.el.classList.add("drag"); if(!st.gal) $("chDim").classList.add("drag"); }
+    st.dx=Math.max(0,dx); if(st.sub){ st.el.querySelector(".cgpane")?.style.setProperty("transform",`translateX(${st.dx*.5}px)`); return; }
+    st.el.style.transform=`translateX(${st.dx}px)`; if(!st.gal) $("chDim").style.opacity=.62*(1-st.dx/W()); if(e.cancelable) e.preventDefault(); },{passive:false});
+  const end=()=>{ if(!st) return; const s0=st; st=null; if(!s0.on) return; const v=s0.dx/Math.max(1,Date.now()-s0.t), go=s0.dx>W()*.33||v>.6;
+    s0.el.classList.remove("drag"); $("chDim").classList.remove("drag");
+    if(s0.sub){ const p=s0.el.querySelector(".cgpane"); if(p){ p.style.transition="transform .25s"; p.style.transform=""; } if(go) galClose(); return; }
+    if(!go){ s0.el.style.transform=""; $("chDim").style.opacity=""; return; }
+    try{ navigator.vibrate&&navigator.vibrate(6); }catch(x){}
+    if(s0.gal){ s0.el.style.transform=""; galClose(); } else chatClose(); };
+  $("chat").addEventListener("touchend",end); $("chat").addEventListener("touchcancel",end); })();
 /* ---- Relance trimestrielle ---- */
 function relText(nom){ const pr=String(nom||"").trim().split(/\s+/)[0]; return `Bonjour${pr?" "+pr:""} ! Petit point trimestriel 😊\nAvez-vous dans votre entourage quelqu'un qui souhaite vendre un bien immobilier ?\nUne recommandation = 10 % de mes honoraires nets à la vente.\nRépondez-moi ici ou ajoutez-la directement dans votre espace. Merci !\nAxel`; }
 function relNextDate(){ const d=new Date(), y=d.getFullYear(); for(const m of [0,3,6,9,12]){ const x=new Date(Date.UTC(y+(m>11?1:0),m%12,1,9)); if(x>d) return x; } }
