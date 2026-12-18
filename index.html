@@ -2653,14 +2653,14 @@ function instCheck(){ if(!ME||isAdmin()) return; const st=isStandalone(); $("eAp
 { const _le2=loadEspace; loadEspace=async function(){ await _le2(); instCheck(); }; }
 /* ---- Événements ---- */
 const EV_PAST=[
- {img:"events/barcelone.jpg",d:"2026-03-28",t:"Formation immobilière",l:"Barcelone",x:"Formation immobilière internationale en Espagne"},
- {img:"events/zurich.jpg",d:"2025-12-05",t:"Formation immobilière",l:"Zurich",x:"Formation immobilière en Suisse"},
  {img:"events/rent-paris.jpg",d:"2026-11-04",t:"Salon RENT",l:"Paris",x:"Salon de l'immobilier, conférences et tables rondes"},
+ {img:"events/monaco-casino.jpg",d:"2026-10-24",t:"Meeting professionnel",l:"Monaco",x:"Meeting professionnel et soirée à Monte-Carlo"},
  {img:"events/milan.jpg",d:"2026-10-10",t:"Convention immobilière",l:"Milan",x:"Convention internationale des indépendants de l'immobilier"},
  {img:"events/monaco.jpg",d:"2026-08-26",t:"Formation immobilière exclusive",l:"Monaco",x:"Formation et soirée à Monte-Carlo"},
- {img:"events/monaco-casino.jpg",d:"2026-10-24",t:"Meeting professionnel",l:"Monaco",x:"Meeting professionnel et soirée à Monte-Carlo"},
+ {img:"events/everness-geneve.jpg",d:"2026-04-24",t:"Formation pro suisse",l:"Genève · Everness",x:"Immeubles de rendement et marché suisse"},
+ {img:"events/barcelone.jpg",d:"2026-03-28",t:"Formation immobilière",l:"Barcelone",x:"Formation immobilière internationale en Espagne"},
  {img:"events/reserve-geneve.jpg",d:"2026-03-28",t:"Présentation du réseau",l:"Genève · La Réserve",x:"Formation et présentation du réseau immobilier"},
- {img:"events/everness-geneve.jpg",d:"2026-04-24",t:"Formation pro suisse",l:"Genève · Everness",x:"Immeubles de rendement et marché suisse"}].sort((a,b)=>a.d<b.d?1:-1);
+ {img:"events/zurich.jpg",d:"2025-12-05",t:"Formation immobilière",l:"Zurich",x:"Formation immobilière en Suisse"}].sort((a,b)=>a.d<b.d?1:-1);
 const evList=()=>(Array.isArray(SETTINGS.evenements)?SETTINGS.evenements:[]).filter(e=>e&&e.d&&new Date(e.d+"T23:59")>=new Date()).sort((a,b)=>a.d<b.d?-1:1);
 const evDate=(e,o)=>new Date(e.d+"T12:00").toLocaleDateString(LOCS[LANG],o);
 const evReq=id=>{ try{ return JSON.parse(localStorage.getItem("ev-req")||"[]").includes(id); }catch(e){ return false; } };
