@@ -1101,7 +1101,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .vctrack::-webkit-scrollbar{display:none}
 .vctrack>.vcard{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
 .vcswipe{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
-.vcswipe span{font:600 12px Inter;padding:7px 14px;border-radius:99px;color:#aab4d4;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:.25s}
+.vcswipe span{font:600 12px Inter;padding:7px 14px;border-radius:99px;color:#aab4d4;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:.12s}
 .vcswipe span.on{color:#fff;background:linear-gradient(135deg,#2155ff,#6b4dff);border-color:transparent;box-shadow:0 6px 18px rgba(33,85,255,.35)}
 .vcdots{display:flex;justify-content:center;gap:7px;margin-top:14px}
 .vcdots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.25);transition:.3s}
@@ -2696,7 +2696,7 @@ function vcIdx(){ const t=$("vcTrack"); return t?Math.round(Math.abs(t.scrollLef
 function vcFit(){ const t=$("vcTrack"); if(!t) return; const k=vcIdx(), c=t.children[k]; if(c) t.style.height=c.offsetHeight+"px";
   document.querySelectorAll("#vcDots i").forEach((d,j)=>d.classList.toggle("on",j===k)); document.querySelectorAll("#vcHint span").forEach((d,j)=>d.classList.toggle("on",j===k)); }
 function vcGo(k){ const t=$("vcTrack"); const c=t.children[k]; if(c) t.scrollTo({left:c.offsetLeft-t.children[0].offsetLeft,behavior:"smooth"}); }
-{ const t=$("vcTrack"); let tm; t.addEventListener("scroll",()=>{ clearTimeout(tm); tm=setTimeout(vcFit,90); document.querySelectorAll("#vcDots i").forEach((d,j)=>d.classList.toggle("on",j===vcIdx())); },{passive:true});
+{ const t=$("vcTrack"); let tm; t.addEventListener("scroll",()=>{ clearTimeout(tm); tm=setTimeout(vcFit,90); const k=vcIdx(); document.querySelectorAll("#vcDots i").forEach((d,j)=>d.classList.toggle("on",j===k)); document.querySelectorAll("#vcHint span").forEach((d,j)=>d.classList.toggle("on",j===k)); },{passive:true});
   addEventListener("resize",()=>vcFit());
   try{ new ResizeObserver(()=>vcFit()).observe(t.children[0]); }catch(e){}
   $("vcHint").addEventListener("click",e=>{ const s=e.target.closest("span[data-k]"); if(s) vcGo([...s.parentNode.children].indexOf(s)); });
