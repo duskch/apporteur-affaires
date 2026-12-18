@@ -825,6 +825,26 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .hnorb{position:relative;flex:none;width:30px;height:30px;border-radius:50%;border:1px dashed rgba(185,173,255,.5);animation:gxSpin 6s linear infinite}
 .hnorb i{position:absolute;width:6px;height:6px;border-radius:50%;background:#b9adff;box-shadow:0 0 6px #7f6df2}
 .hnorb i:nth-child(1){top:-3px;left:12px}.hnorb i:nth-child(2){bottom:2px;left:0}.hnorb i:nth-child(3){bottom:4px;right:-2px;background:#5ff0b0}
+.apd .dbody{padding-top:18px}
+.aphero{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.aphero .aav{width:72px;height:72px;font-size:24px;flex:none;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(126,160,255,.55),0 0 0 5px rgba(11,18,32,1),0 0 30px rgba(33,85,255,.35)}
+.aphero h2{margin:0;font:800 22px Manrope,Inter,sans-serif}.aphero .sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:13.5px;color:#aab4d4}.aphero .sub svg{width:15px;height:15px;border-radius:50%}
+.apvip{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 10px;border-radius:99px;font:800 11px Inter;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(135deg,#ffd572,#e08a1e);color:#2a1a00}.apvip svg{width:12px;height:12px}
+.apct{display:flex;gap:8px;margin-bottom:18px}.apct a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;background:var(--bg2);color:#dfe6ff;font-size:12px;font-weight:700;text-decoration:none}
+.apct a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.apct a.wa{color:#5fd889}
+.apst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.apst div{padding:12px 10px;border-radius:14px;background:var(--bg2);text-align:center}.apst b{display:block;font:800 18px Manrope,Inter,sans-serif}.apst small{font-size:11.5px;color:#8f9bc4}
+.apst .due b{color:#f5b748}.apst .paid b{color:#5ff0b0}
+.apsec{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font:800 13px Inter;letter-spacing:.12em;text-transform:uppercase;color:#8ea2e0}
+.aptodo{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px}
+.aptodo li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(245,183,72,.07);box-shadow:inset 0 0 0 1px rgba(245,183,72,.22);cursor:pointer}
+.aptodo li.pay{background:rgba(95,240,176,.08);box-shadow:inset 0 0 0 1px rgba(95,240,176,.3)}
+.aptodo i{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid #f5b748}.aptodo li.pay i{border-color:#5ff0b0}
+.aptodo b{display:block;font-size:14.5px}.aptodo span{font-size:12.5px;color:#aab4d4}
+.apnone{padding:14px;border-radius:14px;background:var(--bg2);color:#8f9bc4;font-size:13.5px;text-align:center;margin-bottom:22px}
+.aplead{display:block;width:100%;text-align:start;padding:14px 16px;margin-bottom:10px;border-radius:16px;background:var(--bg2);border:0;color:inherit;font:inherit;cursor:pointer}
+.aplead .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.aplead .t b{font-size:15px}.aplead .m{font-size:12.5px;color:#aab4d4;margin:2px 0 10px}
+.aplead .g{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:#aab4d4}.aplead .g b{color:#fff}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -1263,6 +1283,10 @@ window.CONFIG = {
 <!-- ===================== Fiche suivi (tiroir) ===================== -->
 <div class="ctmodal" id="ctModal" hidden><div class="ctm-in"><button type="button" class="ctm-x" id="ctClose" aria-label="Fermer">×</button><div id="ctPage"></div></div></div>
 <div class="shade" id="shade"></div>
+<aside class="drawer apd" id="apDrawer" aria-label="Fiche apporteur">
+  <div class="dhead"><div style="flex:1"><h3 style="margin:0">Fiche apporteur</h3></div><button class="btn ghost icon sp" id="apClose" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="dbody" id="apBody"></div>
+</aside>
 <aside class="drawer" id="drawer" aria-label="Fiche recommandation">
   <div class="dhead"><div><h3 id="dTitle" style="margin:0">Recommandation</h3><div class="xs mut" id="dSub"></div></div><button class="btn ghost icon sp" id="dClose" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <div class="dbody">
@@ -1884,7 +1908,7 @@ function drawApps(){
 }
 const sqlHint=err=>/admin_archive|admin_delete|function|schema cache/i.test(err.message)?"Exécutez d'abord le SQL « apporteurs » dans Supabase.":err.message;
 $("aArchBtn").addEventListener("click",()=>{ A_ARCH=!A_ARCH; drawApps(); });
-$("aGal").addEventListener("click",e=>{ if(e.target.closest("#aAll")){ A_ALL=!A_ALL; drawApps(); return; } const g=e.target.closest(".agi"); if(g){ $("fApp").value=g.dataset.app; $("crmTabs").querySelector('[data-t="leads"]').click(); drawLeadsViews(); } });
+$("aGal").addEventListener("click",e=>{ if(e.target.closest("#aAll")){ A_ALL=!A_ALL; drawApps(); return; } const g=e.target.closest(".agi"); if(g) openApp(g.dataset.app); });
 $("aRows").addEventListener("click",async e=>{
   const ar=e.target.closest("[data-arch]"), rs=e.target.closest("[data-restore]"), kl=e.target.closest("[data-kill]");
   try{
@@ -1895,7 +1919,7 @@ $("aRows").addEventListener("click",async e=>{
   }catch(err){ toast(sqlHint(err)); return; }
   if(e.target.closest("a")) return;
   const row=e.target.closest(".arow"); if(!row) return;
-  $("fApp").value=row.dataset.app; $("crmTabs").querySelector('[data-t="leads"]').click(); drawLeadsViews(); });
+  openApp(row.dataset.app); });
 
 /* ===== Univers des apporteurs (vue « espace ») ===== */
 const GX={raf:0,stars:[],shoot:null,sel:null};
@@ -1927,7 +1951,7 @@ function gxSheet(id){ const a=APPS.find(x=>x.id===id); if(!a) return; const st=g
   document.querySelectorAll(".gxp").forEach(p=>p.classList.toggle("on",p.dataset.app===id)); $("gx").classList.add("hold");
   $("gxSheet").innerHTML=`<div class="gxsh">${avApp(a)}<div style="min-width:0"><b>${esc(a.nom||a.email||"")}</b><span>${a.pays?flag(a.pays):""}${esc([PAYS[a.pays]?.nom,a.secteur].filter(Boolean).join(" · ")||a.email||"")}</span></div></div>
     <div class="gxst"><div><b>${st.n}</b><small>Recos</small></div><div><b>${st.sig}</b><small>Signées</small></div><div class="due"><b>${esc(st.du)}</b><small>À verser</small></div><div class="paid"><b>${esc(st.ve)}</b><small>Versé</small></div></div>
-    <div class="gxbt">${a.tel?`<a href="tel:${esc(a.tel.replace(/[^+\d]/g,""))}">Appeler</a>`:""}<button type="button" class="pri" data-see="${esc(a.id)}">Voir ses ventes</button></div>`;
+    <div class="gxbt">${a.tel?`<a href="tel:${esc(a.tel.replace(/[^+\d]/g,""))}">Appeler</a>`:""}<button type="button" class="pri" data-see="${esc(a.id)}">Voir sa fiche</button></div>`;
   $("gxSheet").classList.add("on"); }
 function gxClose(){ $("gx").hidden=true; cancelAnimationFrame(GX.raf); cancelAnimationFrame(NX.raf); $("gx").classList.remove("net"); document.documentElement.style.overflow=""; $("gxSheet").classList.remove("on"); }
 function gxOpen(){ NX.mode="admin"; gxTop(false); $("gx").hidden=false; $("gx").classList.remove("hold"); $("gxSheet").classList.remove("on"); document.documentElement.style.overflow="hidden"; gxBuild(); gxSky(); }
@@ -1993,11 +2017,38 @@ $("gxSys").addEventListener("pointerup",nxUp); $("gxSys").addEventListener("poin
 
 $("gxClose").addEventListener("click",gxClose);
 $("gx").addEventListener("click",e=>{ const b=e.target.closest(".gxp"); if(b){ gxSheet(b.dataset.app); return; }
-  const see=e.target.closest("[data-see]"); if(see){ gxClose(); $("fApp").value=see.dataset.see; $("crmTabs").querySelector('[data-t="leads"]').click(); drawLeadsViews(); $("filters").scrollIntoView({behavior:"smooth"}); return; }
+  const see=e.target.closest("[data-see]"); if(see){ gxClose(); openApp(see.dataset.see); return; }
   if(e.target.closest(".nxn")) return;
   if(!e.target.closest(".gxsheet,.gxtop")){ netFocus(null); $("gxSheet").classList.remove("on"); $("gx").classList.remove("hold"); document.querySelectorAll(".gxp.on").forEach(p=>p.classList.remove("on")); } });
 addEventListener("resize",()=>{ if(!$("gx").hidden){ GX.fit&&GX.fit(); $("gx").classList.contains("net")?netBuild():gxBuild(); } });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("gx").hidden) gxClose(); });
+/* ---- Fiche apporteur ---- */
+const TODO={recue:"Contacter le vendeur",contact:"Faire l'estimation",estimation:"Faire signer le mandat",mandat:"Mettre le bien en vente",en_vente:"Suivre les visites et les offres",offre:"Faire signer le compromis",compromis:"Préparer la signature de l'acte",acte:"Verser la rémunération"};
+function openApp(id){ const a=APPS.find(x=>x.id===id); if(!a) return; const mine=LEADS.filter(l=>l.apporteur_id===id);
+  let sig=0,cours=0,du=tot(),ve=tot(),est=tot(); const todo=[];
+  mine.forEach(l=>{ const {s,r,prixKnown}=leadCalc(l), et=s.etape||"recue";
+    if(et==="acte"||et==="paye") sig++; if(et==="acte") addT(du,l.pays,r.pay); if(et==="paye") addT(ve,l.pays,r.pay);
+    if(et!=="paye"&&et!=="abandon"){ if(et!=="acte") { cours++; if(prixKnown) addT(est,l.pays,r.pay); } todo.push({l,et,pay:r.pay}); } });
+  todo.sort((x,y)=>(y.et==="acte")-(x.et==="acte")||IDX[x.et]-IDX[y.et]);
+  const rk=APPS.filter(x=>!x.archive).map(x=>({x,sc:(()=>{ const st=gxStats(x); return st.sig*10+st.n; })()})).sort((p,q)=>q.sc-p.sc), pos=rk.findIndex(r=>r.x.id===id), vip=pos>=0&&pos<6&&rk[pos].sc>0;
+  const tel=(a.tel||"").replace(/[^+\d]/g,""), wa=tel.replace(/^\+/,"").replace(/^0(\d{9})$/,"33$1");
+  const ic={tel:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',wa:'<path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.8z"/><path d="M9 9.5c.5 2 2 3.5 4 4.3l1.2-1 2 .9c-.2 1-1.1 1.8-2.1 1.6C11 15 9 13 8.3 10c-.2-1 .6-1.9 1.6-2.1l.9 2z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'};
+  const svg=k=>`<svg viewBox="0 0 24 24">${ic[k]}</svg>`;
+  $("apBody").innerHTML=`<div class="aphero">${avApp(a)}<div style="min-width:0"><h2>${esc(a.nom||a.email||"")}</h2>
+      <div class="sub">${a.pays?flag(a.pays)+esc(PAYS[a.pays]?.nom||""):""}${a.secteur?` · ${esc(a.secteur)}`:""}</div>
+      <div class="sub">${esc([a.statut,a.created_at?"Membre depuis le "+date(a.created_at):""].filter(Boolean).join(" · "))}</div>
+      ${vip?`<span class="apvip">${CROWN}VIP n°${pos+1}</span>`:""}${a.archive?`<span class="pill bad" style="margin-top:6px">Archivé</span>`:""}</div></div>
+    <div class="apct">${tel?`<a href="tel:${esc(tel)}">${svg("tel")}Appeler</a><a class="wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${svg("wa")}WhatsApp</a>`:""}${a.email?`<a href="mailto:${esc(a.email)}">${svg("mail")}E-mail</a>`:""}</div>
+    <div class="apst"><div><b>${mine.length}</b><small>Recos</small></div><div><b>${cours}</b><small>En cours</small></div><div><b>${sig}</b><small>Signées</small></div>
+      <div><b>${esc(fmtT(est))}</b><small>Potentiel</small></div><div class="due"><b>${esc(fmtT(du))}</b><small>À verser</small></div><div class="paid"><b>${esc(fmtT(ve))}</b><small>Versé</small></div></div>
+    <div class="apsec">Ce que je dois faire <span>${todo.length||""}</span></div>
+    ${todo.length?`<ul class="aptodo">${todo.map(t=>`<li class="${t.et==="acte"?"pay":""}" data-lead="${esc(t.l.id)}"><i></i><div><b>${esc(t.et==="acte"?`Verser ${money(t.pay,t.l.pays)} à ${(a.nom||"").split(" ")[0]}`:TODO[t.et])}</b><span>${esc(t.l.vendeur_nom||"")} · ${esc(t.l.ville||"")} · ${esc(ETAPE[t.et])}</span></div></li>`).join("")}</ul>`:`<div class="apnone">Rien à faire pour l'instant ✓</div>`}
+    <div class="apsec">Ses ventes</div>
+    ${mine.length?mine.map(l=>{ const {s,r,prixKnown}=leadCalc(l), et=s.etape||"recue"; return `<button type="button" class="aplead" data-lead="${esc(l.id)}"><div class="t"><b>${esc(l.vendeur_nom||"")}</b>${pill(et)}</div><div class="m">${esc([l.type_bien,l.ville,date(l.created_at)].filter(Boolean).join(" · "))}</div>${track(et)}<div class="g"><span>Prix ${esc(money(s.prix_vente??s.prix_affiche??l.prix_estime,l.pays))}</span><span>Pour l'apporteur <b>${prixKnown?esc(money(r.pay,l.pays)):"–"}</b></span></div></button>`; }).join(""):`<div class="apnone">Aucune recommandation pour l'instant.</div>`}`;
+  $("drawer").classList.remove("on"); $("apDrawer").classList.add("on"); $("shade").classList.add("on"); $("apDrawer").scrollTop=0; }
+const closeApp=()=>{ $("apDrawer").classList.remove("on"); if(!$("drawer").classList.contains("on")) $("shade").classList.remove("on"); };
+$("apClose").addEventListener("click",closeApp); $("shade").addEventListener("click",closeApp);
+$("apBody").addEventListener("click",e=>{ const l=e.target.closest("[data-lead]"); if(l){ $("apDrawer").classList.remove("on"); openLead(l.dataset.lead); } });
 /* ---- Fiche (tiroir) ---- */
 let CUR=null;
 $("kRows").addEventListener("click",e=>{ const tr=e.target.closest("tr"); if(tr) openLead(tr.dataset.id); });
@@ -2027,7 +2078,7 @@ function drawDrawerCalc(){ if(!CUR) return; const o=drawerVals(), r=calc(o);
 ["dScen","dPrixAff","dPrixVente","dTaux","dTva","dSplit","dPartage","dApport"].forEach(i=>$(i).addEventListener("input",drawDrawerCalc));
 const closeDrawer=()=>{ $("drawer").classList.remove("on"); $("shade").classList.remove("on"); CUR=null; };
 $("dClose").addEventListener("click",closeDrawer); $("shade").addEventListener("click",closeDrawer);
-addEventListener("keydown",e=>{ if(e.key==="Escape") closeDrawer(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeDrawer(); closeApp(); } });
 $("fSuivi").addEventListener("submit",async e=>{ e.preventDefault(); if(!CUR) return;
   const s=one(CUR.suivi)||{}, et=$("dEtape").value, note=$("dNote").value.trim(), url=$("dUrl").value.trim();
   if(url && !safeUrl(url)) return show($("dMsg"),"Le lien de l'annonce doit commencer par https://",false);
