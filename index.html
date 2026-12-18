@@ -639,6 +639,20 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .vclink .row{width:100%}
 [dir=rtl] .vclink .vcgo{transform:scaleX(-1)}
 .vclink .vcgo{margin-left:auto;width:18px;height:18px;flex:none;color:#2155ff;opacity:.75}
+.rwrap{position:relative;padding-bottom:26px;margin-top:6px}
+#cRange{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;display:block;--trk:#6f8cff;--th:#6f8cff;position:relative;z-index:1}
+#cRange::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:var(--trk)}
+#cRange::-moz-range-track{height:8px;border-radius:99px;background:var(--trk)}
+#cRange::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:4px solid var(--th);box-shadow:0 0 0 6px color-mix(in srgb,var(--th) 22%,transparent),0 4px 12px rgba(0,0,0,.35);transition:border-color .25s,box-shadow .25s}
+#cRange::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--th);box-shadow:0 0 0 6px color-mix(in srgb,var(--th) 22%,transparent)}
+.rticks{position:absolute;left:0;right:0;top:8px;height:14px;pointer-events:none;z-index:0}
+.rticks i{position:absolute;top:0;font-style:normal;width:3px;height:14px;margin-left:-1.5px;border-radius:2px;background:rgba(255,255,255,.25);transition:background .25s,transform .25s}
+.rticks i.on{background:var(--c)}
+.rticks i b{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;font-style:normal;white-space:nowrap;color:var(--mut,#8a93b2);transition:color .25s,transform .25s}
+.rticks i.on b{color:var(--c)}
+.rticks i.at{transform:scaleY(1.35)}
+.rticks i.at b{transform:translateX(-50%) scale(1.15)}
+[dir=rtl] .rwrap{direction:ltr}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -813,7 +827,7 @@ window.CONFIG = {
         </div>
         <label for="cPrix" style="margin-top:18px"><span data-i>Prix de vente</span></label>
         <div class="bigin"><input id="cPrix" type="text" inputmode="numeric" autocomplete="off" value="450'000" aria-label="Prix de vente"><span id="cCur">EUR</span></div>
-        <input type="range" id="cRange" min="0" max="1000" step="1" value="318" aria-label="Prix de vente (curseur)">
+        <div class="rwrap"><input type="range" id="cRange" min="0" max="1000" step="1" value="318" aria-label="Prix de vente (curseur)"><div class="rticks" id="cTicks" aria-hidden="true"></div></div>
         <details class="adv"><summary><span data-i>Détail du calcul</span></summary>
           <div class="f" style="margin-top:12px;max-width:220px"><label for="cTaux"><span data-i>Honoraires TTC</span> <span class="mut">(%)</span></label><input id="cTaux" type="number" inputmode="decimal" value="6" step="0.1" min="0"></div>
           <div class="res light" id="cRes"></div>
@@ -1256,16 +1270,32 @@ segInit("cPays","pays",()=>{ $("cTaux").value=tauxPour(cs.pays,parseP($("cPrix")
 segInit("cScen","scen");
 /* Curseur logarithmique : 50 000 → 50 000 000 */
 const RMIN=50000, RMAX=50000000;
-const r2p=v=>{ const x=RMIN*Math.pow(RMAX/RMIN,v/1000); const st=x<1e6?5000:x<1e7?50000:100000; return Math.min(RMAX,Math.max(RMIN,Math.round(x/st)*st)); };
-const p2r=p=>Math.round(1000*Math.log(Math.min(RMAX,Math.max(RMIN,p||RMIN))/RMIN)/Math.log(RMAX/RMIN));
+/* Paliers du curseur : chaque tranche a sa place et sa couleur, avec un léger cran aimanté sur chaque palier */
+const RSTOPS=[[0,50000],[180,500000],[300,1000000],[520,10000000],[640,20000000],[760,30000000],[880,40000000],[1000,50000000]];
+const RCOL=["#6f8cff","#4dc3ff","#3ddc97","#a7e05a","#f5b748","#ff9a5a","#ff6b8b"];
+const RLAB=["500 k","1 M","10 M","20 M","30 M","40 M","50 M"];
+const rseg=v=>{ for(let k=1;k<RSTOPS.length;k++) if(v<=RSTOPS[k][0]) return k-1; return RSTOPS.length-2; };
+const r2p=v=>{ const k=rseg(v), [v0,p0]=RSTOPS[k], [v1,p1]=RSTOPS[k+1], f=(v-v0)/(v1-v0);
+  const x=p0*Math.pow(p1/p0,f); const st=x<1e6?5000:x<1e7?50000:100000; return Math.min(RMAX,Math.max(RMIN,Math.round(x/st)*st)); };
+const p2r=p=>{ p=Math.min(RMAX,Math.max(RMIN,p||RMIN)); for(let k=1;k<RSTOPS.length;k++){ const [v0,p0]=RSTOPS[k-1],[v1,p1]=RSTOPS[k]; if(p<=p1) return Math.round(v0+(v1-v0)*Math.log(p/p0)/Math.log(p1/p0)); } return 1000; };
+function rPaint(){ const el=$("cRange"), v=+el.value, k=rseg(v), pc=x=>(x/10)+"%";
+  const st=[]; for(let i=0;i<RCOL.length;i++){ const a=RSTOPS[i][0], b=RSTOPS[i+1][0], c=RCOL[i];
+    if(v>=b) st.push(`${c} ${pc(a)} ${pc(b)}`); else if(v<=a) st.push(`${c}33 ${pc(a)} ${pc(b)}`); else st.push(`${c} ${pc(a)} ${pc(v)}`,`${c}33 ${pc(v)} ${pc(b)}`); }
+  el.style.setProperty("--trk",`linear-gradient(90deg,${st.join(",")})`); el.style.setProperty("--th",RCOL[k]);
+  document.querySelectorAll("#cTicks i").forEach((t,i)=>{ t.classList.toggle("on",v>=RSTOPS[i+1][0]); t.classList.toggle("at",v===RSTOPS[i+1][0]); t.style.setProperty("--c",RCOL[i]); }); }
+$("cTicks").innerHTML=RSTOPS.slice(1).map((x,i)=>`<i style="left:calc(11px + (100% - 22px)*${x[0]/1000})"><b>${RLAB[i]}</b></i>`).join("");
+let rLast=-1;
+$("cRange").addEventListener("input",()=>{ const el=$("cRange"); let v=+el.value;
+  for(let k=1;k<RSTOPS.length;k++){ const pv=RSTOPS[k][0]; if(Math.abs(v-pv)<=10){ v=pv; el.value=pv; if(rLast!==pv){ rLast=pv; try{ navigator.vibrate&&navigator.vibrate(8); }catch(e){} } break; } }
+  if(!RSTOPS.some(x=>x[0]===v)) rLast=-1; rPaint(); });
 /* Prix affiché avec séparateurs ' (ex. 25'000'000) */
 const fmtP=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"'");
 const parseP=v=>+String(v).replace(/\D/g,"")||0;
-$("cRange").value=p2r(parseP($("cPrix").value));
+$("cRange").value=p2r(parseP($("cPrix").value)); rPaint();
 $("cPrix").addEventListener("input",()=>{ const el=$("cPrix"), c=el.selectionStart??el.value.length, dig=el.value.slice(0,c).replace(/\D/g,"").length;
   let n=parseP(el.value); if(n>RMAX) n=RMAX; const t=n?fmtP(n):""; el.value=t;
   let i=0,d=0; while(i<t.length&&d<dig){ if(/\d/.test(t[i])) d++; i++; } try{ el.setSelectionRange(i,i); }catch(e){}
-  $("cRange").value=p2r(n); $("cTaux").value=tauxPour(cs.pays,n); drawCalc(); });
+  $("cRange").value=p2r(n); rPaint(); $("cTaux").value=tauxPour(cs.pays,n); drawCalc(); });
 $("cRange").addEventListener("input",()=>{ const n=r2p(+$("cRange").value); $("cPrix").value=fmtP(n); $("cTaux").value=tauxPour(cs.pays,n); drawCalc(); });
 $("cTaux").addEventListener("input",drawCalc);
 function drawCalc(){
