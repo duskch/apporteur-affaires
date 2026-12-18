@@ -736,12 +736,13 @@ revoke execute on function public.mon_equipe() from public, anon;
 grant execute on function public.mon_equipe() to authenticated;
 notify pgrst, 'reload schema';
 
--- ===================== 22. Codes de parrainage à 4 caractères =====================
+-- ===================== 22. Codes de parrainage à 4 chiffres =====================
 alter table public.profiles add column if not exists code_parrain text;
-do $$ begin
-  alter table public.profiles add constraint profiles_code_parrain_format
-    check (code_parrain is null or code_parrain ~ '^[A-Z0-9]{4}$');
-exception when duplicate_object then null; end $$;
+alter table public.profiles drop constraint if exists profiles_code_parrain_format;
+update public.profiles set code_parrain = null
+  where code_parrain is not null and code_parrain !~ '^[0-9]{4}$';
+alter table public.profiles add constraint profiles_code_parrain_format
+  check (code_parrain is null or code_parrain ~ '^[0-9]{4}$');
 create unique index if not exists profiles_code_parrain_uq on public.profiles(code_parrain);
 -- (Les apporteurs ne peuvent pas modifier eux-mêmes cette colonne :
 --  seule la fonction ci-dessous l'attribue.)
@@ -750,7 +751,7 @@ create unique index if not exists profiles_code_parrain_uq on public.profiles(co
 create or replace function public.generer_code() returns text
 language plpgsql volatile security definer set search_path = public as $$
 declare
-  alph constant text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  alph constant text := '0123456789';
   moi public.profiles%rowtype;
   c text;
   i int;
@@ -779,13 +780,13 @@ $$;
 revoke execute on function public.generer_code() from public, anon;
 grant execute on function public.generer_code() to authenticated;
 
--- Reconnaît le code à 4 caractères (et toujours les anciens liens à 8 caractères)
+-- Reconnaît le code à 4 chiffres (et toujours les anciens liens à 8 caractères)
 create or replace function public.parrain_par_code(c text) returns uuid
 language sql stable security definer set search_path = public as $$
   select id from public.profiles
   where role = 'apporteur' and not coalesce(archive, false)
     and (
-      (coalesce(c, '') ~* '^[a-z0-9]{4}$' and code_parrain = upper(c))
+      (coalesce(c, '') ~ '^[0-9]{4}$' and code_parrain = c)
       or (coalesce(c, '') ~* '^[0-9a-f]{8}$' and replace(id::text, '-', '') like lower(c) || '%')
     )
   order by created_at limit 1;
