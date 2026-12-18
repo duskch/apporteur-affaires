@@ -1186,6 +1186,47 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .gxtree .trlv2{margin-top:26px}
 @media(min-width:600px){.gxtree{padding-inline:40px}.gxtree .trc .ph{width:64px;height:64px}.gxtree .tra i{width:44px;height:44px}}
 .vcapa .vcsub{white-space:pre-line}
+/* ===== Mini assistant ===== */
+.bot{position:fixed;inset-inline-end:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:60;font-family:Inter,system-ui,sans-serif}
+.bot[hidden]{display:none}
+.botfab{all:unset;cursor:pointer;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3355ff,#12805a);box-shadow:0 12px 30px rgba(20,40,140,.5),0 0 0 1.5px rgba(255,255,255,.25) inset;transition:transform .25s cubic-bezier(.34,1.56,.64,1);position:relative}
+.botfab:hover{transform:scale(1.06)}.botfab:active{transform:scale(.94)}
+.botfab svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s,transform .3s}
+.botfab .bx{position:absolute;opacity:0;transform:rotate(-90deg) scale(.6)}
+.botfab.on .bo{opacity:0;transform:rotate(90deg) scale(.6)}.botfab.on .bx{opacity:1;transform:none}
+.botfab:not(.on):after{content:"";position:absolute;top:3px;inset-inline-end:3px;width:12px;height:12px;border-radius:50%;background:#5ff0b0;box-shadow:0 0 0 2.5px #0e1638;animation:botPing 2.4s ease-in-out infinite}
+@keyframes botPing{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.botpanel{position:absolute;bottom:72px;inset-inline-end:0;width:min(370px,calc(100vw - 32px));height:min(560px,calc(100dvh - 120px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#141d3d,#0c1230);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.55);color:#fff;opacity:0;visibility:hidden;transform:translateY(14px) scale(.96);transform-origin:bottom right;transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
+[dir=rtl] .botpanel{transform-origin:bottom left}
+.botpanel.on{opacity:1;visibility:visible;transform:none}
+.bothd{display:flex;align-items:center;gap:11px;padding:14px 14px 12px;background:linear-gradient(135deg,rgba(51,85,255,.35),rgba(18,128,90,.25));border-bottom:1px solid rgba(255,255,255,.08)}
+.bothd .bav{width:38px;height:38px;border-radius:50%;flex:none;background:#fff url(icons/logo.jpg?v=1) center/cover;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.bothd b{display:block;font:700 14.5px Manrope,Inter,sans-serif}.bothd small{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#aab8ee}
+.bothd small:before{content:"";width:7px;height:7px;border-radius:50%;background:#5ff0b0}
+.bothd button{all:unset;cursor:pointer;margin-inline-start:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.bothd button svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round}
+.botlog{flex:1;overflow-y:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:9px;overscroll-behavior:contain}
+.bmsg{max-width:88%;padding:10px 13px;border-radius:16px;border-end-start-radius:5px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.45;animation:bmIn .3s cubic-bezier(.2,.8,.2,1)}
+.bmsg.me{align-self:flex-end;border-radius:16px;border-end-end-radius:5px;background:linear-gradient(135deg,#3355ff,#4a6bff)}
+.bmsg small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8ea2e0;margin-bottom:2px}
+@keyframes bmIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.bchips button{all:unset;cursor:pointer;font-size:12.5px;line-height:1.25;padding:7px 11px;border-radius:99px;background:rgba(126,160,255,.14);box-shadow:inset 0 0 0 1px rgba(126,160,255,.35);color:#dfe6ff;transition:background .2s}
+.bchips.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-13px;padding-inline:13px;mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 18px),transparent)}.bchips.row::-webkit-scrollbar{display:none}.bchips.row button{white-space:nowrap;flex:none}
+.bchips button:hover{background:rgba(126,160,255,.28)}
+.bacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.bact{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:8px 13px;border-radius:99px;background:#fff;color:#0b1230;text-decoration:none}
+.bact.wa{background:#1faa59;color:#fff}.bact svg{width:16px;height:16px}
+.btyping{display:inline-flex;gap:4px;padding:3px 0}.btyping i{width:7px;height:7px;border-radius:50%;background:#aab8ee;animation:bty 1s infinite}.btyping i:nth-child(2){animation-delay:.15s}.btyping i:nth-child(3){animation-delay:.3s}
+@keyframes bty{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.botform{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom)*0);border-top:1px solid rgba(255,255,255,.08)}
+.botform input{flex:1;min-width:0;font:16px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:10px 15px;outline:none}
+.botform input:focus{border-color:rgba(126,160,255,.7)}
+.botform button{all:unset;cursor:pointer;width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3355ff,#12805a)}
+.botform button svg{width:19px;height:19px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .botform button svg{transform:scaleX(-1)}
+@media(max-width:480px){.botpanel{position:fixed;inset-inline:10px;width:auto;bottom:calc(env(safe-area-inset-bottom) + 84px);height:min(560px,calc(100dvh - 150px))}}
+body.carte .bot{display:none}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -1824,6 +1865,14 @@ window.CONFIG = {
   <p class="xs" style="margin:26px 0 0;border-top:1px solid rgba(255,255,255,.1);padding-top:18px">Site by <b>Axel Binder Dubois</b>.</p>
 </div></footer>
 
+<div class="bot" id="bot">
+  <div class="botpanel" id="botPanel" role="dialog" aria-label="Assistant">
+    <div class="bothd"><span class="bav"></span><div><b id="botT">Assistant</b><small id="botS"></small></div><button type="button" id="botX" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="botlog" id="botLog" aria-live="polite"></div>
+    <form class="botform" id="botForm" autocomplete="off"><input id="botIn" maxlength="200" enterkeyhint="send"><button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button></form>
+  </div>
+  <button type="button" class="botfab" id="botFab" aria-label="Assistant" aria-expanded="false"><svg class="bo" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg><svg class="bx" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
 <script>
 {
 /* ================= Constantes ================= */
@@ -2210,6 +2259,7 @@ function route(){
   document.body.classList.toggle("carte",v==="carte"); if(v==="carte") drawCarte();
   if(v==="espace") loadEspace();
   if(v==="crm") loadCrm();
+  if(typeof botVis==="function") botVis(v);
   if(anchor) requestAnimationFrame(()=>$(anchor).scrollIntoView()); else scrollTo(0,0);
 }
 addEventListener("hashchange",route);
@@ -3176,7 +3226,75 @@ $("scSnap").addEventListener("click",scanGrab);
 $("scLib").addEventListener("click",()=>{ const side=SCN.side; scanStop(); const inp=$(side==="recto"?"scR":"scV"); inp.removeAttribute("capture"); inp.click(); setTimeout(()=>inp.setAttribute("capture","environment"),1000); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("scan").hidden) scanStop(); });
 start();
+/* ===== Mini assistant FAQ ===== */
+const BOT={
+fr:{t:"Assistant Invest'IMMO",s:"Réponse instantanée",hi:"Bonjour 👋 Je réponds à vos questions sur le programme d'apporteurs d'affaires. Choisissez une question ou écrivez la vôtre.",ph:"Écrivez votre question…",no:"Je n'ai pas de réponse précise à cette question. Un conseiller peut vous répondre directement :",more:"Autres questions",wa:"Parler à un conseiller",
+ q:{gain:"Combien je gagne ?",paid:"Quand suis-je payé ?",net:"C'est quoi « honoraires nets » ?",todo:"Que dois-je faire ?",join:"Comment m'inscrire ?",track:"Comment suivre mes recommandations ?",tax:"Faut-il un statut ?",intl:"Ça marche à l'étranger ?",data:"Mes données sont-elles protégées ?",who:"Qui êtes-vous ?"},
+ a:{gain:"Vous touchez 10 % des honoraires nets du conseiller, versés à la vente. Le calculateur vous donne une estimation selon le prix du bien.",paid:"À la signature de l'acte, une fois les honoraires encaissés. Si la vente n'aboutit pas, rien n'est dû, et vous ne payez jamais rien.",net:"Ce sont les honoraires payés par le client, hors TVA, après la part du réseau, les cotisations sociales et le versement libératoire. Vous recevez 10 % de ce montant final.",todo:"Seulement transmettre le contact d'un propriétaire qui veut vendre et qui est d'accord pour être appelé. Pas de visite, pas de négociation : on s'occupe de tout.",join:"L'inscription est gratuite et prend une minute. Choisissez « De la part de » votre conseiller, puis ajoutez votre première recommandation depuis votre espace.",track:"Dans votre espace personnel, chaque recommandation affiche son étape (contact, estimation, mandat, vente…). Vous pouvez aussi échanger par messages privés avec votre conseiller.",tax:"Pas besoin de statut pour une recommandation ponctuelle : la rémunération se déclare simplement. Si l'activité devient régulière, un statut d'indépendant permet de facturer. Une convention écrite est signée avant tout versement.",intl:"Oui, le programme est ouvert à l'international. Les règles (TVA, déclaration) dépendent de votre pays et sont précisées dans la convention signée.",data:"Vos données et vos recommandations ne sont visibles que par vous et votre conseiller. Rien n'est partagé avec des tiers.",who:"Groupe Invest'IMMO : une équipe de conseillers immobiliers — Axel, Sandra, Lorenzo et Mathias — qui accompagne les propriétaires dans la vente et l'investissement."},
+ b:{calc:"Ouvrir le calculateur",join:"Créer mon espace",esp:"Mon espace",carte:"Voir les cartes"}},
+en:{t:"Invest'IMMO assistant",s:"Instant answers",hi:"Hi 👋 I answer your questions about the referral programme. Pick a question or type your own.",ph:"Type your question…",no:"I don't have a precise answer to that. An advisor can reply directly:",more:"Other questions",wa:"Talk to an advisor",
+ q:{gain:"How much do I earn?",paid:"When do I get paid?",net:"What are “net fees”?",todo:"What do I have to do?",join:"How do I sign up?",track:"How do I track my referrals?",tax:"Do I need a business status?",intl:"Does it work abroad?",data:"Is my data protected?",who:"Who are you?"},
+ a:{gain:"You earn 10% of the advisor's net fees, paid when the property sells. The calculator gives you an estimate based on the price.",paid:"When the deed is signed and the fees are collected. If the sale doesn't happen, nothing is owed — and you never pay anything.",net:"The fees paid by the client, excluding VAT, after the network's share, social charges and flat-rate tax. You receive 10% of that final amount.",todo:"Just pass on the contact of an owner who wants to sell and agrees to be called. No viewings, no negotiation — we handle everything.",join:"Sign-up is free and takes a minute. Choose your advisor under “Referred by”, then add your first referral from your space.",track:"In your personal space, each referral shows its stage (contact, valuation, mandate, sale…). You can also message your advisor privately.",tax:"No status is needed for an occasional referral: the income is simply declared. If it becomes regular, a self-employed status lets you invoice. A written agreement is signed before any payment.",intl:"Yes, the programme is open internationally. The rules (VAT, tax) depend on your country and are set out in the signed agreement.",data:"Your data and referrals are visible only to you and your advisor. Nothing is shared with third parties.",who:"Groupe Invest'IMMO: a team of real estate advisors — Axel, Sandra, Lorenzo and Mathias — helping owners sell and invest."},
+ b:{calc:"Open the calculator",join:"Create my space",esp:"My space",carte:"See the cards"}},
+es:{t:"Asistente Invest'IMMO",s:"Respuesta inmediata",hi:"Hola 👋 Respondo a sus preguntas sobre el programa de colaboradores. Elija una pregunta o escriba la suya.",ph:"Escriba su pregunta…",no:"No tengo una respuesta precisa. Un asesor puede responderle directamente:",more:"Otras preguntas",wa:"Hablar con un asesor",
+ q:{gain:"¿Cuánto gano?",paid:"¿Cuándo cobro?",net:"¿Qué son los «honorarios netos»?",todo:"¿Qué tengo que hacer?",join:"¿Cómo me registro?",track:"¿Cómo sigo mis recomendaciones?",tax:"¿Necesito ser autónomo?",intl:"¿Funciona en el extranjero?",data:"¿Mis datos están protegidos?",who:"¿Quiénes son?"},
+ a:{gain:"Recibe el 10 % de los honorarios netos del asesor, pagados en la venta. La calculadora le da una estimación según el precio.",paid:"En la firma de la escritura, una vez cobrados los honorarios. Si la venta no se realiza, no se debe nada, y usted nunca paga nada.",net:"Los honorarios pagados por el cliente, sin IVA, tras la parte de la red, las cotizaciones sociales y el pago a cuenta. Recibe el 10 % de ese importe final.",todo:"Solo transmitir el contacto de un propietario que quiere vender y acepta ser llamado. Sin visitas ni negociación: nos ocupamos de todo.",join:"El registro es gratuito y dura un minuto. Elija a su asesor en «De parte de» y añada su primera recomendación desde su espacio.",track:"En su espacio personal, cada recomendación muestra su etapa (contacto, valoración, mandato, venta…). También puede escribir a su asesor por mensaje privado.",tax:"Para una recomendación puntual no necesita estatus: basta con declarar el ingreso. Si se vuelve regular, el estatus de autónomo le permite facturar. Se firma un convenio escrito antes de cualquier pago.",intl:"Sí, el programa está abierto a nivel internacional. Las reglas (IVA, impuestos) dependen de su país y figuran en el convenio firmado.",data:"Sus datos y recomendaciones solo los ven usted y su asesor. No se comparte nada con terceros.",who:"Groupe Invest'IMMO: un equipo de asesores inmobiliarios —Axel, Sandra, Lorenzo y Mathias— que acompaña a los propietarios en la venta y la inversión."},
+ b:{calc:"Abrir la calculadora",join:"Crear mi espacio",esp:"Mi espacio",carte:"Ver las tarjetas"}},
+pt:{t:"Assistente Invest'IMMO",s:"Resposta imediata",hi:"Olá 👋 Respondo às suas perguntas sobre o programa de angariadores. Escolha uma pergunta ou escreva a sua.",ph:"Escreva a sua pergunta…",no:"Não tenho uma resposta precisa. Um consultor pode responder diretamente:",more:"Outras perguntas",wa:"Falar com um consultor",
+ q:{gain:"Quanto ganho?",paid:"Quando sou pago?",net:"O que são «honorários líquidos»?",todo:"O que tenho de fazer?",join:"Como me inscrevo?",track:"Como acompanho as minhas recomendações?",tax:"Preciso de um estatuto?",intl:"Funciona no estrangeiro?",data:"Os meus dados estão protegidos?",who:"Quem são vocês?"},
+ a:{gain:"Recebe 10 % dos honorários líquidos do consultor, pagos na venda. A calculadora dá-lhe uma estimativa conforme o preço.",paid:"Na assinatura da escritura, depois de recebidos os honorários. Se a venda não se concretizar, nada é devido — e nunca paga nada.",net:"Os honorários pagos pelo cliente, sem IVA, após a parte da rede, as contribuições sociais e o pagamento liberatório. Recebe 10 % desse valor final.",todo:"Apenas transmitir o contacto de um proprietário que quer vender e aceita ser contactado. Sem visitas nem negociação: tratamos de tudo.",join:"A inscrição é gratuita e demora um minuto. Escolha o seu consultor em «Da parte de» e adicione a primeira recomendação no seu espaço.",track:"No seu espaço pessoal, cada recomendação mostra a etapa (contacto, avaliação, mandato, venda…). Também pode trocar mensagens privadas com o seu consultor.",tax:"Para uma recomendação pontual não precisa de estatuto: basta declarar o rendimento. Se se tornar regular, um estatuto de independente permite faturar. É assinado um acordo escrito antes de qualquer pagamento.",intl:"Sim, o programa está aberto a nível internacional. As regras (IVA, impostos) dependem do seu país e constam do acordo assinado.",data:"Os seus dados e recomendações só são visíveis para si e para o seu consultor. Nada é partilhado com terceiros.",who:"Groupe Invest'IMMO: uma equipa de consultores imobiliários — Axel, Sandra, Lorenzo e Mathias — que acompanha os proprietários na venda e no investimento."},
+ b:{calc:"Abrir a calculadora",join:"Criar o meu espaço",esp:"O meu espaço",carte:"Ver os cartões"}},
+de:{t:"Invest'IMMO-Assistent",s:"Sofortige Antwort",hi:"Hallo 👋 Ich beantworte Ihre Fragen zum Tippgeber-Programm. Wählen Sie eine Frage oder schreiben Sie Ihre eigene.",ph:"Ihre Frage…",no:"Darauf habe ich keine genaue Antwort. Ein Berater antwortet Ihnen direkt:",more:"Weitere Fragen",wa:"Mit einem Berater sprechen",
+ q:{gain:"Wie viel verdiene ich?",paid:"Wann werde ich bezahlt?",net:"Was sind „Nettohonorare“?",todo:"Was muss ich tun?",join:"Wie melde ich mich an?",track:"Wie verfolge ich meine Empfehlungen?",tax:"Brauche ich einen Status?",intl:"Funktioniert es im Ausland?",data:"Sind meine Daten geschützt?",who:"Wer sind Sie?"},
+ a:{gain:"Sie erhalten 10 % der Nettohonorare des Beraters, ausgezahlt beim Verkauf. Der Rechner zeigt Ihnen eine Schätzung je nach Preis.",paid:"Bei der Beurkundung, sobald die Honorare eingegangen sind. Kommt der Verkauf nicht zustande, ist nichts geschuldet — und Sie zahlen nie etwas.",net:"Die vom Kunden gezahlten Honorare ohne MwSt., nach Netzwerkanteil, Sozialabgaben und Pauschalsteuer. Sie erhalten 10 % dieses Endbetrags.",todo:"Nur den Kontakt eines Eigentümers weitergeben, der verkaufen möchte und mit einem Anruf einverstanden ist. Keine Besichtigung, keine Verhandlung — wir kümmern uns um alles.",join:"Die Anmeldung ist kostenlos und dauert eine Minute. Wählen Sie Ihren Berater unter „Im Auftrag von“ und fügen Sie in Ihrem Bereich Ihre erste Empfehlung hinzu.",track:"In Ihrem persönlichen Bereich zeigt jede Empfehlung ihren Stand (Kontakt, Bewertung, Auftrag, Verkauf…). Sie können Ihrem Berater auch private Nachrichten schreiben.",tax:"Für eine einmalige Empfehlung brauchen Sie keinen Status: Die Vergütung wird einfach angegeben. Wird es regelmäßig, ermöglicht ein Selbstständigen-Status die Rechnungsstellung. Vor jeder Zahlung wird eine schriftliche Vereinbarung unterzeichnet.",intl:"Ja, das Programm ist international offen. Die Regeln (MwSt., Steuern) hängen von Ihrem Land ab und stehen in der unterzeichneten Vereinbarung.",data:"Ihre Daten und Empfehlungen sehen nur Sie und Ihr Berater. Nichts wird an Dritte weitergegeben.",who:"Groupe Invest'IMMO: ein Team von Immobilienberatern — Axel, Sandra, Lorenzo und Mathias — das Eigentümer bei Verkauf und Investition begleitet."},
+ b:{calc:"Rechner öffnen",join:"Meinen Bereich erstellen",esp:"Mein Bereich",carte:"Karten ansehen"}},
+zh:{t:"Invest'IMMO 助手",s:"即时回复",hi:"您好 👋 我来解答关于推荐人计划的问题。请选择一个问题或直接输入。",ph:"输入您的问题…",no:"这个问题我没有准确答案。顾问可以直接为您解答：",more:"其他问题",wa:"联系顾问",
+ q:{gain:"我能赚多少？",paid:"什么时候付款？",net:"什么是“净佣金”？",todo:"我需要做什么？",join:"如何注册？",track:"如何跟进我的推荐？",tax:"需要注册身份吗？",intl:"在国外也可以吗？",data:"我的数据受保护吗？",who:"你们是谁？"},
+ a:{gain:"您可获得顾问净佣金的 10%，在房产售出时支付。计算器可根据价格为您估算。",paid:"在签署买卖契约、佣金到账后支付。若交易未成，无需支付任何费用，您也永远不用付钱。",net:"即客户支付的佣金（不含增值税），扣除网络分成、社保缴费和预缴税后的金额。您获得该最终金额的 10%。",todo:"只需提供一位想卖房并同意被联系的业主的联系方式。无需带看，无需谈判，其余由我们负责。",join:"注册免费，只需一分钟。在“推荐来源”中选择您的顾问，然后在个人空间添加第一条推荐。",track:"在个人空间中，每条推荐都会显示进度（联系、估价、委托、成交…）。您也可以与顾问私信沟通。",tax:"偶尔推荐无需特殊身份，只需申报收入即可。若变为经常性活动，个体经营身份便于开具发票。付款前会签署书面协议。",intl:"可以，本计划面向国际开放。规则（增值税、税务）取决于您所在国家，并写入签署的协议中。",data:"您的数据和推荐仅您和您的顾问可见，不会与第三方共享。",who:"Groupe Invest'IMMO：由 Axel、Sandra、Lorenzo 和 Mathias 组成的房产顾问团队，协助业主出售与投资。"},
+ b:{calc:"打开计算器",join:"创建我的空间",esp:"我的空间",carte:"查看名片"}},
+ar:{t:"مساعد Invest'IMMO",s:"رد فوري",hi:"مرحبًا 👋 أجيب عن أسئلتك حول برنامج الوسطاء. اختر سؤالًا أو اكتب سؤالك.",ph:"اكتب سؤالك…",no:"ليس لدي جواب دقيق عن هذا السؤال. يمكن لمستشار أن يجيبك مباشرة:",more:"أسئلة أخرى",wa:"التحدث إلى مستشار",
+ q:{gain:"كم أربح؟",paid:"متى أحصل على المال؟",net:"ما هي «الأتعاب الصافية»؟",todo:"ماذا عليّ أن أفعل؟",join:"كيف أسجّل؟",track:"كيف أتابع توصياتي؟",tax:"هل أحتاج إلى صفة قانونية؟",intl:"هل يعمل في الخارج؟",data:"هل بياناتي محمية؟",who:"من أنتم؟"},
+ a:{gain:"تحصل على 10٪ من الأتعاب الصافية للمستشار، تُدفع عند البيع. تعطيك الآلة الحاسبة تقديرًا حسب السعر.",paid:"عند توقيع العقد وبعد تحصيل الأتعاب. إذا لم تتم عملية البيع فلا شيء مستحق، ولن تدفع أي شيء أبدًا.",net:"هي الأتعاب التي يدفعها العميل دون ضريبة القيمة المضافة، بعد حصة الشبكة والاشتراكات الاجتماعية والضريبة المقطوعة. تحصل على 10٪ من هذا المبلغ النهائي.",todo:"فقط أرسل جهة اتصال مالك يرغب في البيع ويوافق على أن نتصل به. لا زيارات ولا تفاوض، نحن نتولى كل شيء.",join:"التسجيل مجاني ويستغرق دقيقة. اختر مستشارك في «من طرف» ثم أضف أول توصية من مساحتك.",track:"في مساحتك الشخصية، تظهر مرحلة كل توصية (اتصال، تقييم، تفويض، بيع…). ويمكنك أيضًا مراسلة مستشارك برسائل خاصة.",tax:"لا تحتاج إلى صفة قانونية لتوصية عرضية: يكفي التصريح بالدخل. إذا أصبح النشاط منتظمًا، تتيح لك صفة العامل المستقل إصدار الفواتير. تُوقَّع اتفاقية مكتوبة قبل أي دفع.",intl:"نعم، البرنامج مفتوح دوليًا. القواعد (الضريبة والتصريح) تعتمد على بلدك وتُحدَّد في الاتفاقية الموقعة.",data:"بياناتك وتوصياتك لا يراها سواك ومستشارك. لا تتم مشاركة أي شيء مع أطراف ثالثة.",who:"Groupe Invest'IMMO: فريق من المستشارين العقاريين — أكسل وساندرا ولورينزو وماتياس — يرافق الملاك في البيع والاستثمار."},
+ b:{calc:"فتح الآلة الحاسبة",join:"إنشاء مساحتي",esp:"مساحتي",carte:"عرض البطاقات"}}};
+const BOT_ORDER=["gain","paid","todo","join","net","track","tax","intl","data","who"];
+const BOT_ACT={gain:["calc","#calculateur"],join:["join","#inscription"],track:["esp","#espace"],who:["carte","#carte"]};
+const BOT_KW={gain:"combien gagn gagne commission pourcent % 10 remuner prime earn much money cuanto gano ganar quanto ganho verdien 赚 多少 佣金 أربح كم",
+ paid:"quand paye payé payement paiement versement virement when paid payment cobro cobrar pago pagamento bezahlt zahlung 付款 支付 متى المال",
+ net:"net nets honoraire honoraires frais fee fees tva vat iva mwst netto liquido 净 الأتعاب الصافية",
+ todo:"faire fonctionne recommander proprietaire vendeur contact visite what do work owner seller hacer propietario fazer proprietario tun eigentumer 做 业主 أفعل مالك",
+ join:"inscri inscription compte creer rejoindre sign signup register account join registr inscrev anmeld konto 注册 أسجل تسجيل",
+ track:"suivre suivi statut etape avancement dossier espace message track status stage progress seguir seguimiento acompanh verfolg 跟进 进度 أتابع",
+ tax:"statut auto entrepreneur independant declarer impot fiscal facture convention contrat siret status tax invoice self employed autonomo impuesto estatuto imposto steuer selbststandig 身份 税 فاتورة ضريبة",
+ intl:"pays etranger international suisse espagne france abroad country countries pais extranjero estrangeiro ausland land 国外 国家 الخارج بلد",
+ data:"donnee donnees confidentiel prive securite rgpd data privacy private secure datos dados daten datenschutz 数据 隐私 بيانات",
+ who:"qui vous equipe axel sandra lorenzo mathias groupe invest who team about quienes equipo quem equipa wer team 你们 团队 من أنتم فريق"};
+function botL(){ return BOT[LANG]||BOT.fr; }
+function botNorm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g," "); }
+function botMatch(q){ const n=" "+botNorm(q)+" "; let best=null,bs=0;
+  for(const k in BOT_KW){ let sc=0; BOT_KW[k].split(" ").forEach(w=>{ if(w&&n.includes(w)) sc+=w.length>3?2:1; }); if(sc>bs){ bs=sc; best=k; } }
+  return bs>=2?best:null; }
+function botWa(){ const k=ME&&!isAdmin()?monCons():"axel"; const t=k!=="axel"&&typeof kInfo==="function"?kInfo(k).tel:(SETTINGS.whatsapp||SETTINGS.tel); return (t||"").replace(/\D/g,""); }
+function botMsg(html,me,noScroll){ const b=$("botLog"), d=document.createElement("div"); d.className="bmsg"+(me?" me":""); d.innerHTML=html; b.appendChild(d); if(!noScroll) requestAnimationFrame(()=>b.scrollTo({top:b.scrollHeight,behavior:"smooth"})); return d; }
+function botChips(skip){ const L=botL(); return `<div class="bchips${skip!==undefined?" row":""}">${BOT_ORDER.filter(k=>k!==skip).map(k=>`<button type="button" data-bq="${k}">${esc(L.q[k])}</button>`).join("")}</div>`; }
+function botWaBtn(){ const w=botWa(); return w?`<a class="bact wa" href="https://wa.me/${w}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24">${SOC.wa}</svg>${esc(botL().wa)}</a>`:""; }
+function botAnswer(k,typed){ const L=botL();
+  if(!typed) botMsg(esc(L.q[k]),1);
+  const tp=botMsg('<span class="btyping"><i></i><i></i><i></i></span>');
+  setTimeout(()=>{ tp.remove(); if(!k){ botMsg(esc(L.no)+`<div class="bacts">${botWaBtn()}</div>`); botMsg(`<small>${esc(L.more)}</small>`+botChips(null)); return; }
+    const act=BOT_ACT[k], hide=act&&((act[1]==="#inscription"&&ME)||(act[1]==="#espace"&&(!ME||isAdmin())));
+    const am=botMsg(esc(L.a[k])+(act&&!hide?`<div class="bacts"><a class="bact" href="${act[1]}">${esc(L.b[act[0]])}</a></div>`:""),0,1);
+    botMsg(`<small>${esc(L.more)}</small>`+botChips(k)+`<div class="bacts">${botWaBtn()}</div>`,0,1); const lg=$("botLog"); requestAnimationFrame(()=>lg.scrollTo({top:Math.max(0,am.offsetTop-(typed?70:56)),behavior:"smooth"})); },520); }
+function botInit(){ const L=botL(); $("botT").textContent=L.t; $("botS").textContent=L.s; $("botIn").placeholder=L.ph; $("botLog").innerHTML=""; botMsg(esc(L.hi)+botChips()); $("botLog").dataset.lang=LANG; }
+function botOpen(on){ const p=$("botPanel"); if(on&&$("botLog").dataset.lang!==LANG) botInit(); p.classList.toggle("on",on); $("botFab").classList.toggle("on",on); $("botFab").setAttribute("aria-expanded",on); if(on) setTimeout(()=>{ if(matchMedia("(pointer:fine)").matches) $("botIn").focus(); },250); }
+function botVis(v){ const hide=v==="crm"||v==="carte"; $("bot").hidden=hide; if(hide) botOpen(false); }
+$("botFab").addEventListener("click",()=>botOpen(!$("botPanel").classList.contains("on")));
+$("botX").addEventListener("click",()=>botOpen(false));
+$("botLog").addEventListener("click",e=>{ const q=e.target.closest("[data-bq]"); if(q){ botAnswer(q.dataset.bq); return; } const a=e.target.closest("a.bact:not(.wa)"); if(a) botOpen(false); });
+$("botForm").addEventListener("submit",e=>{ e.preventDefault(); const v=$("botIn").value.trim(); if(!v) return; $("botIn").value=""; botMsg(esc(v),1); botAnswer(botMatch(v),1); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("botPanel").classList.contains("on")) botOpen(false); });
+botVis((location.hash||"#accueil").slice(1));
 }
+
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
