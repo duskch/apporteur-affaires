@@ -1356,6 +1356,45 @@ body.carte .bot{display:none}
 .cswm button>span:not(.ph):not(.cswall){flex:1;display:flex;flex-direction:column}.cswm b{font-size:14px}.cswm small{font-size:12px;color:#9aa5c7}
 .cswm .ok{width:18px;height:18px;fill:none;stroke:#5ff0b0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:820px){.csw{margin-inline-start:0;width:100%}.cswb{width:100%;box-sizing:border-box}.cswm{inset-inline:0;width:auto}}
+/* Biens en vente (carte de Sandra) */
+.vcbiens{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:10px 12px 10px 10px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transition:transform .2s,background .2s}
+.vcbiens:hover{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.09))}.vcbiens:active{transform:scale(.98)}
+.vbth{display:flex;flex:none}.vbth i{width:38px;height:38px;border-radius:11px;background:center/cover #223;box-shadow:0 0 0 2px #1a2c7a;margin-inline-start:-16px}.vbth i:first-child{margin-inline-start:0}
+.vbtx{flex:1;min-width:0;display:flex;flex-direction:column;text-align:start}.vbtx b{font-size:15px;color:#fff}.vbtx small{font-size:12px;color:#bfcdfa}
+.vcbiens>.i{width:18px;height:18px;flex:none;color:#fff}
+.bsheet{position:fixed;inset:0;z-index:300}.bsheet[hidden]{display:none}
+.bsshade{position:absolute;inset:0;background:rgba(3,6,18,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .25s}
+.bspanel{position:absolute;inset:4vh 50% auto auto;transform:translate(50%,24px);width:min(1180px,94vw);max-height:92vh;display:flex;flex-direction:column;border-radius:26px;background:linear-gradient(180deg,#16224a,#0d1430 60%);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 100px rgba(0,0,0,.6);opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+[dir=rtl] .bspanel{inset:4vh auto auto 50%;transform:translate(-50%,24px)}
+.bsheet.on .bsshade{opacity:1}.bsheet.on .bspanel{opacity:1;transform:translate(50%,0)}[dir=rtl] .bsheet.on .bspanel{transform:translate(-50%,0)}
+.bshd{display:flex;align-items:center;gap:14px;padding:18px 20px 10px}.bshd>div{flex:1;min-width:0}
+.bsav{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.bshd small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8ea2e0}.bshd h2{margin:2px 0 0;font-size:22px}
+.bsx{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}.bsx svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.bsf{display:flex;gap:8px;padding:6px 20px 14px;overflow-x:auto;scrollbar-width:none}.bsf::-webkit-scrollbar{display:none}
+.bsf button{all:unset;cursor:pointer;white-space:nowrap;padding:8px 14px;border-radius:99px;font-size:13.5px;font-weight:600;color:#cdd6f6;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.bsf button i{font-style:normal;opacity:.6;margin-inline-start:4px}.bsf button.on{background:#fff;color:#0d1430}
+.bshd,.bsf,.bsft{flex:none}
+#bSheet .bsft{display:flex!important;position:static!important;margin:0!important}
+#bSheet .bspanel{padding:0!important;margin:0!important;min-height:0}
+.bsgrid{flex:1 1 auto;min-height:0;grid-auto-rows:max-content;align-content:start;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.bcard{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#141d40;border:1px solid rgba(255,255,255,.09);color:#fff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.bcard:hover{transform:translateY(-3px);border-color:rgba(126,160,255,.5);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.bimg{position:relative;aspect-ratio:16/10.5;background:center/cover #1c2650}
+.bimg em{position:absolute;top:10px;inset-inline-start:10px;font-style:normal;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px;background:rgba(13,20,48,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.bimg strong{position:absolute;inset:auto 0 0;padding:6px;text-align:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(232,140,40,.92)}
+.bcard.cm .bimg{filter:saturate(.75)}
+.bbody{display:flex;flex-direction:column;gap:6px;padding:13px 14px 14px;flex:1}
+.bprix{font-size:21px;letter-spacing:-.01em}.btit{font-size:14px;color:#dbe3ff;font-weight:600}.btit small{color:#8b97bf;font-weight:500}
+.bmeta{display:flex;flex-wrap:wrap;gap:6px}.bmeta i{font-style:normal;font-size:12px;color:#aab6dc;padding:3px 8px;border-radius:7px;background:rgba(255,255,255,.06)}
+.bgo{margin-top:auto;padding-top:6px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#ff8a3d}.bgo svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.bsft{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:14px 20px;border-top:1px solid rgba(255,255,255,.08);background:rgba(8,12,30,.6);font-size:14px;color:#cdd6f6}
+.bswa{background:#25d366!important;color:#fff!important;border:0;white-space:nowrap}.bswa .i{width:18px;height:18px}
+html.bslock,html.bslock body{overflow:hidden}
+@media(max-width:600px){.bspanel{inset:auto 0 0 0!important;width:auto;max-height:92dvh;transform:translateY(40px)!important;border-radius:24px 24px 0 0}.bsheet.on .bspanel{transform:none!important}
+ .bshd{padding:16px 16px 8px}.bshd h2{font-size:19px}.bsf{padding:4px 16px 12px}.bsgrid{padding:2px 16px 16px;grid-template-columns:1fr;gap:12px}
+ .bcard{flex-direction:row}.bimg{aspect-ratio:auto;width:42%;flex:none;min-height:132px}.bbody{padding:11px 12px;gap:4px}.bprix{font-size:18px}.btit{font-size:13px}.bmeta i{font-size:11px;padding:2px 6px}.bimg em{font-size:10px;top:7px;inset-inline-start:7px}.bimg strong{font-size:10px;padding:4px}
+ .bsft{padding:12px 16px calc(12px + env(safe-area-inset-bottom));font-size:13px}#bSheet .bswa{padding:10px 14px;flex:none}#bsFt{min-width:0}}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -1711,6 +1750,12 @@ window.CONFIG = {
   <div class="vcdots" id="vcDots"><i class="on"></i><i></i><i></i><i></i></div>
   <p class="vcfoot"><a href="#accueil"><span data-i>Programme apporteur d'affaires</span> →</a></p>
 </div>
+<div class="bsheet" id="bSheet" hidden><div class="bsshade" data-bclose></div><section class="bspanel" role="dialog" aria-modal="true" aria-labelledby="bsTitle">
+  <header class="bshd"><span class="bsav ph sd" aria-hidden="true"></span><div><small id="bsEy"></small><h2 id="bsTitle"></h2></div><button type="button" class="bsx" data-bclose aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></header>
+  <div class="bsf" id="bsF"></div>
+  <div class="bsgrid" id="bsGrid"></div>
+  <footer class="bsft"><span id="bsFt"></span><a class="btn bswa" id="bsWa" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"></svg><span>WhatsApp</span></a></footer>
+</section></div>
 <div class="qrbig" id="qrBig" hidden><div class="qrbox"><span id="qrBigC"></span><b id="qrBigN">Axel Binder Dubois</b><small data-i>Touchez pour fermer</small></div></div>
 </main>
 
@@ -3005,6 +3050,7 @@ function drawCons(){
       <div class="vcact"><button type="button" class="btn white lg" data-ksave="${k}"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>${esc(tr("Enregistrer le contact"))}</span></button><button type="button" class="btn glass lg" data-kshare="${k}" aria-label="${esc(tr("Partager"))}"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>
       <div class="vclist">${row("t-tel",'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',"tel:"+tel,i.tel,tr("Mobile"))}${row("t-mail",'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/>',"mailto:"+(i.email||""),i.email,tr("E-mail"))}${wa?row("t-wa",SOC.wa,"https://wa.me/"+wa,i.tel,"WhatsApp",1):""}</div>
       <div class="vcsoc">${[["ig","Instagram",safeUrl(i.instagram)],["li","LinkedIn",safeUrl(i.linkedin)],["wa","WhatsApp",wa?"https://wa.me/"+wa:""]].filter(x=>x[2]).map(([c,l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${l}" class="${c}"><svg class="i" viewBox="0 0 24 24">${SOC[c]}</svg></a>`).join("")}</div>
+      ${k==="sandra"?bienBtn():""}
       <form class="vcform" data-kform="${k}" novalidate><h3>${esc(tr("Laissez-moi vos coordonnées"))}</h3>
         <input name="nom" autocomplete="name" placeholder="${esc(tr("Votre nom"))}"><input name="tel" type="tel" autocomplete="tel" placeholder="${esc(tr("Votre téléphone"))}"><input name="poste" placeholder="${esc(tr("Votre profession"))}"><input name="email" type="email" autocomplete="email" placeholder="${esc(tr("Votre e-mail"))}">
         <div class="vcfb"><button type="submit" class="btn white"><svg class="i" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg><span>${esc(tr("Envoyer"))}</span></button>${wa?`<button type="button" class="btn glass" data-kwa="${k}"><svg class="i" viewBox="0 0 24 24">${SOC.wa}</svg><span>WhatsApp</span></button>`:""}</div>
@@ -3012,6 +3058,27 @@ function drawCons(){
     </div>`; });
   vcFit();
 }
+/* ---- Biens en vente de Sandra ---- */
+const BIENS=[{"id":"31345","t":"Appartement","v":"Tournon-sur-Rhône","cp":"07300","p":45000,"s":30,"pc":1},{"id":"31349","t":"Maison","v":"Romans-sur-Isère","cp":"26100","p":280000,"s":121,"pc":6,"ch":4,"te":545},{"id":"31341","t":"Maison","v":"Saint-Vallier","cp":"26240","p":110000,"s":188,"pc":5,"ch":3},{"id":"31342","t":"Appartement","v":"Tournon-sur-Rhône","cp":"07300","p":160000,"s":122,"pc":4,"ch":3},{"id":"31343","t":"Appartement","v":"Tournon-sur-Rhône","cp":"07300","p":129000,"s":86,"pc":3,"ch":2},{"id":"31197","t":"Maison","v":"Cour-et-Buis","cp":"38122","p":394000,"s":193,"pc":10,"ch":7,"te":1470,"tag":"Exclusivité"},{"id":"31271","t":"Maison","v":"Cour-et-Buis","cp":"38122","p":350000,"s":193,"pc":10,"ch":7,"te":900,"tag":"Exclusivité"},{"id":"31196","t":"Maison","v":"Saint-Georges-les-Bains","cp":"07800","p":435000,"s":178,"pc":8,"ch":5,"te":3000,"tag":"Coup de cœur"},{"id":"30907","t":"Maison","v":"Privas","cp":"07000","p":170000,"s":67,"pc":3,"ch":2,"tag":"Exclusivité"},{"id":"30792","t":"Maison","v":"Charmes-sur-l'Herbasse","cp":"26260","p":594000,"s":210,"pc":7,"ch":5,"tag":"Coup de cœur"},{"id":"30688","t":"Maison","v":"Le Cheylard","cp":"07160","p":274000,"s":214,"pc":7,"ch":4},{"id":"30646","t":"Maison","v":"Beaumont-lès-Valence","cp":"26760","p":850000,"s":190,"pc":6,"ch":4,"te":14820,"tag":"Prestige"},{"id":"30529","t":"Maison","v":"Montélimar","cp":"26200","p":520000,"s":370,"pc":9,"ch":7,"te":3200},{"id":"29418","t":"Local professionnel","v":"Privas","cp":"07000","p":90000,"s":103,"tag":"Exclusivité"},{"id":"30368","t":"Terrain à bâtir","v":"Romans-sur-Isère","cp":"26100","p":120000,"s":1600,"te":1600,"tag":"Coup de cœur"},{"id":"29641","t":"Appartement","v":"Saint-Marcellin","cp":"38160","p":89000,"s":84,"pc":3,"ch":2},{"id":"29578","t":"Appartement","v":"Saint-Marcellin","cp":"38160","p":69000,"s":53,"pc":2,"ch":1},{"id":"29579","t":"Appartement","v":"Saint-Marcellin","cp":"38160","p":79000,"s":63,"pc":3,"ch":2},{"id":"29577","t":"Appartement","v":"Saint-Marcellin","cp":"38160","p":89000,"s":63,"pc":3,"ch":2},{"id":"30256","t":"Maison","v":"Meyzieu","cp":"69330","p":374000,"s":92,"pc":4,"ch":3,"te":619,"tag":"Coup de cœur"},{"id":"29986","t":"Maison","v":"Malataverne","cp":"26780","p":998000,"s":282,"pc":16,"ch":10,"te":15730,"tag":"Prestige"},{"id":"29587","t":"Appartement","v":"Saint-Marcellin","cp":"38160","p":79000,"s":96,"pc":1,"ch":1},{"id":"27503","t":"Maison","v":"Saint-Fortunat-sur-Eyrieux","cp":"07360","p":790000,"s":200,"pc":7,"ch":5,"te":100000,"tag":"Prestige"},{"id":"27328","t":"Maison","v":"Le Chaffal","cp":"26190","p":498000,"s":778,"pc":20,"ch":8,"te":4500,"tag":"Coup de cœur"},{"id":"23923","t":"Terrain à bâtir","v":"Bourg-de-Péage","cp":"26300","p":159000,"s":500,"te":500,"tag":"Exclusivité"},{"id":"29799","t":"Terrain à bâtir","v":"Saint-Georges-les-Bains","cp":"07800","p":153000,"s":980,"te":980,"tag":"Coup de cœur","cm":true},{"id":"29223","t":"Maison","v":"Montchenu","cp":"26350","p":338000,"s":142,"pc":5,"ch":4,"te":10000,"tag":"Coup de cœur","cm":true},{"id":"21811","t":"Maison","v":"Mours-Saint-Eusèbe","cp":"26540","p":239000,"s":157,"pc":4,"ch":3,"te":387,"tag":"Exclusivité","cm":true}];
+const BTYP=o=>o.t==="Maison"?"m":o.t==="Appartement"?"a":"t";
+const eur=n=>n.toLocaleString("fr-FR").replace(/\u202f|\s/g,"\u00a0")+"\u00a0€";
+const m2=n=>n.toLocaleString("fr-FR").replace(/\u202f|\s/g,"\u00a0")+"\u00a0m²";
+function lbcUrl(o){ const rt=o.t==="Maison"?1:o.t==="Appartement"?2:o.t.startsWith("Terrain")?3:5;
+  return "https://www.leboncoin.fr/recherche?category=9&real_estate_type="+rt+"&locations="+encodeURIComponent(o.v+"_"+o.cp)+"&price="+o.p+"-"+o.p; }
+function bienBtn(){ const n=BIENS.filter(o=>!o.cm).length, th=BIENS.slice(0,3).map(o=>`<i style="background-image:url(team/biens/${o.id}.jpg)"></i>`).join("");
+  return `<button type="button" class="vcbiens" data-biens="sandra"><span class="vbth">${th}</span><span class="vbtx"><b>${esc(tr("Ses biens en vente"))}</b><small>${n} ${esc(tr("biens disponibles"))} · ${esc(tr("Drôme & Ardèche"))}</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>`; }
+let BF="";
+function bienDraw(){ const L=BIENS.filter(o=>!BF||BTYP(o)===BF), c=k=>BIENS.filter(o=>!k||BTYP(o)===k).length;
+  $("bsF").innerHTML=[["",tr("Tous")],["m",tr("Maisons")],["a",tr("Appartements")],["t",tr("Terrains & locaux")]].map(([k,l])=>`<button type="button" data-bf="${k}" class="${k===BF?"on":""}">${esc(l)} <i>${c(k)}</i></button>`).join("");
+  $("bsGrid").innerHTML=L.map(o=>{ const meta=[o.t.startsWith("Terrain")?"":m2(o.s),o.pc?o.pc+" "+tr(o.pc>1?"pièces":"pièce"):"",o.ch?o.ch+" "+tr(o.ch>1?"chambres":"chambre"):"",o.te?(o.t.startsWith("Terrain")?"":tr("terrain")+" ")+m2(o.te):""].filter(Boolean);
+    return `<a class="bcard${o.cm?" cm":""}" href="${esc(lbcUrl(o))}" target="_blank" rel="noopener"><span class="bimg" style="background-image:url(team/biens/${o.id}.jpg)">${o.tag?`<em>${esc(tr(o.tag))}</em>`:""}${o.cm?`<strong>${esc(tr("Sous compromis"))}</strong>`:""}</span>
+      <span class="bbody"><b class="bprix">${eur(o.p)}</b><span class="btit">${esc(tr(o.t))} · ${esc(o.v)} <small>(${o.cp})</small></span><span class="bmeta">${meta.map(x=>`<i>${esc(x)}</i>`).join("")}</span><span class="bgo">${esc(tr("Voir l'annonce"))}<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>`; }).join(""); }
+function bienOpen(on){ const sh=$("bSheet"); if(on){ const i=kInfo("sandra"), wa=(i.tel||"").replace(/\D/g,"");
+    $("bsEy").textContent=KNAME.sandra; $("bsTitle").textContent=tr("Biens en vente"); $("bsFt").textContent=tr("Un bien vous intéresse ? Écrivez directement à Sandra.");
+    $("bsWa").href="https://wa.me/"+wa+"?text="+encodeURIComponent(tr("Bonjour Sandra, un de vos biens m'intéresse.")); $("bsWa").querySelector("svg").innerHTML=SOC.wa; bienDraw(); sh.hidden=false; requestAnimationFrame(()=>sh.classList.add("on")); document.documentElement.classList.add("bslock"); }
+  else { sh.classList.remove("on"); document.documentElement.classList.remove("bslock"); setTimeout(()=>{ if(!sh.classList.contains("on")) sh.hidden=true; },260); } }
+document.addEventListener("click",e=>{ if(e.target.closest("[data-biens]")){ e.preventDefault(); bienOpen(true); return; } if(e.target.closest("[data-bclose]")) bienOpen(false); const f=e.target.closest("[data-bf]"); if(f){ BF=f.dataset.bf; bienDraw(); $("bsGrid").scrollTop=0; } });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("bSheet").hidden) bienOpen(false); });
 function vcRef(t){ const r=t.getBoundingClientRect(); return r.left+r.width/2; }
 function vcIdx(){ const t=$("vcTrack"); if(!t) return 0; const m=vcRef(t); let b=0,bd=1e9; [...t.children].forEach((c,j)=>{ const r=c.getBoundingClientRect(), d=Math.abs(r.left+r.width/2-m); if(d<bd){ bd=d; b=j; } }); return b; }
 function vcPos(j){ const t=$("vcTrack"), c=t.children[j]; if(!c) return t.scrollLeft; const r=c.getBoundingClientRect(); return t.scrollLeft+(r.left+r.width/2-vcRef(t)); }
