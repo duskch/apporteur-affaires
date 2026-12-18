@@ -1155,6 +1155,36 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 @keyframes spLogo{to{opacity:1;transform:none}}
 #splash .sp-by{padding-left:.32em}#splash .sp-in{width:100%;margin:0 auto;transform:translateY(-4vh)}#splash .sp-bar{bottom:-56px}
 .ph.mt,.mtph{background:#fff url(icons/logo.jpg?v=1) center/cover no-repeat!important}
+.gxtop .gxtb{margin-inline-start:auto;margin-inline-end:10px}.gxmode:not([hidden])+.gxtb{margin-inline-start:0}.gx:not(.net) .gxtb{display:none}
+.gx.tree .gxtb{background:rgba(127,109,242,.6);box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+.gx.tree #gxSys,.gx.tree #nxHint{display:none}
+.gxtree{position:absolute;inset:0;z-index:2;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 92px) 10px calc(env(safe-area-inset-bottom) + 30px);color:#fff;animation:trIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes trIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gxtree .trlv{text-align:center;font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8ea2e0;margin:0 0 12px}
+.gxtree .trroot{display:flex;flex-direction:column;align-items:center;gap:8px}
+.gxtree .trroot i{width:66px;height:66px;border-radius:50%;background:#fff url(icons/logo.jpg?v=1) center/cover;box-shadow:0 0 0 2px rgba(255,255,255,.5),0 0 30px rgba(127,140,255,.6)}
+.gxtree .trroot b{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.gxtree .trroot span{font-size:12px;color:#aab4e8}
+.gxtree .trstem{width:2px;height:22px;margin:8px auto 0;background:linear-gradient(#7ea0ff,#5ff0b0)}
+.gxtree .trcols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative;margin-top:0}
+.gxtree .trcol{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:22px;min-width:0}
+.gxtree .trcol:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:rgba(126,160,255,.7)}
+.gxtree .trcol:first-child:before{left:50%}.gxtree .trcol:last-child:before{right:50%}.gxtree .trcol:only-child:before{display:none}
+.gxtree .trcol:after{content:"";position:absolute;top:0;left:50%;width:2px;height:22px;margin-left:-1px;background:rgba(126,160,255,.7)}
+.gxtree .trc{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;max-width:100%;text-align:center}
+.gxtree .trc .ph{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 22px rgba(127,109,242,.6)}
+.gxtree .trc b{font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gxtree .trc em{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(95,240,176,.16);color:#5ff0b0}
+.gxtree .trap{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px;padding-top:12px;width:100%}
+.gxtree .trap:before{content:"";position:absolute;top:0;bottom:22px;left:50%;width:1.5px;margin-left:-.75px;background:linear-gradient(rgba(126,160,255,.55),rgba(126,160,255,.12))}
+.gxtree .tra{all:unset;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;max-width:100%;cursor:default}
+.gxtree .tra[data-trapp]{cursor:pointer}
+.gxtree .tra i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:center/cover no-repeat;font:700 12px Inter,system-ui,sans-serif;font-style:normal;color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.gxtree .tra.me i{box-shadow:0 0 0 2.5px #5ff0b0}
+.gxtree .tra small{font-size:11px;color:#d6dcff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gxtree .trnone{font-size:11px;color:#6f7bb0;margin-top:12px}
+.gxtree .trlv2{margin-top:26px}
+@media(min-width:600px){.gxtree{padding-inline:40px}.gxtree .trc .ph{width:64px;height:64px}.gxtree .tra i{width:44px;height:44px}}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -1250,8 +1280,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </div>
 <div class="gx" id="gx" hidden role="dialog" aria-modal="true" aria-label="Mes apporteurs">
   <canvas id="gxSky"></canvas>
-  <div class="gxtop"><div><small id="gxT">Mon réseau</small><b><span id="gxN">0</span> <span id="gxL">apporteurs</span></b></div><div class="gxmode" id="gxMode" hidden><button type="button" data-m="net" aria-label="Graphe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="7" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/><path d="M10 10.5 6.5 7.3M14 10.8l3.4-2.6M10.2 13.6l-2.8 3M13.8 13.6l2.8 3"/></svg></button><button type="button" data-m="orb" aria-label="Orbites"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9" ry="9" stroke-dasharray="2 2.5"/><circle cx="19.5" cy="7" r="1.6"/></svg></button></div><button type="button" class="gxx" id="gxClose" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="gxtop"><div><small id="gxT">Mon réseau</small><b><span id="gxN">0</span> <span id="gxL">apporteurs</span></b></div><div class="gxmode" id="gxMode" hidden><button type="button" data-m="net" aria-label="Graphe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="7" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/><path d="M10 10.5 6.5 7.3M14 10.8l3.4-2.6M10.2 13.6l-2.8 3M13.8 13.6l2.8 3"/></svg></button><button type="button" data-m="orb" aria-label="Orbites"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9" ry="9" stroke-dasharray="2 2.5"/><circle cx="19.5" cy="7" r="1.6"/></svg></button></div><button type="button" class="gxx gxtb" id="gxTreeB" aria-label="Arborescence"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="2.5" y="16" width="6" height="5" rx="1.5"/><rect x="15.5" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M5.5 16v-2.5a1.5 1.5 0 0 1 1.5-1.5h10a1.5 1.5 0 0 1 1.5 1.5V16"/></svg></button><button type="button" class="gxx" id="gxClose" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="gxsys" id="gxSys"></div>
+  <div class="gxtree" id="gxTree" hidden></div>
   <div class="gxsheet" id="gxSheet"></div>
   <div class="nxhint" id="nxHint" data-i>Glissez dans tous les sens pour tourner · pincez pour zoomer</div>
 </div>
@@ -2403,7 +2434,7 @@ function gxSheet(id){ const a=APPS.find(x=>x.id===id); if(!a) return; const st=g
     <div class="gxst"><div><b>${st.n}</b><small>Recos</small></div><div><b>${st.sig}</b><small>Signées</small></div><div class="due"><b>${esc(st.du)}</b><small>À verser</small></div><div class="paid"><b>${esc(st.ve)}</b><small>Versé</small></div></div>
     <div class="gxbt"><button type="button" data-gxchat="${esc(a.id)}">Message</button><button type="button" class="pri" data-see="${esc(a.id)}">Voir sa fiche</button></div>`;
   $("gxSheet").classList.add("on"); }
-function gxClose(){ $("gx").hidden=true; cancelAnimationFrame(GX.raf); cancelAnimationFrame(NX.raf); $("gx").classList.remove("net"); document.documentElement.style.overflow=""; $("gxSheet").classList.remove("on"); }
+function gxClose(){ $("gx").classList.remove("tree"); $("gxTree").hidden=true; $("gx").hidden=true; cancelAnimationFrame(GX.raf); cancelAnimationFrame(NX.raf); $("gx").classList.remove("net"); document.documentElement.style.overflow=""; $("gxSheet").classList.remove("on"); }
 function gxOpen(){ GX.px=GX.py=0; NX.mode="admin"; gxTop(false); $("gx").hidden=false; $("gx").classList.remove("hold"); $("gxSheet").classList.remove("on"); document.documentElement.style.overflow="hidden"; gxBuild(); gxSky(); }
 $("kKpis").addEventListener("click",e=>{ if(e.target.closest(".kpi.go")) netOpen("admin"); });
 /* ---- Réseau façon graphe (obsidian) ---- */
@@ -2465,7 +2496,7 @@ function netSheet(i){ netFocus(i); const n=NX.nodes[i]; if(!n) return;
 function gxTop(net){ const adm=NX.mode==="admin";
   $("gxT").textContent=adm?"Mon réseau":tr("Le réseau des apporteurs"); $("gxL").textContent=adm?"apporteurs":tr("membres actifs");
   $("gxMode").hidden=!adm; $("gxMode").querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.m==="net")===net)); $("gx").classList.toggle("net",net); }
-async function netOpen(mode){ NX.mode=mode; const g=$("gx"); g.hidden=false; g.classList.remove("hold"); $("gxSheet").classList.remove("on"); document.documentElement.style.overflow="hidden";
+async function netOpen(mode){ NX.mode=mode; const g=$("gx"); g.classList.remove("tree"); $("gxTree").hidden=true; g.hidden=false; g.classList.remove("hold"); $("gxSheet").classList.remove("on"); document.documentElement.style.overflow="hidden";
   gxTop(true); $("gxSys").innerHTML=""; gxSky();
   if(mode==="admin") NX.list=APPS.filter(a=>!a.archive).map(a=>({id:a.id,nom:a.nom||a.email,photo:a.photo,pays:a.pays,depuis:a.created_at,conseiller:a.conseiller}));
   else { try{ NX.list=ME?await api.reseau():await api.reseauPublic(); }catch(e){ NX.list=null; } }
@@ -2476,8 +2507,20 @@ async function heroNet(){ try{ const l=ME?await api.reseau():await api.reseauPub
   const av=l.slice(-3).reverse().map(a=>{ const n=a.prenom||""; return a.photo?`<i style="background:url(${esc(a.photo)}) center/cover"></i>`:`<i style="background:${hue(n)}">${esc(initials(n))}</i>`; }).join("")+(l.length>3?`<i class="more">+${l.length-3}</i>`:"");
   $("hNetAv").innerHTML=`<i class="ph"></i>`+av; const t=$("hNetT"); t.removeAttribute("data-i"); t.textContent=`${l.length} ${tr(l.length>1?"apporteurs ont déjà rejoint le réseau":"apporteur a déjà rejoint le réseau")}`; }catch(e){} }
 
+function treeBuild(){ const list=NX.list||[], all=["axel","sandra","lorenzo","mathias"], own=NX.mode==="admin"&&!isSuper();
+  const cols=own?[monCons()]:all, grp=k=>list.filter(a=>(all.includes(a.conseiller)?a.conseiller:"axel")===k);
+  const nm=k=>k==="axel"?"Axel":(CONSN[k]||k);
+  const col=k=>{ const g=grp(k); return `<div class="trcol"><button type="button" class="trc" data-gxcarte="${k}"><span class="ph${phK(k)}"></span><b>${esc(nm(k))}</b><em>${g.length}</em></button>`+
+    (g.length?`<div class="trap">${g.map(a=>{ const n=netName(a), st=a.photo?`background-image:url(${esc(a.photo)})`:`background-color:${hue(n)}`;
+      return `<button type="button" class="tra${a.moi?" me":""}"${NX.mode==="admin"&&a.id?` data-trapp="${esc(a.id)}"`:""}><i style="${st}">${a.photo?"":esc(initials(n))}</i><small>${a.moi?esc(tr("Vous")):esc(n.split(" ")[0])}</small></button>`; }).join("")}</div>`:`<div class="trnone">—</div>`)+`</div>`; };
+  $("gxTree").innerHTML=`<p class="trlv">${esc(tr("Direction"))}</p><div class="trroot"><i></i><b>Groupe Invest'IMMO</b><span>${list.length} ${esc(tr(list.length>1?"apporteurs":"apporteur"))}</span></div><div class="trstem"></div>`+
+    `<div class="trcols" style="--n:${cols.length}">${cols.map(col).join("")}</div>`; }
+function treeSet(on){ $("gx").classList.toggle("tree",on); $("gxTree").hidden=!on; $("gxSheet").classList.remove("on");
+  if(on){ cancelAnimationFrame(NX.raf); treeBuild(); $("gxTree").scrollTop=0; } else if($("gx").classList.contains("net")) netBuild(); }
+$("gxTreeB").addEventListener("click",e=>{ e.stopPropagation(); treeSet(!$("gx").classList.contains("tree")); });
+$("gxTree").addEventListener("click",e=>{ const a=e.target.closest("[data-trapp]"); if(a){ e.stopPropagation(); gxSheet(a.dataset.trapp); } });
 $("gxMode").addEventListener("click",e=>{ const b=e.target.closest("[data-m]"); if(!b) return; $("gxSheet").classList.remove("on");
-  if(b.dataset.m==="net") netOpen("admin"); else { cancelAnimationFrame(NX.raf); gxTop(false); gxBuild(); } });
+  if(b.dataset.m==="net") netOpen("admin"); else { $("gx").classList.remove("tree"); $("gxTree").hidden=true; cancelAnimationFrame(NX.raf); gxTop(false); gxBuild(); } });
 /* Gestes : glisser un point = le déplacer · glisser le fond = tourner l'univers · pincer / molette = zoom */
 const NP=new Map();
 $("gxSys").addEventListener("pointerdown",e=>{ if(!$("nx")) return; NP.set(e.pointerId,{x:e.clientX,y:e.clientY}); try{ e.target.setPointerCapture(e.pointerId); }catch(_){}
@@ -2506,7 +2549,7 @@ $("gx").addEventListener("click",e=>{ if(NX.bgMoved){ NX.bgMoved=0; return; } co
   const gc=e.target.closest("[data-gxchat]"); if(gc){ chatOpen(gc.dataset.gxchat); return; } const see=e.target.closest("[data-see]"); if(see){ gxClose(); openApp(see.dataset.see); return; }
   if(e.target.closest(".nxn")) return;
   if(!e.target.closest(".gxsheet,.gxtop")){ netFocus(null); $("gxSheet").classList.remove("on"); $("gx").classList.remove("hold"); document.querySelectorAll(".gxp.on").forEach(p=>p.classList.remove("on")); } });
-addEventListener("resize",()=>{ if(!$("gx").hidden){ GX.fit&&GX.fit(); $("gx").classList.contains("net")?netBuild():gxBuild(); } });
+addEventListener("resize",()=>{ if(!$("gx").hidden){ GX.fit&&GX.fit(); $("gx").classList.contains("tree")?treeBuild():$("gx").classList.contains("net")?netBuild():gxBuild(); } });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("gx").hidden) gxClose(); });
 /* ---- Messagerie privée ---- */
 const CH={app:null,urls:{},stopLive:null,poll:0,doc:null,un:{}};
