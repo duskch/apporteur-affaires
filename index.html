@@ -1087,6 +1087,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .evp{position:relative;flex:none;width:min(76vw,300px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;scroll-snap-align:start;background:#151a33 center/cover;box-shadow:0 14px 34px rgba(0,0,0,.35);animation:chUp .5s cubic-bezier(.2,.85,.25,1) var(--d,0ms) both}
 .evp::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(5,8,20,.05) 35%,rgba(5,8,20,.9))}
 .evp>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.evpd{position:absolute;top:12px;right:12px;z-index:1;font-style:normal;font-size:11.5px;font-weight:700;color:#fff;padding:5px 11px;border-radius:99px;background:rgba(10,15,30,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .evp>div{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;color:#fff}
 .evp i{display:inline-flex;align-items:center;gap:5px;font-style:normal;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin-bottom:8px}
 .evp b{display:block;font:800 18px Manrope,Inter,sans-serif;line-height:1.2}.evp small{display:block;color:#c9d1ee;font-size:12.5px;margin-top:4px}
@@ -2652,14 +2653,14 @@ function instCheck(){ if(!ME||isAdmin()) return; const st=isStandalone(); $("eAp
 { const _le2=loadEspace; loadEspace=async function(){ await _le2(); instCheck(); }; }
 /* ---- Événements ---- */
 const EV_PAST=[
- {img:"events/barcelone.jpg",t:"Formation immobilière",l:"Barcelone",x:"Formation immobilière internationale en Espagne"},
- {img:"events/zurich.jpg",t:"Formation immobilière",l:"Zurich",x:"Formation immobilière en Suisse"},
- {img:"events/rent-paris.jpg",t:"Salon RENT",l:"Paris",x:"Salon de l'immobilier, conférences et tables rondes"},
- {img:"events/milan.jpg",t:"Convention immobilière",l:"Milan",x:"Convention internationale des indépendants de l'immobilier"},
- {img:"events/monaco.jpg",t:"Formation immobilière exclusive",l:"Monaco",x:"Formation et soirée à Monte-Carlo"},
- {img:"events/monaco-casino.jpg",t:"Meeting professionnel",l:"Monaco",x:"Meeting professionnel et soirée à Monte-Carlo"},
- {img:"events/reserve-geneve.jpg",t:"Présentation du réseau",l:"Genève · La Réserve",x:"Formation et présentation du réseau immobilier"},
- {img:"events/everness-geneve.jpg",t:"Formation pro suisse",l:"Genève · Everness",x:"Immeubles de rendement et marché suisse"}];
+ {img:"events/barcelone.jpg",d:"2026-03-28",t:"Formation immobilière",l:"Barcelone",x:"Formation immobilière internationale en Espagne"},
+ {img:"events/zurich.jpg",d:"2025-12-05",t:"Formation immobilière",l:"Zurich",x:"Formation immobilière en Suisse"},
+ {img:"events/rent-paris.jpg",d:"2025-11-04",t:"Salon RENT",l:"Paris",x:"Salon de l'immobilier, conférences et tables rondes"},
+ {img:"events/milan.jpg",d:"2025-10-10",t:"Convention immobilière",l:"Milan",x:"Convention internationale des indépendants de l'immobilier"},
+ {img:"events/monaco.jpg",d:"2025-08-26",t:"Formation immobilière exclusive",l:"Monaco",x:"Formation et soirée à Monte-Carlo"},
+ {img:"events/monaco-casino.jpg",d:"2025-10-24",t:"Meeting professionnel",l:"Monaco",x:"Meeting professionnel et soirée à Monte-Carlo"},
+ {img:"events/reserve-geneve.jpg",d:"2026-03-28",t:"Présentation du réseau",l:"Genève · La Réserve",x:"Formation et présentation du réseau immobilier"},
+ {img:"events/everness-geneve.jpg",d:"2026-04-24",t:"Formation pro suisse",l:"Genève · Everness",x:"Immeubles de rendement et marché suisse"}].sort((a,b)=>a.d<b.d?1:-1);
 const evList=()=>(Array.isArray(SETTINGS.evenements)?SETTINGS.evenements:[]).filter(e=>e&&e.d&&new Date(e.d+"T23:59")>=new Date()).sort((a,b)=>a.d<b.d?-1:1);
 const evDate=(e,o)=>new Date(e.d+"T12:00").toLocaleDateString(LOCS[LANG],o);
 const evReq=id=>{ try{ return JSON.parse(localStorage.getItem("ev-req")||"[]").includes(id); }catch(e){ return false; } };
@@ -2667,7 +2668,7 @@ const PIN='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="c
 function drawEvents(){ const up=$("evUp"); if(!up) return; const l=evList(), adm=ME&&isAdmin();
   up.innerHTML=l.length?l.map((e,k)=>{ const done=evReq(e.id); return `<div class="evcard" style="--d:${k*70}ms"><div class="evdate"><b>${esc(evDate(e,{day:"numeric"}))}</b><span>${esc(evDate(e,{month:"short"}).replace(".",""))}</span></div><div class="evbody"><b>${esc(e.t||"")}</b><span class="evmeta">${PIN}${esc(e.lieu||"")}${e.h?` · ${esc(e.h.replace(":","h"))}`:""} · ${esc(evDate(e,{weekday:"long"}))}</span>${e.x?`<p>${esc(e.x)}</p>`:""}${adm?"":`<button type="button" class="evinv${done?" done":""}" data-ev="${esc(e.id)}">${done?"✓ "+esc(tr("Demande envoyée")):"🎟️ "+esc(tr("Je veux être invité"))}</button>`}</div></div>`; }).join("")
     :`<div class="evempty"><div class="evei"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><b>${esc(tr("Les prochains événements arrivent bientôt"))}</b><p>${esc(tr(ME?"Vous recevrez l'invitation directement dans vos messages.":"Créez votre espace apporteur pour recevoir les invitations."))}</p>${ME?"":`<a class="btn white" href="#inscription">${esc(tr("Créer mon espace"))}</a>`}</div>`;
-  $("evPast").innerHTML=EV_PAST.map((e,k)=>`<div class="evp" style="--d:${k*60}ms"><img src="${e.img}?v=2" alt="" loading="lazy" decoding="async"><div><i>${PIN}${esc(tr(e.l))}</i><b>${esc(tr(e.t))}</b><small>${esc(tr(e.x))}</small></div></div>`).join("")
+  $("evPast").innerHTML=EV_PAST.map((e,k)=>`<div class="evp" style="--d:${k*60}ms"><img src="${e.img}?v=2" alt="" loading="lazy" decoding="async"><em class="evpd">${esc(evDate(e,{day:"numeric",month:"long",year:"numeric"}))}</em><div><i>${PIN}${esc(tr(e.l))}</i><b>${esc(tr(e.t))}</b><small>${esc(tr(e.x))}</small></div></div>`).join("")
     +`<div class="evpcta"><b>${esc(tr("Le prochain, c'est avec vous ?"))}</b><span>${esc(tr("Les apporteurs actifs sont invités aux prochains événements."))}</span>${ME?"":`<a class="btn white" href="#inscription">${esc(tr("Créer mon espace"))}</a>`}</div>`;
   if($("evAdmList")) $("evAdmList").innerHTML=l.length?l.map(e=>`<div class="evar"><span><b>${esc(e.t)}</b><small>${esc(evDate(e,{weekday:"short",day:"numeric",month:"short",year:"numeric"}))}${e.h?" · "+esc(e.h):""} · ${esc(e.lieu||"")}</small></span><button type="button" data-evinv="${esc(e.id)}">Inviter tous</button><button type="button" class="del" data-evdel="${esc(e.id)}">Supprimer</button></div>`).join(""):`<p class="mut sm" style="margin:0">Aucun événement à venir pour l'instant.</p>`; }
 $("evTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; $("evTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); $("evUp").hidden=b.dataset.t!=="up"; $("evPast").hidden=b.dataset.t!=="past"; });
