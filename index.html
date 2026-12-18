@@ -1427,14 +1427,14 @@ button.vidsoon .vsmsg b{font-size:12px}button.vidsoon .vsmsg span{font-size:10px
 .hmqh button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#dfe6ff;border-radius:999px;padding:7px 14px;font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .hmqv{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;padding:4px 0 8px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .hmqv::-webkit-scrollbar{display:none}
-.hmqt{display:flex;gap:14px;width:max-content}
+.hmqt{display:flex;gap:14px;width:max-content;will-change:transform;backface-visibility:hidden}
 @keyframes hmqM{to{transform:translateX(calc(-50% - 7px))}}
 .hmqt .hmc{display:block;text-decoration:none;-webkit-user-drag:none;-webkit-touch-callout:none;position:relative;flex:none;width:230px;height:150px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#141c36 center/cover no-repeat;cursor:pointer;padding:0;text-align:left;box-shadow:0 14px 30px -14px rgba(0,0,0,.7);transition:transform .5s cubic-bezier(.16,.84,.24,1)}
 .hmqt .hmc:hover{transform:translateY(-4px)}
 .hmqt .hmc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,10,28,.88))}
 .hmqt .hmc span{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font:600 12px Inter,sans-serif;line-height:1.3}
 .hmqt .hmc span b{display:block;font:800 16px Manrope,sans-serif;color:#5ff0b0}
-.hmqt .hmc em{position:absolute;top:10px;left:10px;z-index:1;font:700 11px Inter,sans-serif;font-style:normal;color:#fff;background:rgba(10,15,30,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 9px}
+.hmqt .hmc em{position:absolute;top:10px;left:10px;z-index:1;font:700 11px Inter,sans-serif;font-style:normal;color:#fff;background:rgba(10,15,30,.72);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 9px}
 @media(max-width:600px){.hmq{margin-top:40px}.hmqt .hmc{width:176px;height:124px;border-radius:16px}.hmqt{gap:10px}}
 @media(prefers-reduced-motion:reduce){.hbg i{animation:none}.hbg i:first-child{opacity:1}}
 #dStage,#dStage.ok{color:#fff!important}
@@ -3114,18 +3114,21 @@ function heroMq(){ if(typeof BIENS==="undefined") return; ["hMq","hMq2"].forEach
   const cp=one.replace(/<a class="hmc" /g,'<a class="hmc" tabindex="-1" aria-hidden="true" ');
   t.innerHTML=cp+one+cp; t.onclick=null;
   const v=t.parentElement; v.dir="ltr"; v._p=-1; mqRun(v); }); }
-/* défilement auto + glisser au doigt (scroll natif, boucle infinie sur 3 copies) */
-function mqRun(v){ if(v._run) return; v._run=1; let hold=0, last=0;
-  const red=matchMedia("(prefers-reduced-motion: reduce)").matches, unit=()=>v.scrollWidth/3;
-  const wake=()=>{ hold=performance.now()+2200; };
-  ["pointerdown","touchstart","wheel","mouseenter"].forEach(e=>v.addEventListener(e,wake,{passive:true}));
-  v.addEventListener("mousemove",wake,{passive:true});
-  v.addEventListener("scroll",()=>{ if(Math.abs(v.scrollLeft-v._p)>1.5){ wake(); v._p=v.scrollLeft; } },{passive:true});
-  const step=t=>{ const dt=Math.min(50,t-(last||t)); last=t; const u=unit();
+/* défilement auto fluide (transform GPU, sous-pixel) + glisser au doigt (scroll natif), boucle infinie sur 3 copies */
+function mqRun(v){ if(v._run) return; v._run=1; const t=v.firstElementChild; let hold=0, last=0, auto=false, S=0;
+  const red=matchMedia("(prefers-reduced-motion: reduce)").matches, unit=()=>t.scrollWidth/3;
+  const stop=()=>{ if(auto){ auto=false; t.style.transform=""; v.scrollLeft=Math.round(v._p); } hold=performance.now()+2200; };
+  ["pointerdown","touchstart","wheel"].forEach(e=>v.addEventListener(e,stop,{passive:true}));
+  v.addEventListener("mouseenter",stop,{passive:true}); v.addEventListener("mousemove",stop,{passive:true});
+  v.addEventListener("scroll",()=>{ if(!auto) hold=Math.max(hold,performance.now()+1500); },{passive:true});
+  const step=now=>{ const dt=Math.min(50,now-(last||now)); last=now; const u=unit();
     if(u>0&&v.offsetParent){
-      if(v._p<0){ v._p=u; v.scrollLeft=u; }
-      else if(t>hold){ let p=v.scrollLeft; if(Math.abs(p-v._p)<1.5) p=v._p;
-        if(!red) p+=dt*.028; if(p>=2*u) p-=u; if(p<u*.5) p+=u; v._p=p; v.scrollLeft=p; }
+      if(v._p<0){ v._p=u; t.style.transform=""; v.scrollLeft=u; auto=false; }
+      else if(!red&&now>hold){
+        if(!auto){ let q=v.scrollLeft; if(q>=2*u) q-=u; if(q<u*.5) q+=u; v.scrollLeft=q; S=v.scrollLeft; v._p=S; auto=true; }
+        v._p+=dt*.032; if(v._p>=S+u) v._p-=u;
+        t.style.transform=`translate3d(${(S-v._p).toFixed(2)}px,0,0)`;
+      }
     }
     requestAnimationFrame(step); };
   requestAnimationFrame(step); }
