@@ -351,6 +351,7 @@ footer .soc a.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af)}f
 .side{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px}
 .side button{border-radius:11px;transition:background .15s,color .15s}
 .side button.on{background:linear-gradient(135deg,#2a3c80,#1d2a5c);color:#fff;box-shadow:0 6px 16px rgba(33,85,255,.25)}
+.side button .cnt.hot{background:#ff3b5c;color:#fff}
 .side button.on .cnt{background:rgba(255,255,255,.15);color:#fff}
 .side button svg{width:18px;height:18px}
 .col{background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line)}
@@ -942,6 +943,16 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .cgempty{padding:60px 20px;text-align:center;color:#8e8e8e}
 .chview{background:#000}.cvtop{border:0}.cvtop span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#ccc}
 #cvImg{flex:1;min-height:0;width:100%;object-fit:contain;padding-bottom:env(safe-area-inset-bottom)}
+.inbox{display:grid;gap:8px}
+.ibrow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:16px;background:var(--card,rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.ibrow:hover{background:rgba(255,255,255,.07)}.ibrow .aav{width:48px;height:48px}
+.ibrow b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibrow span.pv{display:block;color:var(--mut);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ibrow.un b,.ibrow.un span.pv{color:#fff;font-weight:700}
+.ibrow .ibr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:12px;color:var(--mut)}
+.ibrow .ibr em{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ff3b5c;color:#fff;font-weight:700;font-size:11.5px;display:grid;place-items:center}
+.ibsec{margin:14px 4px 2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.ibrow.new span.pv{color:var(--ac)}
 /* ===== Animation de lancement ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splash .sp-in{position:relative;max-width:640px}
@@ -1342,6 +1353,7 @@ window.CONFIG = {
       <button data-t="leads"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Liste<span class="cnt" id="cntLeads">0</span></button>
       <button data-t="app"><svg class="i" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Apporteurs<span class="cnt" id="cntApps">0</span></button>
       <button data-t="ct"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h5M14 14h3"/></svg>Contacts<span class="cnt" id="cntCt">0</span></button>
+      <button data-t="msg"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Messages<span class="cnt" id="cntMsg">0</span></button>
       <button data-t="reg"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Réglages</button>
     </div>
     <div>
@@ -1366,6 +1378,7 @@ window.CONFIG = {
         <div class="ctgrid" id="ctList"></div>
         <div class="empty" id="ctEmpty" hidden>Aucun contact pour l'instant. Partagez votre carte : les coordonnées laissées depuis « Ma carte » arrivent ici.</div>
       </div>
+      <div id="t-msg" hidden><div class="inbox" id="inbox"></div></div>
       <form id="t-reg" hidden class="card">
         <div class="relbox">
           <div class="relhd"><span class="relic"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><h3 style="margin:0">Relance trimestrielle</h3><p class="mut sm" style="margin:2px 0 0">Tous les 3 mois, chaque apporteur actif reçoit automatiquement un message de votre part dans sa messagerie.</p></div></div>
@@ -1786,6 +1799,7 @@ function supabaseApi(sb){
     async upDoc(id,f,name){ const path=`${id}/${Date.now()}-${Math.random().toString(36).slice(2,7)}-${(name||"fichier").replace(/[^\w.\-]+/g,"_").slice(-60)}`; chk(await sb.storage.from("documents").upload(path,f,{contentType:f.type||"application/octet-stream"})); return path; },
     async docUrl(path){ return chk(await sb.storage.from("documents").createSignedUrl(path,3600)).signedUrl; },
     async msgsLus(id){ await sb.rpc("messages_lus",{p:id}); },
+    async inbox(){ return chk(await sb.from("messages").select("apporteur_id,de_admin,texte,fichier,nom_fichier,lu,created_at").order("created_at",{ascending:false}).limit(1000)); },
     async nonLus(){ return chk(await sb.from("messages").select("apporteur_id,de_admin").eq("lu",false)); },
     live(cb){ try{ const ch=sb.channel("messages").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},x=>cb(x.new)).subscribe(); return ()=>sb.removeChannel(ch); }catch(e){ return ()=>{}; } },
     async myLeads(id){ return chk(await sb.from("leads").select("*, suivi(*)").eq("apporteur_id",id).order("created_at",{ascending:false})); },
@@ -1837,6 +1851,7 @@ function demoApi(){
     async upDoc(id,f){ if(f.size>4e6) throw new Error("En démo, fichiers limités à 4 Mo."); return await new Promise((ok,ko)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=ko; r.readAsDataURL(f); }); },
     async docUrl(p){ return p; },
     async msgsLus(id){ const adm=S.as==="admin"; (S.messages||[]).forEach(m=>{ if(m.apporteur_id===id&&!!m.de_admin!==adm) m.lu=true; }); save(); },
+    async inbox(){ return (S.messages||[]).slice().sort((a,b)=>a.created_at<b.created_at?1:-1); },
     async nonLus(){ return (S.messages||[]).filter(m=>!m.lu); },
     live(){ return ()=>{}; },
     async relance(){ const ap=S.profiles.filter(p=>p.role==="apporteur"&&!p.archive); ap.forEach(p=>(S.messages=S.messages||[]).push({id:"m"+Date.now()+Math.random(),apporteur_id:p.id,de_admin:true,texte:relText(p.nom),lu:false,created_at:new Date().toISOString()})); save(); return ap.length; },
@@ -1994,7 +2009,8 @@ $("fEtape").innerHTML+=ETAPES.map(([k,v])=>`<option value="${k}">${esc(v)}</opti
 $("dEtape").innerHTML=ETAPES.map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
 $("crmTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
   $("crmTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
-  ["pipe","leads","app","ct","reg"].forEach(t=>$("t-"+t).hidden=t!==b.dataset.t);
+  if(b.dataset.t==="msg") drawInbox();
+  ["pipe","leads","app","ct","msg","reg"].forEach(t=>$("t-"+t).hidden=t!==b.dataset.t);
   $("filters").hidden=!["pipe","leads"].includes(b.dataset.t); });
 ["fQ","fPays","fEtape","fApp"].forEach(i=>$(i).addEventListener("input",drawLeadsViews));
 
@@ -2246,6 +2262,17 @@ async function chatBadges(){ if(!ME) return; let l=[]; try{ l=await api.nonLus()
     if(n&&!CH.notified){ CH.notified=1; try{ navigator.vibrate&&navigator.vibrate([12,60,12]); }catch(e){} } }
   else { document.querySelectorAll("#aRows .arow,#aGal .agi,.apct a.apmsg").forEach(el=>{ el.querySelector(".ubadge")?.remove(); const id=el.dataset.app, n=un[id]; if(n){ const b=document.createElement("em"); b.className="ubadge"; b.textContent=n; (el.querySelector(".aav")?.parentElement||el).style.position="relative"; (el.matches(".agi")?el.querySelector(".agav")||el:el).appendChild(b); } }); }
   if(!CH.stopLive){ CH.stopLive=api.live(m=>{ if(CH.app&&m.apporteur_id===CH.app) chatLoad(false); else chatBadges(); }); } }
+async function drawInbox(){ const el=$("inbox"); if(!el) return; let l=[]; try{ l=await api.inbox(); }catch(err){ el.innerHTML=`<div class="empty">${esc(sqlHint(err))}</div>`; return; }
+  const last={}, un={}; l.forEach(m=>{ if(!last[m.apporteur_id]) last[m.apporteur_id]=m; if(!m.lu&&!m.de_admin) un[m.apporteur_id]=(un[m.apporteur_id]||0)+1; });
+  const act=(APPS||[]).filter(a=>!a.archive), byId=Object.fromEntries((APPS||[]).map(a=>[a.id,a]));
+  const conv=Object.keys(last).filter(id=>byId[id]).sort((a,b)=>last[a].created_at<last[b].created_at?1:-1), rest=act.filter(a=>!last[a.id]);
+  const when=d=>{ const t=new Date(d), n=new Date(); return t.toDateString()===n.toDateString()?t.toLocaleTimeString(LANG||"fr",{hour:"2-digit",minute:"2-digit"}):(n-t<6*864e5?t.toLocaleDateString(LANG||"fr",{weekday:"short"}):t.toLocaleDateString(LANG||"fr",{day:"numeric",month:"short"})); };
+  const pv=m=>(m.de_admin?"Vous : ":"")+(m.fichier?(/\.(jpe?g|png|webp|heic|gif)$/i.test(m.nom_fichier||"")?"📷 Photo":"📎 "+(m.nom_fichier||"Document"))+(m.texte&&DOCS.includes(m.texte)?" · "+m.texte:""):(m.texte||""));
+  el.innerHTML=(conv.length?conv.map(id=>{ const a=byId[id], m=last[id], n=un[id]||0; return `<button type="button" class="ibrow${n?" un":""}" data-chat="${esc(id)}">${avApp(a)}<span><b>${esc(a.nom||a.email||"")}</b><span class="pv">${esc(pv(m))}</span></span><span class="ibr">${esc(when(m.created_at))}${n?`<em>${n}</em>`:""}</span></button>`; }).join(""):`<div class="empty">Aucune conversation pour l'instant.</div>`)
+    +(rest.length?`<div class="ibsec">Démarrer une conversation</div>`+rest.map(a=>`<button type="button" class="ibrow new" data-chat="${esc(a.id)}">${avApp(a)}<span><b>${esc(a.nom||a.email||"")}</b><span class="pv">Écrire un message →</span></span><span class="ibr"></span></button>`).join(""):"");
+}
+$("inbox").addEventListener("click",e=>{ const b=e.target.closest("[data-chat]"); if(b) chatOpen(b.dataset.chat); });
+{ const _cb=chatBadges; chatBadges=async function(){ await _cb(); if(!isAdmin()||!$("cntMsg")) return; const t=Object.values(CH.un||{}).reduce((x,y)=>x+y,0); $("cntMsg").textContent=t; $("cntMsg").classList.toggle("hot",t>0); if(!$("t-msg").hidden) drawInbox(); }; }
 { const _lc=loadCrm, _le=loadEspace, _da=drawApps; loadCrm=async function(){ await _lc(); chatBadges(); }; loadEspace=async function(){ await _le(); chatBadges(); }; drawApps=function(){ _da(); if(CH.un) chatBadges(); }; }
 $("eChat").addEventListener("click",()=>ME&&chatOpen(ME.id));
 $("chClose").addEventListener("click",chatClose);
