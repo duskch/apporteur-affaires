@@ -2673,7 +2673,8 @@ $("fCons").addEventListener("change",()=>loadCrm());
 
 /* ---- Cartes Sandra & Lorenzo (glisser à droite) ---- */
 const KNAME={sandra:"Sandra Dubois",lorenzo:"Lorenzo Binder Dubois"};
-const kInfo=k=>((SETTINGS.cartes||{})[k])||{};
+const KDEF={sandra:{email:"investimmogroupe@gmail.com"},lorenzo:{email:"lorenzo.immopro@gmail.com"}};
+const kInfo=k=>{ const c=((SETTINGS.cartes||{})[k])||{}; return {...KDEF[k],...Object.fromEntries(Object.entries(c).filter(([,v])=>v))}; };
 function drawCons(){
   ["sandra","lorenzo"].forEach(k=>{ const el=$(k==="sandra"?"vcSandra":"vcLorenzo"); if(!el) return; const n=KNAME[k], i=kInfo(k), tel=(i.tel||"").replace(/[^+\d]/g,""), wa=(i.tel||"").replace(/\D/g,"");
     const row=(cls,ic,href,val,lbl,tgt)=>val?`<a class="${cls}" href="${esc(href)}"${tgt?' target="_blank" rel="noopener"':""}><i><svg class="i" viewBox="0 0 24 24">${ic}</svg></i><span><b dir="ltr">${esc(val)}</b><small>${esc(lbl)}</small></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a>`:"";
@@ -2717,7 +2718,7 @@ function vcGo(k){ const t=$("vcTrack"); const c=t.children[k]; if(c) t.scrollTo(
 $("kSave").addEventListener("click",async()=>{ const c={sandra:{tel:$("kSt").value.trim(),email:$("kSe").value.trim()},lorenzo:{tel:$("kLt").value.trim(),email:$("kLe").value.trim()}};
   try{ await api.saveSettings({cartes:c}); SETTINGS.cartes=c; drawCons(); toast("Cartes enregistrées"); }catch(err){ toast(/cartes|column|schema cache/i.test(err.message)?"Exécutez d'abord le SQL « 15 · cartes »":err.message); } });
 { const _dc=drawCarte; drawCarte=function(){ _dc(); drawCons(); const c=new URLSearchParams(location.search).get("c"), j=["axel","sandra","lorenzo"].indexOf(c); if(j>0&&!drawCarte._d){ drawCarte._d=1; setTimeout(()=>{ const t=$("vcTrack"); t.scrollLeft=t.children[j].offsetLeft-t.children[0].offsetLeft; vcFit(); },60); } }; }
-{ const _lc=loadCrm; loadCrm=async function(){ await _lc(); const c=SETTINGS.cartes||{}; [["kSt","sandra","tel"],["kSe","sandra","email"],["kLt","lorenzo","tel"],["kLe","lorenzo","email"]].forEach(([i,k,f])=>{ if(document.activeElement!==$(i)) $(i).value=(c[k]||{})[f]||""; }); }; }
+{ const _lc=loadCrm; loadCrm=async function(){ await _lc(); const c=SETTINGS.cartes||{}; [["kSt","sandra","tel"],["kSe","sandra","email"],["kLt","lorenzo","tel"],["kLe","lorenzo","email"]].forEach(([i,k,f])=>{ if(document.activeElement!==$(i)) $(i).value=kInfo(k)[f]||""; }); }; }
 
 /* ---- Relance trimestrielle ---- */
 function relText(nom){ const pr=String(nom||"").trim().split(/\s+/)[0]; return `Bonjour${pr?" "+pr:""} ! Petit point trimestriel 😊\nAvez-vous dans votre entourage quelqu'un qui souhaite vendre un bien immobilier ?\nUne recommandation = 10 % de mes honoraires nets à la vente.\nRépondez-moi ici ou ajoutez-la directement dans votre espace. Merci !\nAxel`; }
