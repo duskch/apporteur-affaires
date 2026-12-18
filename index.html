@@ -1187,6 +1187,10 @@ const toast = t => { $("toastT").textContent=t; $("toast").classList.add("on"); 
 /* ================= Calcul ================= */
 /* Micro-entreprise : cotisations sociales et versement libératoire, prélevés sur ma part avant les 10 % de l'apporteur */
 const COTIS=22.9, VLIB=1.7;
+/* Honoraires France dégressifs : 6 % jusqu'à 1 M, puis baisse progressive → 2 % à 6 M → 1 % à 50 M */
+function tauxPour(pays,prix){ const P=PAYS[pays]||PAYS.FR; if(pays!=="FR"||!prix) return P.taux;
+  let t; if(prix<=1e6) t=6; else if(prix<=6e6) t=6*Math.pow(prix/1e6,-Math.log(3)/Math.log(6)); else if(prix<=5e7) t=2*Math.pow(prix/6e6,-Math.log(2)/Math.log(50/6)); else t=1;
+  return Math.round(t*100)/100; }
 function calc(o){
   const prix=o.prix||0, ttc=prix*(o.taux||0)/100, ht=ttc/(1+(o.tva||0)/100);
   const base = o.scen==="B" ? ht*(o.partage??50)/100 : ht;
@@ -1243,7 +1247,7 @@ function drawSegs(){
 drawSegs();
 function segInit(id,key,cb){ $(id).addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
   $(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); cs[key]=b.dataset.v; cb&&cb(); drawCalc(); }); }
-segInit("cPays","pays",()=>{ $("cTaux").value=PAYS[cs.pays].taux; $("cCur").textContent=PAYS[cs.pays].cur; });
+segInit("cPays","pays",()=>{ $("cTaux").value=tauxPour(cs.pays,parseP($("cPrix").value)); $("cCur").textContent=PAYS[cs.pays].cur; });
 segInit("cScen","scen");
 /* Curseur logarithmique : 50 000 → 50 000 000 */
 const RMIN=50000, RMAX=50000000;
@@ -1256,8 +1260,8 @@ $("cRange").value=p2r(parseP($("cPrix").value));
 $("cPrix").addEventListener("input",()=>{ const el=$("cPrix"), c=el.selectionStart??el.value.length, dig=el.value.slice(0,c).replace(/\D/g,"").length;
   let n=parseP(el.value); if(n>RMAX) n=RMAX; const t=n?fmtP(n):""; el.value=t;
   let i=0,d=0; while(i<t.length&&d<dig){ if(/\d/.test(t[i])) d++; i++; } try{ el.setSelectionRange(i,i); }catch(e){}
-  $("cRange").value=p2r(n); drawCalc(); });
-$("cRange").addEventListener("input",()=>{ $("cPrix").value=fmtP(r2p(+$("cRange").value)); drawCalc(); });
+  $("cRange").value=p2r(n); $("cTaux").value=tauxPour(cs.pays,n); drawCalc(); });
+$("cRange").addEventListener("input",()=>{ const n=r2p(+$("cRange").value); $("cPrix").value=fmtP(n); $("cTaux").value=tauxPour(cs.pays,n); drawCalc(); });
 $("cTaux").addEventListener("input",drawCalc);
 function drawCalc(){
   const P=PAYS[cs.pays], o={prix:parseP($("cPrix").value),taux:num($("cTaux").value),tva:P.tva,split:SETTINGS.split_defaut??70,scen:cs.scen,partage:50,apport:10};
@@ -1318,7 +1322,7 @@ BG("#0d5c40","#1f9d6c")+dots+`<g class="a-up"><g transform="rotate(-8 195 110)">
 (()=>{ const ST=ETAPES.filter(e=>e[0]!=="abandon"), N=ST.length, PRIX=650000, SL=$("dSlider"); let i=0;
   SL.innerHTML=SLIDES.map((s,k)=>`<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${k+1}">${s.replace(/id="(g|gl|w)"/g,`id="$1s${k}"`).replace(/url\(#(g|gl|w)\)/g,`url(#$1s${k})`)}</svg>`).join("");
   $("dBars").innerHTML=ST.map((_,k)=>`<i data-k="${k}"></i>`).join("");
-  const draw=()=>{ const P=PAYS.FR, r=calc({prix:PRIX,taux:P.taux,tva:P.tva,split:SETTINGS.split_defaut??70,scen:"A",apport:10}), done=i===N-1;
+  const draw=()=>{ const P=PAYS.FR, r=calc({prix:PRIX,taux:tauxPour("FR",PRIX),tva:P.tva,split:SETTINGS.split_defaut??70,scen:"A",apport:10}), done=i===N-1;
     { const s=$("dStage"), w=tr(ST[i][1]); if(s.textContent!==w){ s.textContent=w; s.classList.remove("chg"); void s.offsetWidth; s.classList.add("chg"); } } $("dStage").classList.toggle("ok",i>=7);
     $("dPrice").textContent=tr("Exemple · vente à {p}",{p:money(PRIX,"FR")});
     [...$("dBars").children].forEach((b,k)=>{ b.className=k<=i?(i>=7?"ok":"d"):""; });
@@ -1514,7 +1518,7 @@ $("openProfil").addEventListener("click",()=>{ ["nom","tel","pays","statut"].for
 function leadCalc(l){
   const s=one(l.suivi)||{}, p=l.pays||"FR", P=PAYS[p]||PAYS.FR;
   const prix = s.prix_vente ?? s.prix_affiche ?? l.prix_estime;
-  const o={prix,taux:s.taux_ttc??P.taux,tva:s.tva??P.tva,split:s.split??SETTINGS.split_defaut??70,scen:s.scenario||"A",partage:s.partage??50,apport:s.taux_apport??10};
+  const o={prix,taux:s.taux_ttc??tauxPour(p,prix),tva:s.tva??P.tva,split:s.split??SETTINGS.split_defaut??70,scen:s.scenario||"A",partage:s.partage??50,apport:s.taux_apport??10};
   return {s,o,r:calc(o),prixKnown:prix!=null,final:s.prix_vente!=null};
 }
 function pill(et){ const c=et==="abandon"?"bad":IDX[et]>=7?"ok":IDX[et]>=5?"wa":""; return `<span class="pill ${c}">${esc(tr(ETAPE[et]||ETAPE.recue))}</span>`; }
@@ -1628,7 +1632,7 @@ function openLead(id){
   $("dInfo").innerHTML="<dl>"+dl.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")+"</dl>";
   $("dEtape").value=s.etape||"recue"; $("dScen").value=s.scenario||"A"; $("dUrl").value=s.annonce_url||"";
   $("dPrixAff").value=s.prix_affiche??""; $("dPrixVente").value=s.prix_vente??"";
-  $("dTaux").value=s.taux_ttc??P.taux; $("dTva").value=s.tva??P.tva; $("dSplit").value=s.split??SETTINGS.split_defaut??70;
+  $("dTaux").value=s.taux_ttc??tauxPour(l.pays||"FR",s.prix_vente??s.prix_affiche??l.prix_estime); $("dTva").value=s.tva??P.tva; $("dSplit").value=s.split??SETTINGS.split_defaut??70;
   $("dPartage").value=s.partage??50; $("dApport").value=s.taux_apport??10; $("dNote").value="";
   $("dMsg").className="msg"; $("dDel").textContent="Supprimer";
   $("dHist").innerHTML=(s.historique||[]).slice().reverse().map(h=>`<li><b>${esc(tr(ETAPE[h.etape]||""))}</b>${esc(date(h.d))}${h.note?" – "+esc(h.note):""}</li>`).join("")||`<li>Aucun événement pour l'instant.</li>`;
