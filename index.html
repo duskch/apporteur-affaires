@@ -1187,9 +1187,9 @@ const toast = t => { $("toastT").textContent=t; $("toast").classList.add("on"); 
 /* ================= Calcul ================= */
 /* Micro-entreprise : cotisations sociales et versement libératoire, prélevés sur ma part avant les 10 % de l'apporteur */
 const COTIS=22.9, VLIB=1.7;
-/* Honoraires France dégressifs : 6 % jusqu'à 1 M, puis baisse progressive → 2 % à 6 M → 1 % à 50 M */
+/* Honoraires France : barème (10 000 € / 9 000 € / 10 % / 8 % / 7 %), 6 % jusqu'à 1 M, puis baisse progressive → 2 % à 6 M → 1 % à 50 M */
 function tauxPour(pays,prix){ const P=PAYS[pays]||PAYS.FR; if(pays!=="FR"||!prix) return P.taux;
-  let t; if(prix<=1e6) t=6; else if(prix<=6e6) t=6*Math.pow(prix/1e6,-Math.log(3)/Math.log(6)); else if(prix<=5e7) t=2*Math.pow(prix/6e6,-Math.log(2)/Math.log(50/6)); else t=1;
+  let t; if(prix<20000) return Math.round(1e6/prix*1e4)/1e4; if(prix<=60000) return Math.round(9e5/prix*1e4)/1e4; if(prix<=120000) t=10; else if(prix<=160000) t=8; else if(prix<=230000) t=7; else if(prix<=1e6) t=6; else if(prix<=6e6) t=6*Math.pow(prix/1e6,-Math.log(3)/Math.log(6)); else if(prix<=5e7) t=2*Math.pow(prix/6e6,-Math.log(2)/Math.log(50/6)); else t=1;
   return Math.round(t*100)/100; }
 function calc(o){
   const prix=o.prix||0, ttc=prix*(o.taux||0)/100, ht=ttc/(1+(o.tva||0)/100);
