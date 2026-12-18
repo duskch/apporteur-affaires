@@ -688,7 +688,9 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .gdmini{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;background:linear-gradient(135deg,#3b6bff,#7b3cff);color:#fff;font:700 13px Inter;box-shadow:0 6px 18px rgba(59,90,255,.35);transition:transform .15s}
 .gdmini:active{transform:scale(.94)}
 .gdmini svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:gdB 1.6s ease-in-out infinite}
-@media (min-width:1001px){.gdmini{display:none}}
+@media (min-width:1001px){.gdmini:not(.hjoin){display:none}}
+.hstop{margin-bottom:0}.hstop .eyebrow{margin-bottom:0}.hjoin[hidden]{display:none}
+.hstop{margin-bottom:18px}.hjoin{margin-left:auto}
 /* Vidéo façon YouTube */
 .vidsoon{flex-direction:column;align-items:stretch;gap:12px;max-width:560px;margin-left:auto;margin-right:auto;padding:0 0 14px;overflow:hidden;border-radius:20px}
 .vidwrap .vidsoon{max-width:560px}
@@ -1209,7 +1211,7 @@ window.CONFIG = {
   <div class="hero"><div class="w">
     <div>
       <div class="prep"><i></i><span data-i>Ce projet de mise en relation immobilière est en préparation</span></div>
-      <div class="eyebrow ctrys"><span class="fc fi"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span data-i>Développement international</span></span></div>
+      <div class="astop hstop"><div class="eyebrow ctrys"><span class="fc fi"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span data-i>Développement international</span></span></div><button type="button" class="gdmini hjoin" id="hJoin"><span data-i>Créer mon espace</span><svg viewBox="0 0 24 24"><path d="M12 5v14m0 0-5-5m5 5 5-5"/></svg></button></div>
       <h1 data-ih="hero.h">Un propriétaire veut vendre&nbsp;? <em>Recommandez-le, touchez 10&nbsp;%.</em></h1>
       <p class="lead" data-ih="hero.p">Vous me donnez un contact, vous recevez <b style="color:#fff">10&nbsp;% de mes honoraires nets</b> à la vente.</p>
       <div class="row"><a class="btn white lg" href="#inscription"><span data-i>Recommander un vendeur</span> <svg class="i arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn glass lg" href="#calculateur"><span data-i>Calculer mes gains</span></a></div>
@@ -1982,7 +1984,7 @@ function route(){
   if(v==="connexion" && ME && $("fNewPass").hidden) v = isAdmin() ? "crm" : "espace";
   document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
   document.querySelectorAll("#nav a[data-v]").forEach(a=>a.classList.toggle("on",a.dataset.v===(["calculateur","contact"].includes(anchor)?anchor:v)));
-  $("navCrm").hidden=!isAdmin(); $("navEspace").hidden=!ME||isAdmin(); $("navLogin").hidden=!!ME; $("navJoin").hidden=!!ME; $("navLogout").hidden=!ME;
+  $("navCrm").hidden=!isAdmin(); $("navEspace").hidden=!ME||isAdmin(); $("navLogin").hidden=!!ME; $("navJoin").hidden=!!ME; $("hJoin").hidden=!!ME; $("navLogout").hidden=!ME;
   $("nav").classList.remove("open");
   document.body.classList.toggle("carte",v==="carte"); if(v==="carte") drawCarte();
   if(v==="espace") loadEspace();
@@ -2016,6 +2018,7 @@ function authTab(t){
   $("fLogin").hidden=t!=="login"; $("fSignup").hidden=t!=="signup"; $("fNewPass").hidden=true;
 }
 $("goSignup2").addEventListener("click",()=>$("goSignup").click());
+$("hJoin").addEventListener("click",()=>{ try{ navigator.vibrate&&navigator.vibrate(8); }catch(e){} location.hash="#inscription"; setTimeout(()=>{ authTab("signup"); const f=document.querySelector("#v-connexion .authform"); if(f&&innerWidth<=1000) scrollTo({top:f.getBoundingClientRect().top+scrollY-80,behavior:"smooth"}); },120); });
 $("goSignup").addEventListener("click",()=>{ authTab("signup"); try{ navigator.vibrate&&navigator.vibrate(8); }catch(e){} const f=document.querySelector("#v-connexion .authform"); scrollTo({top:f.getBoundingClientRect().top+scrollY-80,behavior:"smooth"}); });
 $("authTabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) authTab(b.dataset.t); });
 $("fLogin").addEventListener("submit",async e=>{ e.preventDefault();
