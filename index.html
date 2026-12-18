@@ -3077,7 +3077,7 @@ $("cSwM").addEventListener("click",e=>{ const b=e.target.closest("[data-as]"); i
   $("fCons").value=b.dataset.as; try{ localStorage.setItem("crmAs",b.dataset.as); }catch(_){} consUI(); loadCrm(); if(typeof loadContacts==="function") loadContacts(); toast(b.dataset.as?"Compte de "+(b.dataset.as==="axel"?"Axel":CONSN[b.dataset.as])+" affiché":"Vue globale"); });
 document.addEventListener("click",e=>{ if(!e.target.closest("#cSw")) $("cSw").classList.remove("open"); });
 try{ const v=localStorage.getItem("crmAs"); if(v!=null&&CSW.some(x=>x[0]===v)) $("fCons").value=v; }catch(_){}
-{ const de=new URLSearchParams(location.search).get("de"); if(de&&CONSN[de.toLowerCase()]) $("sCons").value=de.toLowerCase(); }
+{ const P=new URLSearchParams(location.search), de=(P.get("de")||P.get("c")||"").toLowerCase(); if(de&&CONSN[de]) $("sCons").value=de; }
 { const _al=applyLang; applyLang=function(){ _al(); try{ consUI(); }catch(e){} }; }
 
 /* ---- Cartes Sandra & Lorenzo (glisser à droite) ---- */
@@ -3098,6 +3098,8 @@ function drawCons(){
       <div class="vclist">${row("t-tel",'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',"tel:"+tel,i.tel,tr("Mobile"))}${row("t-mail",'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/>',"mailto:"+(i.email||""),i.email,tr("E-mail"))}${wa?row("t-wa",SOC.wa,"https://wa.me/"+wa,i.tel,"WhatsApp",1):""}</div>
       <div class="vcsoc">${[["ig","Instagram",safeUrl(i.instagram)],["li","LinkedIn",safeUrl(i.linkedin)],["wa","WhatsApp",wa?"https://wa.me/"+wa:""]].filter(x=>x[2]).map(([c,l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${l}" class="${c}"><svg class="i" viewBox="0 0 24 24">${SOC[c]}</svg></a>`).join("")}</div>
       ${k==="sandra"?bienBtn():""}
+      <button type="button" class="vcqr" data-kqr="${k}"><span class="vcqrc">${kQr(k)}</span><span><b>${esc(tr("Scannez pour m'ajouter"))}</b><small>${esc(tr("Montrez ce code : ma carte s'ouvre sur son téléphone."))}</small></span></button>
+      <a class="vcref" href="#inscription" data-kref="${k}"><span><b>${esc(tr("Vous connaissez un vendeur ?"))}</b><small>${esc(tr("Recommandez-le et touchez 10 % de mes honoraires nets."))}</small></span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <div class="cfslotk" data-cfk="${k}"></div>
     </div>`; const sl=el.querySelector("[data-cfk]"); if(sl) sl.replaceWith(cfClone(k)); });
   vcFit();
@@ -3372,6 +3374,8 @@ document.getElementById("entMail").addEventListener("click",e=>{ const m=SETTING
 
 /* ===== Carte de visite digitale ===== */
 function cardUrl(){ return location.origin+location.pathname+"#carte"; }
+function kUrl(k){ return location.origin+location.pathname+"?c="+k+"#carte"; }
+function kQr(k){ try{ const q=qrcode(0,"M"); q.addData(kUrl(k)); q.make(); return q.createSvgTag({cellSize:4,margin:0,scalable:true}); }catch(e){ return ""; } }
 function drawCarte(){
   const s=SETTINGS, n=s.nom||"Axel Binder Dubois", tel=(s.tel||"").replace(/[^+\d]/g,""), wa=(s.whatsapp||s.tel||"").replace(/\D/g,"");
   $("cName").textContent=n; $("qrBigN").textContent=n; $("cTitre").textContent=tr(s.titre||"");
@@ -3384,7 +3388,10 @@ function drawCarte(){
   if(!$("cQr").firstChild && window.qrcode){ const q=qrcode(0,"M"); q.addData(cardUrl()); q.make();
     const svg=q.createSvgTag({cellSize:4,margin:0,scalable:true}); $("cQr").innerHTML=svg; $("qrBigC").innerHTML=svg; }
 }
-$("cQrBtn").addEventListener("click",()=>{ $("qrBig").hidden=false; });
+$("cQrBtn").addEventListener("click",()=>{ $("qrBigC").innerHTML=$("cQr").innerHTML; $("qrBigN").textContent=SETTINGS.nom||"Axel Binder Dubois"; $("qrBig").hidden=false; });
+document.querySelector("#v-carte .vcref:not([data-kref])")?.addEventListener("click",()=>{ $("sCons").value="axel"; });
+document.addEventListener("click",e=>{ const q=e.target.closest("[data-kqr]"); if(q){ const k=q.dataset.kqr; $("qrBigC").innerHTML=kQr(k); $("qrBigN").textContent=KNAME[k]; $("qrBig").hidden=false; return; }
+  const r=e.target.closest("[data-kref]"); if(r&&CONSN[r.dataset.kref]) $("sCons").value=r.dataset.kref; });
 $("qrBig").addEventListener("click",()=>{ $("qrBig").hidden=true; });
 $("cShare").addEventListener("click",async()=>{ const n=SETTINGS.nom||"Axel Binder Dubois", d={title:n,text:n+" · "+tr("Développement international"),url:cardUrl()};
   try{ if(navigator.share){ await navigator.share(d); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
