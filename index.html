@@ -2777,7 +2777,7 @@ $("fCons").addEventListener("change",()=>loadCrm());
 
 /* ---- Cartes Sandra & Lorenzo (glisser à droite) ---- */
 const KBIO={axel:"BTS PI · 2 ans",sandra:"28 ans d'immobilier · Transaction & investissement",lorenzo:"BTS PI · 2 ans"};
-const KSUB={sandra:"Transaction et investissement depuis plus de 28 ans"};
+const KSUB={sandra:"Transaction et investissement depuis plus de 28 ans",mathias:"Transaction immobilière · Marketing & IA"};
 const KNAME={sandra:"Sandra Dubois",lorenzo:"Lorenzo Binder Dubois",mathias:"Mathias Binder Dubois"};
 const KDEF={sandra:{tel:"+33 6 45 29 33 64",email:"investimmogroupe@gmail.com",instagram:"https://www.instagram.com/sandra.immopro",linkedin:"https://www.linkedin.com/in/sandraduboisimmo"},mathias:{tel:"+33 6 09 95 73 23",email:"rook.immo@gmail.com",instagram:"https://www.instagram.com/rook.immo",linkedin:"https://www.linkedin.com/in/mathias-binder-dubois-26615b349"},lorenzo:{tel:"+33 6 29 87 86 08",email:"lorenzo.immopro@gmail.com",instagram:"https://www.instagram.com/lbd.estate",linkedin:"https://www.linkedin.com/in/lorenzo-binder-dubois-b8a194366"}};
 const kInfo=k=>{ const c=((SETTINGS.cartes||{})[k])||{}; return {...KDEF[k],...Object.fromEntries(Object.entries(c).filter(([,v])=>v))}; };
