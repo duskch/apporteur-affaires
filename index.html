@@ -593,7 +593,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .pfp{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(33,85,255,.07);border:1.5px dashed rgba(126,160,255,.45);cursor:pointer;text-align:start;transition:background .2s,border-color .2s}
 .pfp:hover{background:rgba(33,85,255,.12)}
 .pfc{position:relative;width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#2a3c80,#1d2a5c);color:#c3d0ff;overflow:hidden;box-shadow:0 0 0 2px rgba(126,160,255,.35)}
-.pfc svg{width:22px;height:22px}.pfc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.pfc svg{width:22px;height:22px}.pfc svg.bust{width:100%;height:100%;fill:#c3d0ff;opacity:.85;stroke:none;transform:translateY(3px)}.pfc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 .pft{display:flex;flex-direction:column;gap:2px}.pft b{font-size:14.5px}.pft small{color:#9aa4bd;font-size:12.5px}
 .pfp.has{border-style:solid;border-color:rgba(61,220,151,.6)}.pfp.has img{display:block}.pfp.has .pfc{box-shadow:0 0 0 2px #3ddc97}
 .scan{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1373,7 +1373,7 @@ window.CONFIG = {
       <form class="vcform" id="cForm" novalidate>
         <h3 data-i>Laissez-moi vos coordonnées</h3>
         <p data-i>Scannez votre carte ou remplissez les champs.</p>
-        <label class="pfp" id="pfp"><input type="file" accept="image/*" id="pfIn" hidden><span class="pfc"><img alt=""><svg class="i" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><span class="pft"><b data-i>Ajouter ma photo de profil</b><small data-i>Facultatif</small></span></label>
+        <label class="pfp" id="pfp"><input type="file" accept="image/*" id="pfIn" hidden><span class="pfc"><img alt=""><svg class="bust" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.5 23.5c.6-5.2 4.2-8.2 8.5-8.2s7.9 3 8.5 8.2z"/></svg></span><span class="pft"><b data-i>Ajouter ma photo de profil</b><small data-i>Facultatif</small></span></label>
         <div class="scanlbl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M6 10h6M6 14h4"/><circle cx="17" cy="12" r="2"/></svg><b data-i>Carte de visite papier</b></div>
         <div class="scan">
           <label class="shot" id="shotR"><input type="file" accept="image/*" capture="environment" id="scR" hidden><span class="sh-in"><svg class="i" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><b data-i>Recto</b></span><img alt=""></label>
@@ -1445,8 +1445,8 @@ window.CONFIG = {
         <div class="f"><label for="sTel"><span data-i>Téléphone</span></label><input id="sTel" type="tel" required autocomplete="tel"></div>
       </div>
       <div class="g2">
-        <div class="f"><label for="sPays"><span data-i>Pays de résidence</span></label><select id="sPays"><option value="FR" data-i>France</option><option value="CH" data-i>Suisse</option><option value="ES" data-i>Espagne</option></select></div>
         <div class="f"><label for="sStatut"><span data-i>Statut</span></label><select id="sStatut"><option value="Particulier" data-i>Particulier</option><option value="Indépendant / auto-entrepreneur" data-i>Indépendant / auto-entrepreneur</option><option value="Société" data-i>Société</option><option value="Professionnel (notaire, artisan, gestionnaire…)" data-i>Professionnel (notaire, artisan, gestionnaire…)</option></select></div>
+        <div class="f"><label for="sPays"><span data-i>Pays de résidence</span></label><select id="sPays"><option value="FR" data-i>France</option><option value="CH" data-i>Suisse</option><option value="ES" data-i>Espagne</option></select></div>
       </div>
       <div class="f"><label for="sSecteur"><span data-i>Secteur</span> <span class="mut" data-i>(facultatif)</span></label><input id="sSecteur" data-ip placeholder="Ex. Valence, Drôme"></div>
       <div class="f"><label for="sEmail"><span data-i>E-mail</span></label><input id="sEmail" type="email" required autocomplete="email"></div>
@@ -1629,14 +1629,14 @@ window.CONFIG = {
   <form id="fProfil">
     <div class="dhead"><h3 id="dlgProfilT" style="margin:0"><span data-i>Mon profil</span></h3><button type="button" class="btn ghost icon sp" data-close aria-label="Fermer"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <div class="dbody">
-      <label class="pfp" id="pPh"><input type="file" accept="image/*" id="pPhIn" hidden><span class="pfc"><img alt=""><svg class="i" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><span class="pft"><b data-i>Ma photo de profil</b><small data-i>Facultatif · visible par votre conseiller</small></span></label>
+      <label class="pfp" id="pPh"><input type="file" accept="image/*" id="pPhIn" hidden><span class="pfc"><img alt=""><svg class="bust" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.5 23.5c.6-5.2 4.2-8.2 8.5-8.2s7.9 3 8.5 8.2z"/></svg></span><span class="pft"><b data-i>Ma photo de profil</b><small data-i>Facultatif · visible par votre conseiller</small></span></label>
       <div class="g2">
         <div class="f"><label for="pNom"><span data-i>Nom</span></label><input id="pNom" required></div>
         <div class="f"><label for="pTel"><span data-i>Téléphone</span></label><input id="pTel" type="tel"></div>
       </div>
       <div class="g2">
-        <div class="f"><label for="pPays"><span data-i>Pays</span></label><select id="pPays"><option value="FR" data-i>France</option><option value="CH" data-i>Suisse</option><option value="ES" data-i>Espagne</option></select></div>
         <div class="f"><label for="pStatut"><span data-i>Statut</span></label><select id="pStatut"><option value="Particulier" data-i>Particulier</option><option value="Indépendant / auto-entrepreneur" data-i>Indépendant / auto-entrepreneur</option><option value="Société" data-i>Société</option><option value="Professionnel (notaire, artisan, gestionnaire…)" data-i>Professionnel (notaire, artisan, gestionnaire…)</option></select></div>
+        <div class="f"><label for="pPays"><span data-i>Pays</span></label><select id="pPays"><option value="FR" data-i>France</option><option value="CH" data-i>Suisse</option><option value="ES" data-i>Espagne</option></select></div>
       </div>
       <div class="f"><label for="pSecteur"><span data-i>Secteur</span> <span class="mut" data-i>(facultatif)</span></label><input id="pSecteur" data-ip placeholder="Ex. Valence, Drôme"></div>
       <button class="btn" type="submit"><span data-i>Enregistrer</span></button>
