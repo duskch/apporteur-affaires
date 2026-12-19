@@ -2,7 +2,7 @@
   "name": "Groupe Invest'IMMO · Apporteurs",
   "short_name": "Invest'IMMO",
   "description": "Recommandez un vendeur et suivez vos ventes.",
-  "start_url": "./#espace",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0a0f1e",

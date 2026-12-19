@@ -1580,7 +1580,10 @@ html.spl .hero .w>div:first-child>*,html.spl .hero .visual{animation-play-state:
   <div class="sp-bar"><i></i></div>
 </div></div>
 <script>
-(()=>{ const S=document.getElementById("splash"), h=(location.hash||"").slice(1);
+(()=>{ /* Lancement depuis l'icône (app installée) : on démarre sur l'accueil avec l'animation, pas sur la connexion */
+  try{ const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true, nav=(performance.getEntriesByType("navigation")[0]||{}).type;
+    if(sa&&nav!=="reload"&&location.hash==="#espace") history.replaceState(null,"",location.pathname+location.search); }catch{}
+  const S=document.getElementById("splash"), h=(location.hash||"").slice(1);
   if(["espace","crm","connexion","inscription","carte"].includes(h)){ S.remove(); return; }
   document.documentElement.classList.add("spl");
   const T={fr:["Apporteur d'affaires","immobilier","Développement international"],
