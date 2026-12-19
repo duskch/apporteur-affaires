@@ -1583,6 +1583,7 @@ html.spl .hero .w>div:first-child>*,html.spl .hero .visual{animation-play-state:
 @media(prefers-reduced-motion:reduce){html.mo .rv{opacity:1;transform:none}.hero h1 em{animation:none}}
 @media(prefers-reduced-motion:reduce){.slider *{animation:none!important;stroke-dashoffset:0!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){#splash .sp-lw,#splash .sp-by,#splash h2 .ch,#splash h2 .w2,#splash .sp-c .fc,#splash .sp-wip{opacity:1!important;transform:none!important;filter:none!important}#splash .sp-line{width:min(280px,64vw)}#splash .sp-ring .prg{stroke-dashoffset:0}#splash .sp-stars i{opacity:.6}}
 </style>
 </head>
 <body>
@@ -1595,7 +1596,7 @@ html.spl .hero .w>div:first-child>*,html.spl .hero .visual{animation-play-state:
 <script>
 (()=>{ /* Lancement depuis l'icône (app installée) : on démarre sur l'accueil avec l'animation, pas sur la connexion */
   try{ const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true, nav=(performance.getEntriesByType("navigation")[0]||{}).type;
-    if(sa&&nav!=="reload"&&location.hash==="#espace") history.replaceState(null,"",location.pathname+location.search); }catch{}
+    if(sa&&nav!=="reload"&&!location.search&&["#espace","#crm","#connexion","#equipe"].includes(location.hash)) history.replaceState(null,"",location.pathname+location.search); }catch{}
   const S=document.getElementById("splash"), h=(location.hash||"").slice(1);
   if(["espace","crm","connexion","inscription","carte"].includes(h)){ S.remove(); return; }
   document.documentElement.classList.add("spl");
@@ -1616,7 +1617,7 @@ html.spl .hero .w>div:first-child>*,html.spl .hero .visual{animation-play-state:
   { const st=document.getElementById("spStars"); if(st){ let hs=""; for(let k=0;k<46;k++){ const z=(Math.random()*2.4+1).toFixed(1); hs+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;width:'+z+'px;height:'+z+'px;--o:'+(Math.random()*.6+.4).toFixed(2)+';--d:'+(Math.random()*2.5+2).toFixed(1)+'s;--l:-'+(Math.random()*4).toFixed(1)+'s"></i>'; } st.innerHTML=hs; } }
   let done=false; const R=document.documentElement, end=()=>{ if(done) return; done=true; S.classList.add("out"); R.classList.remove("spl"); R.classList.add("spo"); setTimeout(()=>S.remove(),900); setTimeout(()=>R.classList.remove("spo"),1000); };
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  setTimeout(end, reduce?600:2700); S.addEventListener("click",end);
+  setTimeout(end, reduce?1500:2700); S.addEventListener("click",end);
 })();
 </script>
 
