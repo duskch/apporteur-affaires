@@ -2,11 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1e">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Club apporteur d'affaires International"><meta property="og:title" content="Club apporteur d'affaires International"><meta property="og:description" content="Recommandez un propriétaire vendeur et recevez 10 % des honoraires nets. Suivez vos ventes en temps réel."><meta property="og:url" content="https://duskch.github.io/apporteur-affaires/"><meta property="og:image" content="https://duskch.github.io/apporteur-affaires/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://duskch.github.io/apporteur-affaires/og-image.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
-<link rel="icon" type="image/png" href="icons/icon-192.png?v=2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Invest'IMMO"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Invest'IMMO"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="color-scheme" content="dark">
 <title>Programme apporteur d'affaires by Axel Binder Dubois – Développement international</title>
 <meta name="claude:search" content="Site de programme d'apporteur d'affaires immobilier à l'international. Les visiteurs simulent leur rémunération avec un calculateur, les apporteurs recommandent des vendeurs et suivent leurs ventes, le conseiller gère tout dans un CRM avec pipeline. Design bleu nuit moderne, proche d'une page de parrainage ou de programme partenaire.">
 <meta name="description" content="Recommandez un propriétaire vendeur et recevez 10 % des honoraires nets. Suivez vos ventes en temps réel.">
@@ -1152,9 +1152,6 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .hgrp{display:flex;align-items:center;justify-content:center;gap:7px;width:fit-content;margin:-26px auto 16px;font:600 11px Inter,sans-serif;color:rgba(255,255,255,.72);letter-spacing:.14em;text-transform:uppercase;animation:hgIn .8s cubic-bezier(.16,.84,.24,1) both}
 .hgrp .ilogo{width:22px;height:22px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 @keyframes hgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-#splash .sp-logo{width:92px;height:92px;margin:0 auto 22px;border-radius:50%;background:#fff url(icons/logo.jpg?v=1) center/cover no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 18px 50px rgba(51,85,255,.55);opacity:0;transform:scale(.6);animation:spLogo .8s cubic-bezier(.34,1.56,.64,1) .05s forwards}
-@keyframes spLogo{to{opacity:1;transform:none}}
-#splash .sp-by{padding-left:.32em}#splash .sp-in{width:100%;margin:0 auto;transform:translateY(-4vh)}#splash .sp-bar{bottom:-56px}
 .ph.mt,.mtph{background:url(team/mathias.jpg) center/cover no-repeat!important}
 .gxtop .gxtb{margin-inline-start:auto;margin-inline-end:10px}.gxmode:not([hidden])+.gxtb{margin-inline-start:0}.gx:not(.net) .gxtb{display:none}
 .gx.tree .gxtb{background:rgba(127,109,242,.6);box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
@@ -1526,35 +1523,51 @@ footer#contact{padding:34px 0 calc(90px + env(safe-area-inset-bottom))}
 footer#contact .rv{opacity:1!important;transform:none!important;filter:none!important}
 .fbot{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;color:#7d88ad}.fbot b{color:#aab4d6;font-weight:600}
 /* ===== Animation de lancement ===== */
-#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#1b2f7a 0%,#0d1638 48%,#070b1a 100%);color:#fff;text-align:center;padding:24px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#splash .sp-in{position:relative;max-width:640px}
-#splash .sp-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
-#splash .sp-orb.o1{width:340px;height:340px;background:#3355ff;left:-120px;top:-160px;animation:spOrb 3s ease-in-out both}
-#splash .sp-orb.o2{width:300px;height:300px;background:#18c08a;right:-120px;bottom:-150px;opacity:.35;animation:spOrb 3s ease-in-out .2s both reverse}
-#splash .sp-wip{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 28px);text-align:center;margin:0;font:500 13px/1.3 Inter,system-ui,sans-serif;color:#fff;opacity:0;animation:spFade .7s ease .05s forwards}
-#splash .sp-by{font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#8ea2e0;opacity:0;animation:spFade .7s ease .15s forwards}
-#splash .sp-line{height:2px;width:0;margin:18px auto 22px;background:linear-gradient(90deg,transparent,#7ea0ff,#5ff0b0,transparent);animation:spLine .9s cubic-bezier(.65,0,.35,1) .3s forwards}
-#splash h2{margin:0;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:clamp(34px,9vw,64px);line-height:1.05;letter-spacing:-.02em}
-#splash h2 .w2{display:block}
+#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(130% 90% at 50% 40%,#2140a8 0%,#122063 38%,#0a1233 68%,#050816 100%);color:#fff;text-align:center;padding:calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#splash .sp-in{position:relative;z-index:2;width:100%;max-width:680px;margin:0 auto;transform:translateY(-3vh)}
+#splash .sp-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+#splash .sp-orb.o1{width:460px;height:460px;background:#3a5cff;left:-170px;top:-150px;opacity:.75;animation:spDrift 6s ease-in-out infinite alternate}
+#splash .sp-orb.o2{width:420px;height:420px;background:#14c98f;right:-170px;bottom:-140px;opacity:.5;animation:spDrift 7s ease-in-out -2s infinite alternate-reverse}
+#splash .sp-orb.o3{width:300px;height:300px;background:#7b4dff;right:-90px;top:22%;opacity:.38;animation:spDrift 8s ease-in-out -4s infinite alternate}
+#splash .sp-stars{position:absolute;inset:0;z-index:1;pointer-events:none}
+#splash .sp-stars i{position:absolute;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 6px 1px rgba(190,210,255,.8);animation:spTw var(--d) ease-in-out var(--l) infinite}
+#splash .sp-lw{position:relative;width:min(48vw,184px);aspect-ratio:1;margin:0 auto 26px;display:grid;place-items:center;opacity:0;transform:scale(.55);animation:spLogo .9s cubic-bezier(.34,1.56,.64,1) .05s forwards}
+#splash .sp-glow{position:absolute;inset:-22%;border-radius:50%;background:conic-gradient(from 0deg,#2155ff,#7ea0ff,#5ff0b0,#c3d0ff,#2155ff);filter:blur(28px);opacity:.55;animation:spin 5s linear infinite}
+#splash .sp-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+#splash .sp-ring circle{fill:none;stroke-width:2.6}
+#splash .sp-ring .trk{stroke:rgba(255,255,255,.14)}
+#splash .sp-ring .prg{stroke:url(#spGr);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px #7ea0ff);animation:spRing 2.5s cubic-bezier(.65,0,.35,1) .2s forwards}
+#splash .sp-wave{position:absolute;inset:12%;border-radius:50%;border:2px solid rgba(160,190,255,.8);opacity:0;animation:spWave 1.6s ease-out .35s 2}
+#splash .sp-logo{position:relative;width:76%;aspect-ratio:1;border-radius:50%;background:#fff url(icons/logo.jpg?v=1) center/cover no-repeat;box-shadow:0 0 0 3px rgba(255,255,255,.3),0 20px 60px rgba(51,85,255,.7)}
+#splash .sp-by{padding-left:.32em;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#a9bbf5;opacity:0;animation:spFade .7s ease .2s forwards}
+#splash .sp-line{height:2px;width:0;margin:18px auto 22px;background:linear-gradient(90deg,transparent,#7ea0ff,#5ff0b0,transparent);box-shadow:0 0 10px rgba(126,160,255,.6);animation:spLine .9s cubic-bezier(.65,0,.35,1) .35s forwards}
+#splash h2{margin:0;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:clamp(34px,9.8vw,76px);line-height:1.04;letter-spacing:-.025em;text-shadow:0 6px 30px rgba(10,20,80,.6)}
+#splash h2 .w2{display:block}#splash h2 .wd{display:inline-block;white-space:nowrap}
 #splash h2 .ch{display:inline-block;opacity:0;transform:translateY(.6em) rotate(6deg);filter:blur(8px);animation:spCh .7s cubic-bezier(.16,.84,.24,1) forwards}
-#splash h2 em{font-style:normal;background:linear-gradient(90deg,#7ea0ff,#c3d0ff 40%,#5ff0b0 60%,#7ea0ff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 3s linear infinite}
-#splash h2 em .ch{color:transparent;background:inherit;-webkit-background-clip:text;background-clip:text}
-#splash .sp-c{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
-#splash .sp-c .fc{display:inline-flex;align-items:center;gap:8px;border-radius:99px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(14px) scale(.9);animation:spPop .6s cubic-bezier(.34,1.56,.64,1) forwards;font-size:15px;padding:6px 14px 6px 6px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-#splash .sp-c .fc svg{width:24px;height:24px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
-#splash .sp-bar{position:absolute;left:50%;bottom:-70px;transform:translateX(-50%);width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
-#splash .sp-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#7ea0ff,#5ff0b0);transform-origin:left;transform:scaleX(0);animation:spBar 2.5s cubic-bezier(.65,0,.35,1) .1s forwards}
-#splash.out{animation:spOut .75s cubic-bezier(.76,0,.24,1) forwards;pointer-events:none}
-#splash.out .sp-in{animation:spUp .6s cubic-bezier(.76,0,.24,1) forwards}
+#splash h2 em{font-style:normal;background:linear-gradient(90deg,#7ea0ff,#c3d0ff 40%,#5ff0b0 60%,#7ea0ff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 22px rgba(95,240,176,.45));animation:shim 3s linear infinite}
+#splash h2 em .wd{background:inherit;-webkit-background-clip:text;background-clip:text}#splash h2 em .ch{color:transparent;background:inherit;-webkit-background-clip:text;background-clip:text}
+#splash .sp-c{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+#splash .sp-c .fc{display:inline-flex;align-items:center;gap:9px;border-radius:99px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(14px) scale(.9);animation:spPop .6s cubic-bezier(.34,1.56,.64,1) forwards;font-size:16px;padding:7px 16px 7px 7px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#splash .sp-wip{position:absolute;z-index:2;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 28px);text-align:center;margin:0;font:500 13px/1.3 Inter,system-ui,sans-serif;color:rgba(255,255,255,.75);opacity:0;animation:spFade .7s ease .6s forwards}
+#splash.out{animation:spOut .85s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+#splash.out .sp-lw{animation:spZoom .85s cubic-bezier(.7,0,.2,1) forwards}
+#splash.out .sp-by,#splash.out .sp-line,#splash.out h2,#splash.out .sp-c,#splash.out .sp-wip{animation:spAway .5s cubic-bezier(.7,0,.2,1) forwards}
+html.spo .top,html.spo main.view.on{animation:spReveal .9s cubic-bezier(.16,.84,.24,1) both}
 @keyframes spFade{to{opacity:1}}
-@keyframes spLine{to{width:min(260px,60vw)}}
+@keyframes spLine{to{width:min(280px,64vw)}}
 @keyframes spCh{to{opacity:1;transform:none;filter:none}}
 @keyframes spPop{to{opacity:1;transform:none}}
-@keyframes spBar{to{transform:scaleX(1)}}
-@keyframes spOrb{from{transform:scale(.6) translate(0,0)}to{transform:scale(1.1) translate(40px,30px)}}
-@keyframes spOut{to{clip-path:inset(0 0 100% 0)}}
-@keyframes spUp{to{transform:translateY(-60px);opacity:0}}
+@keyframes spLogo{to{opacity:1;transform:none}}
+@keyframes spRing{to{stroke-dashoffset:0}}
+@keyframes spWave{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes spTw{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:var(--o);transform:translateY(-14px) scale(1)}}
+@keyframes spDrift{from{transform:translate(0,0) scale(.9)}to{transform:translate(50px,40px) scale(1.15)}}
+@keyframes spOut{0%{opacity:1}55%{opacity:1}100%{opacity:0;transform:scale(1.08)}}
+@keyframes spZoom{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(5)}}
+@keyframes spAway{to{opacity:0;transform:translateY(24px)}}
+@keyframes spReveal{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 html.spl,html.spl body{overflow:hidden}
+.top{padding-top:env(safe-area-inset-top)}.drawer{padding-top:env(safe-area-inset-top)}.ctmodal{padding-top:calc(env(safe-area-inset-top) + 24px)}
 html.spl .hero .w>div:first-child>*,html.spl .hero .visual{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
 /* Accueil mobile : boutons alignés pleine largeur */
@@ -1573,11 +1586,11 @@ html.spl .hero .w>div:first-child>*,html.spl .hero .visual{animation-play-state:
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="sp-wip"><span data-i>Site en cours de développement</span></div><div class="sp-orb o1"></div><div class="sp-orb o2"></div><div class="sp-in">
-  <div class="sp-logo"></div>
+<div id="splash" aria-hidden="true"><div class="sp-orb o1"></div><div class="sp-orb o2"></div><div class="sp-orb o3"></div><div class="sp-stars" id="spStars"></div><div class="sp-wip"><span data-i>Site en cours de développement</span></div><div class="sp-in">
+  <div class="sp-lw"><div class="sp-glow"></div><svg class="sp-ring" viewBox="0 0 100 100"><defs><linearGradient id="spGr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ea0ff"/><stop offset="1" stop-color="#5ff0b0"/></linearGradient></defs><circle class="trk" cx="50" cy="50" r="48"/><circle class="prg" cx="50" cy="50" r="48" pathLength="1"/></svg><div class="sp-wave"></div><div class="sp-logo"></div></div>
   <div class="sp-by">Groupe Invest'IMMO</div><div class="sp-line"></div>
   <h2><span class="w2" id="spA">Apporteur d'affaires</span><em class="w2" id="spB">immobilier</em></h2>
-  <div class="sp-bar"><i></i></div>
+  <div class="sp-c"><span class="fc fi"><svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span id="spINT">Développement international</span></span></div>
 </div></div>
 <script>
 (()=>{ /* Lancement depuis l'icône (app installée) : on démarre sur l'accueil avec l'animation, pas sur la connexion */
@@ -1596,11 +1609,12 @@ html.spl .hero .w>div:first-child>*,html.spl .hero .visual{animation-play-state:
   let L="fr"; try{ const v=localStorage.getItem("lang"); L=T[v]?v:(T[(navigator.language||"fr").slice(0,2)]?(navigator.language||"fr").slice(0,2):"fr"); }catch{}
   const t=T[L], cut=L==="zh"||L==="ar";
   const split=(el,txt,d0)=>{ if(cut){ el.textContent=txt; el.style.cssText="display:block;opacity:0;animation:spCh .8s cubic-bezier(.16,.84,.24,1) "+d0+"s forwards"; return; }
-    el.innerHTML=[...txt].map((c,k)=>c===" "?" ":'<span class="ch" style="animation-delay:'+(d0+k*.035).toFixed(3)+'s">'+c.replace("<","&lt;")+'</span>').join(""); };
+    let k=0; el.innerHTML=txt.split(" ").map(w=>'<span class="wd">'+[...w].map(c=>'<span class="ch" style="animation-delay:'+(d0+(k++)*.035).toFixed(3)+'s">'+c.replace("<","&lt;")+'</span>').join("")+'</span>').join(" "); };
   split(document.getElementById("spA"),t[0],.45); split(document.getElementById("spB"),t[1],.85);
   if(L==="ar") S.dir="rtl";
-  { const e=document.getElementById("spINT"); if(e){ e.textContent=t[2]; e.parentNode.style.animationDelay="1.35s"; } }
-  let done=false; const end=()=>{ if(done) return; done=true; S.classList.add("out"); document.documentElement.classList.remove("spl"); setTimeout(()=>S.remove(),800); };
+  { const e=document.getElementById("spINT"); if(e){ e.textContent=t[2]; e.parentNode.style.animationDelay="1.25s"; } }
+  { const st=document.getElementById("spStars"); if(st){ let hs=""; for(let k=0;k<46;k++){ const z=(Math.random()*2.4+1).toFixed(1); hs+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;width:'+z+'px;height:'+z+'px;--o:'+(Math.random()*.6+.4).toFixed(2)+';--d:'+(Math.random()*2.5+2).toFixed(1)+'s;--l:-'+(Math.random()*4).toFixed(1)+'s"></i>'; } st.innerHTML=hs; } }
+  let done=false; const R=document.documentElement, end=()=>{ if(done) return; done=true; S.classList.add("out"); R.classList.remove("spl"); R.classList.add("spo"); setTimeout(()=>S.remove(),900); setTimeout(()=>R.classList.remove("spo"),1000); };
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   setTimeout(end, reduce?600:2700); S.addEventListener("click",end);
 })();
