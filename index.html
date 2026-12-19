@@ -1491,6 +1491,7 @@ button.vidsoon .vsmsg b{font-size:12px}button.vidsoon .vsmsg span{font-size:10px
 .mgrb svg{width:10px;height:10px;fill:#6b4300}
 .nxn.mgr>i{box-shadow:0 0 0 2px #f5c542,0 0 16px 4px rgba(245,197,66,.45)!important}
 .nxn.mgr>small::after{content:" ★";color:#f5c542}
+.tra.mgr i{box-shadow:0 0 0 2px #f5c542,0 0 16px 4px rgba(245,197,66,.45)!important}.tra.mgr small::after{content:" ★";color:#f5c542}
 .gxp.mgr>span>button{box-shadow:0 0 0 2px #f5c542,0 0 16px 4px rgba(245,197,66,.45)!important}
 .mgrtag{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(245,197,66,.15);color:#f5c542;font:700 11px Inter,sans-serif}
 .mgrtag .mgrb{position:static;width:14px;height:14px;box-shadow:none}.mgrtag .mgrb svg{width:9px;height:9px}
@@ -3009,7 +3010,8 @@ function treeBuild(){ const list=NX.list||[], all=["axel","sandra","lorenzo","ma
   const nm=k=>k==="axel"?"Axel":(CONSN[k]||k);
   const col=k=>{ const g=grp(k); return `<div class="trcol"><button type="button" class="trc" data-gxcarte="${k}"><span class="ph${phK(k)}"></span><b>${esc(nm(k))}</b><em>${g.length}</em></button>`+
     (g.length?`<div class="trap">${g.map(a=>{ const n=netName(a), st=a.photo?`background-image:url(${esc(a.photo)})`:`background-color:${hue(n)}`;
-      return `<button type="button" class="tra${a.moi?" me":""}"${NX.mode==="admin"&&a.id?` data-trapp="${esc(a.id)}"`:""}><i style="${st}">${a.photo?"":esc(initials(n))}</i><small>${a.moi?esc(tr("Vous")):esc(n.split(" ")[0])}</small></button>`; }).join("")}</div>`:`<div class="trnone">—</div>`)+`</div>`; };
+      const mg=a.cle&&list.some(x=>x.pcle===a.cle);
+      return `<button type="button" class="tra${a.moi?" me":""}${mg?" mgr":""}"${NX.mode==="admin"&&a.id?` data-trapp="${esc(a.id)}"`:""}><i style="${st}">${a.photo?"":esc(initials(n))}</i><small>${a.moi?esc(tr("Vous")):esc(n.split(" ")[0])}</small></button>`; }).join("")}</div>`:`<div class="trnone">—</div>`)+`</div>`; };
   $("gxTree").innerHTML=`<p class="trlv">${esc(tr("Direction"))}</p><div class="trroot"><i></i><b>Groupe Invest'IMMO</b><span>${list.length} ${esc(tr(list.length>1?"apporteurs":"apporteur"))}</span></div><div class="trstem"></div>`+
     `<div class="trcols" style="--n:${cols.length}">${cols.map(col).join("")}</div>`; }
 function treeSet(on){ $("gx").classList.toggle("tree",on); $("gxTree").hidden=!on; $("gxSheet").classList.remove("on");
