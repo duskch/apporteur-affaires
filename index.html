@@ -2710,7 +2710,11 @@ const PARRAIN_PCT=20;
 const myCode=()=>(ME&&ME.code_parrain)||"";
 const teamUrl=()=>location.origin+location.pathname+"?p="+encodeURIComponent(myCode())+"#inscription";
 function parrainCode(){ let c=""; try{ c=localStorage.getItem("parrain")||""; }catch(_){} return c; }
-{ const c=new URLSearchParams(location.search).get("p"); if(c&&/^[\w-]{1,40}$/.test(c)){ try{ localStorage.setItem("parrain",c); }catch(_){} } }
+{ const c=new URLSearchParams(location.search).get("p"); if(c&&/^[\w-]{1,40}$/.test(c)){ try{ localStorage.setItem("parrain",c); }catch(_){}
+    const f=$("sCode"); if(f) f.value=c.toUpperCase();
+    if(!location.hash||location.hash==="#"||location.hash==="#accueil") history.replaceState(null,"",location.pathname+location.search+"#inscription");
+    addEventListener("load",()=>setTimeout(()=>{ if(location.hash!=="#inscription") return; const t=$("sParr")&&!$("sParr").hidden?$("sParr"):$("fSignup"); if(t&&t.offsetParent) t.scrollIntoView({behavior:"smooth",block:"start"}); },900)); } }
+addEventListener("hashchange",()=>{ if(location.hash==="#inscription"){ const f=$("sCode"), c=parrainCode(); if(f&&c&&!f.value) f.value=c.toUpperCase(); } });
 async function parrainBanner(){ const c=parrainCode(), b=$("sParr"), f=$("sCode"); if(!b) return;
   if(f&&c&&!f.value) f.value=c.toUpperCase();
   if(!c){ b.hidden=true; return false; }
