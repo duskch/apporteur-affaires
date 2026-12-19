@@ -1416,7 +1416,7 @@ button.vidsoon .vsmsg b{font-size:12px}button.vidsoon .vsmsg span{font-size:10px
 @media(max-width:900px){.hbg::after{background:linear-gradient(180deg,rgba(10,15,30,.55) 0%,rgba(10,15,30,.78) 30%,rgba(10,15,30,.9) 48%,var(--navy) 62%)}.hbg i{inset:0 0 auto 0;height:58%}}
 .hmq{position:relative;z-index:1;margin-top:56px}
 .hmqm{display:none}
-@media(max-width:900px){.hmqd{display:none}.hmqm{display:block;margin:6px -20px 26px}.hmqm .hmqh{padding:0 20px}.hmqm .hmqh b{font-size:14px}.hmqm .hmqh button{padding:6px 12px;font-size:12px}}
+@media(max-width:900px){.hmqd{display:none}.hmqm{display:block;margin:6px -20px 26px}.hmqm .hmqh{padding:0 20px}.hmqm .hmqh b{font-size:min(14px,3.4vw);white-space:nowrap;letter-spacing:-.01em}.hmqm .hmqh{gap:10px}.hmqm .hmqh button{padding:6px 12px;font-size:12px}}
 .hero .hmqh,.hmqh{display:flex;grid-template-columns:none;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .hmqh b{font:800 15px Manrope,sans-serif;color:#fff;display:flex;align-items:center;gap:8px}
 .hmqh b::before{content:"";width:8px;height:8px;border-radius:50%;background:#5ff0b0;box-shadow:0 0 0 4px rgba(95,240,176,.18);animation:hmqP 2s ease-in-out infinite}
@@ -1738,7 +1738,7 @@ window.CONFIG = {
       <h1 data-ih="hero.h">Un propriétaire veut vendre&nbsp;? <em>Recommandez-le, touchez 10&nbsp;%.</em></h1>
       <p class="lead" data-ih="hero.p">Vous me donnez un contact, vous recevez <b style="color:#fff">10&nbsp;% de mes honoraires nets</b> à la vente.</p>
       <div class="row"><a class="btn white lg" href="#inscription"><span data-i>Recommander un vendeur</span> <svg class="i arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn glass lg" href="#calculateur"><span data-i>Calculer mes gains</span></a></div>
-      <div class="hmq hmqm"><div class="hmqh"><b><span><span data-i>Biens en vente en ce moment</span> <span style="white-space:nowrap">· <span data-i>France</span></span></span></b><button type="button" onclick="bienOpen(true)"><span data-i>Tout voir</span> →</button></div><div class="hmqv"><div class="hmqt" id="hMq2"></div></div></div>
+      <div class="hmq hmqm"><div class="hmqh"><b><span><span data-i>Biens en vente actuellement</span> <span style="white-space:nowrap">· <span data-i>France</span></span></span></b><button type="button" onclick="bienOpen(true)"><span data-i>Tout voir</span> →</button></div><div class="hmqv"><div class="hmqt" id="hMq2"></div></div></div>
       <button type="button" class="netcta hnet" id="hNet"><span class="hnav" id="hNetAv" aria-hidden="true"><i class="ph"></i></span><span class="nct"><b id="hNetT" data-i>Découvrir le réseau des apporteurs</b><span><span data-i>Voir l'univers</span> →</span></span><span class="hnorb" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <div class="herosoc" hidden style="display:none"><div id="heroSoc"></div></div>
     </div>
@@ -1754,7 +1754,7 @@ window.CONFIG = {
       <a href="#carte" class="vc c float vclink" aria-label="Axel Binder Dubois"><div class="row" style="gap:10px"><span class="av2 ph" role="img" aria-label="Axel Binder Dubois"></span><div class="xs" style="flex:1;min-width:0"><b>Axel Binder Dubois</b><br><span class="vmut"><span data-i>Premières visites samedi.</span></span></div><svg class="vcgo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></a>
     </div>
   </div>
-  <div class="hmq hmqd"><div class="w hmqh"><b><span><span data-i>Biens en vente en ce moment</span> <span style="white-space:nowrap">· <span data-i>France</span></span></span></b><button type="button" onclick="bienOpen(true)"><span data-i>Tout voir</span> →</button></div><div class="hmqv"><div class="hmqt" id="hMq"></div></div></div>
+  <div class="hmq hmqd"><div class="w hmqh"><b><span><span data-i>Biens en vente actuellement</span> <span style="white-space:nowrap">· <span data-i>France</span></span></span></b><button type="button" onclick="bienOpen(true)"><span data-i>Tout voir</span> →</button></div><div class="hmqv"><div class="hmqt" id="hMq"></div></div></div>
   </div>
 
   <div class="kstrip"><div class="w">
@@ -3291,6 +3291,7 @@ const KBIO={axel:"BTS PI · 2 ans",sandra:"28 ans d'immobilier · Transaction & 
 I18N.D["Manageuse en transaction & investissement depuis plus de 28 ans"]=["Transaction & investment manager for over 28 years","Responsable de transacción e inversión desde hace más de 28 años","Gestora de transação e investimento há mais de 28 anos","28年以上交易与投资管理经验","مديرة في المعاملات والاستثمار منذ أكثر من 28 عامًا","Managerin für Transaktion & Investment seit über 28 Jahren"];
 I18N.D["Études supérieures en immobilier\nTransaction immobilière · Investissement"]=["Higher education in real estate\nReal estate transactions · Investment","Estudios superiores en inmobiliaria\nTransacción inmobiliaria · Inversión","Ensino superior em imobiliário\nTransação imobiliária · Investimento","房地产高等教育\n房地产交易 · 投资","دراسات عليا في العقارات\nالمعاملات العقارية · الاستثمار","Immobilienstudium\nImmobilientransaktionen · Investment"];
 I18N.D["Transaction immobilière\nMarketing & IA · Investissement"]=["Real estate transactions\nMarketing & AI · Investment","Transacción inmobiliaria\nMarketing e IA · Inversión","Transação imobiliária\nMarketing e IA · Investimento","房地产交易\n营销与人工智能 · 投资","المعاملات العقارية\nالتسويق والذكاء الاصطناعي · الاستثمار","Immobilientransaktionen\nMarketing & KI · Investment"];
+I18N.D["Biens en vente actuellement"]=["Properties for sale now","Inmuebles en venta ahora","Imóveis à venda agora","当前在售房源","عقارات معروضة للبيع حاليًا","Aktuell zum Verkauf"];
 I18N.D["France"]=["France","Francia","França","法国","فرنسا","Frankreich"];
 const KSUB={sandra:"Manageuse en transaction & investissement depuis plus de 28 ans",mathias:"Transaction immobilière\nMarketing & IA · Investissement",lorenzo:"Études supérieures en immobilier\nTransaction immobilière · Investissement"};
 const KNAME={sandra:"Sandra Dubois",lorenzo:"Lorenzo Binder Dubois",mathias:"Mathias Binder Dubois"};
